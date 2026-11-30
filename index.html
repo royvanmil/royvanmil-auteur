@@ -779,21 +779,23 @@ try{
 }catch(e){}
 setLanguage(initial);
 
-/* Popup concours : s'affiche à chaque chargement, dans la langue de la page */
-(function(){
+/* Popup concours : jours restants avant le tirage, dans la langue de la page */
+function majJoursConcours(){
   try{
-    fetch("https://concours.royvanmil86.workers.dev/etat",{cache:"no-store"})
-      .then(r=>r.json()).then(d=>{
-        if(d && d.inscrits>0){
-          const l=document.documentElement.lang||"fr";
-          const mots={fr:" inscrits",en:" entries",nl:" deelnemers"};
-          const txt="👥 "+d.inscrits+(mots[l]||mots.fr);
-          document.getElementById("popupNb").textContent=txt;
-          const b=document.getElementById("bulleNb"); if(b) b.textContent=txt;
-        }
-      }).catch(()=>{});
+    const reste=new Date("2026-12-19T18:00:00+01:00")-new Date();
+    if(reste<=0) return;
+    const j=Math.ceil(reste/86400000);
+    const l=document.documentElement.lang||"fr";
+    let txt;
+    if(j<=1) txt={fr:"⏳ Dernier jour pour participer !",en:"⏳ Last day to enter!",nl:"⏳ Laatste dag om mee te doen!"}[l];
+    else txt={fr:"⏳ Plus que "+j+" jours",en:"⏳ Only "+j+" days left",nl:"⏳ Nog "+j+" dagen"}[l];
+    txt=txt||("⏳ Plus que "+j+" jours");
+    const p=document.getElementById("popupNb"); if(p) p.textContent=txt;
+    const b=document.getElementById("bulleNb"); if(b) b.textContent=txt;
   }catch(e){}
-})();
+}
+majJoursConcours();
+document.querySelectorAll(".lang-btn").forEach(b=>b.addEventListener("click",majJoursConcours));
 (function(){
   const pop=document.getElementById("supportPopup");
   const close=document.getElementById("popupClose");

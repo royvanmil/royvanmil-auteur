@@ -305,7 +305,6 @@ footer{text-align:center;color:var(--muted);font-size:14px;margin-top:30px}
     Participation gratuite. Tirage au sort le <strong>19 décembre 2026</strong>.</p>
 
     <div class="bandeau">
-      <div class="pastille">👥 <b id="nbInscrits">…</b> inscrits</div>
       <div class="pastille">⏳ <span id="tempsRestant">…</span></div>
     </div>
 
@@ -408,7 +407,7 @@ footer{text-align:center;color:var(--muted);font-size:14px;margin-top:30px}
         <h3>5. Les lots</h3>
         <p>3 gagnants. Chaque gagnant reçoit le livre qu'il a choisi parmi : « Un instant, ou Deux… », « Un instant, ou Trois… », « Un instant, ou Quatre… ». Le livre est envoyé gratuitement à une adresse en France. Le lot ne peut pas être échangé contre de l'argent.</p>
         <h3>6. Le tirage au sort</h3>
-        <p>Le tirage est fait automatiquement par le site le 19 décembre 2026 à 18 h, parmi toutes les inscriptions valides. Le nombre d'inscrits est visible sur cette page. La liste des participants reste privée.</p>
+        <p>Le tirage est fait automatiquement par le site le 19 décembre 2026 à 18 h, parmi toutes les inscriptions valides. La liste des participants reste privée.</p>
         <h3>7. Les gagnants</h3>
         <p>Les gagnants sont contactés par mail ou par téléphone. Sans réponse sous 7 jours, un nouveau gagnant est désigné parmi les suppléants tirés au sort. Le nom d'un gagnant est affiché seulement s'il l'a accepté à l'inscription.</p>
         <h3>8. Vos données</h3>
@@ -529,8 +528,9 @@ $("btnPartager2").onclick = () => partager("msgCopie2");
 function majTemps(){
   const reste = new Date(CONFIG.TIRAGE) - new Date();
   if(reste <= 0){ $("tempsRestant").textContent = "Tirage effectué"; return; }
-  const j = Math.floor(reste/86400000), h = Math.floor(reste/3600000)%24, m = Math.floor(reste/60000)%60;
-  $("tempsRestant").textContent = j > 0 ? `Tirage dans ${j} j ${h} h` : `Tirage dans ${h} h ${m} min`;
+  const j = Math.ceil(reste/86400000), h = Math.floor(reste/3600000), m = Math.floor(reste/60000)%60;
+  if(j > 1) $("tempsRestant").innerHTML = `Plus que <b>${j}</b> jours`;
+  else $("tempsRestant").innerHTML = `Dernier jour ! Tirage dans <b>${h}</b> h ${m} min`;
 }
 majTemps(); setInterval(majTemps, 30000);
 
@@ -539,7 +539,6 @@ async function chargerEtat(){
   try{
     const r = await fetch(CONFIG.WORKER + "/etat", {cache:"no-store"});
     const d = await r.json();
-    $("nbInscrits").textContent = d.inscrits ?? "—";
     if(d.tirage && d.tirage.gagnants){
       tirageFait = true;
       $("etape1").style.display = "none";
@@ -552,7 +551,6 @@ async function chargerEtat(){
       $("etape1").querySelector(".consigne").textContent = "Les inscriptions sont closes. Tirage en cours…";
     }
   }catch(e){
-    $("nbInscrits").textContent = "—";
   }
 }
 
@@ -597,7 +595,6 @@ $("formulaire").onsubmit = async e => {
       $("etape2").style.display = "none";
       $("merci").style.display = "block";
       compte("concours-inscrit");
-      if(d.inscrits) $("nbInscrits").textContent = d.inscrits;
       window.scrollTo({top:0,behavior:"smooth"});
     }
   }catch(e2){
