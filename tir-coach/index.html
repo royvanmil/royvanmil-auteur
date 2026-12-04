@@ -25,6 +25,9 @@
     h1 { color: var(--or); letter-spacing: 6px; font-size: 40px; margin: 10px 0 0; }
     .slogan { color: var(--gris); margin: 4px 0 18px; font-size: 18px; }
     .gros-mots { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
+    .bandeauTesteurs { display: block; text-decoration: none; background: var(--rouge, #d62828); color: #fff; text-align: center; font-weight: 800; font-size: 17px; padding: 12px 14px; border-radius: 14px; margin: 0 0 18px; line-height: 1.35; }
+    .bandeauTesteurs span { display: inline-block; margin-left: 6px; background: #fff; color: #d62828; border-radius: 10px; padding: 2px 10px; font-size: 15px; }
+    .gratuitGeant { display: inline-block; margin: 6px 0 14px; color: #d62828; border: 3px solid #d62828; border-radius: 16px; padding: 4px 22px; font-size: 44px; font-weight: 900; letter-spacing: 4px; }
     .gros-mots span { border: 2px solid var(--or); color: var(--or); border-radius: 12px; padding: 6px 16px; font-weight: 800; font-size: 22px; letter-spacing: 1px; }
     .bouton { display: block; text-align: center; text-decoration: none; background: var(--or); color: #111; font-weight: 800; font-size: 20px; border-radius: 16px; padding: 18px; margin: 24px auto 6px; max-width: 420px; }
     .petit { color: var(--gris); font-size: 14px; text-align: center; margin: 0; }
@@ -43,11 +46,13 @@
 </head>
 <body>
   <div class="page">
+    <a class="bandeauTesteurs" href="testeur.html">&#128591; Je cherche des testeurs pour le Play Store ! <span>Je veux aider &rarr;</span></a>
     <header>
       <img src="images/logo.svg" alt="Logo Tir Coach">
       <h1>TIR COACH</h1>
       <p class="slogan">Le carnet de tir dans ta poche</p>
-      <div class="gros-mots"><span>GRATUIT</span><span>100 % LOCAL</span></div>
+      <div class="gratuitGeant">GRATUIT</div>
+      <div class="gros-mots"><span>SANS PUB</span><span>100 % LOCAL</span></div>
       <a id="telecharger" class="bouton" href="https://github.com/royvanmil/tir-coach/releases/latest/download/TirCoach.apk">&#11015;&#65039; Télécharger l'appli (Android)</a>
       <p class="petit">Fichier APK — environ 8 Mo — toujours la dernière version</p>
       <p class="petit" id="versionDispo">Version disponible : <b id="numVersion">v1.0.16</b><span id="dateVersion"></span><br>Ta version : écrite en bas de l'écran d'accueil de l'appli.</p>
