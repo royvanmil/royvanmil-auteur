@@ -36,6 +36,13 @@
     .bouton { display: block; text-align: center; text-decoration: none; background: var(--or); color: #111; font-weight: 800; font-size: 20px; border-radius: 16px; padding: 18px; margin: 22px auto 6px; max-width: 440px; }
     .petit { color: var(--gris); font-size: 14px; text-align: center; margin: 4px 0 0; }
     .confiance { border-left: 4px solid var(--or); }
+    .cache { display: none !important; }
+    .choix { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
+    .choixBtn { font: inherit; font-weight: 800; font-size: 17px; padding: 18px 14px; border-radius: 16px; cursor: pointer; color: var(--or); background: rgba(21,25,31,.6); border: 1.5px solid var(--or); line-height: 1.3; }
+    .choixBtn.actif { background: linear-gradient(180deg, #F6C453, #E8A82C); color: #15191F; box-shadow: 0 10px 30px -8px rgba(232,168,44,.55); }
+    .parcours { scroll-margin-top: 90px; }
+    .pasGmail { margin-top: 22px; text-align: center; }
+    @media (max-width: 560px) { .choix { grid-template-columns: 1fr; } }
     .etape { position: relative; padding-left: 70px; margin-bottom: 14px; }
     .etape .num { position: absolute; left: 16px; top: 16px; width: 40px; height: 40px; border-radius: 50%; background: var(--or); color: #111; font-weight: 900; font-size: 22px; display: flex; align-items: center; justify-content: center; }
     .etape h3 { margin: 4px 0 8px; font-size: 19px; color: #fff; }
@@ -85,13 +92,57 @@
       <p>&#9993;&#65039; Une adresse <b>Gmail</b>, celle qui est connectée à ton Google Play.</p>
     </div>
 
-    <h2>Comment ça se passe — étape par étape</h2>
+    <h2>Comment ça se passe</h2>
+    <div class="choix">
+      <button type="button" class="choixBtn" data-cible="premiere">&#127775; C'est ma première fois</button>
+      <button type="button" class="choixBtn" data-cible="deja">&#128241; J'ai déjà l'appli (APK) sur mon téléphone</button>
+    </div>
 
+    <div id="premiere" class="parcours cache">
     <div class="carte etape">
       <div class="num">1</div>
       <h3>Envoie ton adresse Gmail à Roy</h3>
       <p>Celle qui est connectée au Play Store de ton téléphone.</p>
-    <a id="testeur" class="bouton" href="mailto:royvanmilperso@gmail.com?subject=Tir%20Coach%20%E2%80%94%20je%20veux%20%C3%AAtre%20testeur&body=Bonjour%20Roy%2C%0A%0AJe%20veux%20bien%20tester%20Tir%20Coach.%0AMon%20adresse%20Gmail%20(celle%20de%20mon%20Google%20Play)%20%3A%20">&#9993;&#65039; Je veux être testeur</a>
+    <a class="bouton btnTesteur" href="mailto:royvanmilperso@gmail.com?subject=Tir%20Coach%20%E2%80%94%20je%20veux%20%C3%AAtre%20testeur&body=Bonjour%20Roy%2C%0A%0AJe%20veux%20bien%20tester%20Tir%20Coach.%0AMon%20adresse%20Gmail%20(celle%20de%20mon%20Google%20Play)%20%3A%20">&#9993;&#65039; Je veux être testeur</a>
+    <p class="petit">Ton appli mail s'ouvre avec le message déjà écrit : ajoute ton adresse Gmail et envoie.</p>
+    <p class="petit" style="margin-top:14px;font-size:16px;color:#f2f2f2"><b>Ou envoie-moi ton adresse Gmail par SMS ou WhatsApp :</b></p>
+    <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;max-width:440px;margin:8px auto 0">
+      <a class="bouton" style="flex:1;margin:0;font-size:17px;padding:14px;background:#25d366" href="https://wa.me/33601099859?text=Bonjour%20Roy%2C%20je%20veux%20bien%20tester%20Tir%20Coach.%20Mon%20adresse%20Gmail%20%28celle%20de%20mon%20Google%20Play%29%20%3A%20">&#128172; WhatsApp</a>
+      <a class="bouton" style="flex:1;margin:0;font-size:17px;padding:14px;background:transparent;color:#e0a32e;border:2px solid #e0a32e" href="sms:+33601099859?body=Bonjour%20Roy%2C%20je%20veux%20bien%20tester%20Tir%20Coach.%20Mon%20adresse%20Gmail%20%28celle%20de%20mon%20Google%20Play%29%20%3A%20">&#128241; SMS</a>
+    </div>
+    <p class="petit">06 01 09 98 59</p>
+      <p class="petit">Roy t'ajoute à la liste des testeurs, puis te prévient. Ça peut prendre quelques heures.</p>
+    </div>
+
+    <div class="carte etape">
+      <div class="num">2</div>
+      <h3>Ouvre ce lien sur ton téléphone</h3>
+      <p>Quand Roy t'a ajouté : ouvre ce lien <b>sur ton téléphone Android</b>, puis appuie sur <b>« Devenir testeur »</b> (ou « Become a tester »).</p>
+      <a class="bouton" style="margin:12px auto 4px" href="https://play.google.com/apps/testing/fr.royvanmil.tircoach">&#9654;&#65039; Rejoindre le test sur Google Play</a>
+      <p class="petit">Si la page dit que tu n'as pas accès, c'est que Roy ne t'a pas encore ajouté.</p>
+    </div>
+
+    <div class="carte etape">
+      <div class="num">3</div>
+      <h3>Installe Tir Coach depuis le Play Store</h3>
+      <p>Après avoir accepté d'être testeur, le Play Store t'ouvre la page de Tir Coach : appuie sur <b>Installer</b>.</p>
+    </div>
+
+    <div class="carte etape">
+      <div class="num">4</div>
+      <h3>Garde l'appli 14 jours</h3>
+      <p>Ouvre-la de temps en temps, et dis-moi ce que tu en penses sur <a href="avis.html">la page des avis</a>.</p>
+      <p>C'est tout ! Ensuite, l'appli pourra être publiée pour tout le monde.</p>
+    </div>
+
+    </div>
+
+    <div id="deja" class="parcours cache">
+    <div class="carte etape">
+      <div class="num">1</div>
+      <h3>Envoie ton adresse Gmail à Roy</h3>
+      <p>Celle qui est connectée au Play Store de ton téléphone.</p>
+    <a class="bouton btnTesteur" href="mailto:royvanmilperso@gmail.com?subject=Tir%20Coach%20%E2%80%94%20je%20veux%20%C3%AAtre%20testeur&body=Bonjour%20Roy%2C%0A%0AJe%20veux%20bien%20tester%20Tir%20Coach.%0AMon%20adresse%20Gmail%20(celle%20de%20mon%20Google%20Play)%20%3A%20">&#9993;&#65039; Je veux être testeur</a>
     <p class="petit">Ton appli mail s'ouvre avec le message déjà écrit : ajoute ton adresse Gmail et envoie.</p>
     <p class="petit" style="margin-top:14px;font-size:16px;color:#f2f2f2"><b>Ou envoie-moi ton adresse Gmail par SMS ou WhatsApp :</b></p>
     <div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap;max-width:440px;margin:8px auto 0">
@@ -105,14 +156,13 @@
     <div class="carte etape attention">
       <div class="num">2</div>
       <h3>Tu as déjà Tir Coach (APK du site) ? Fais une sauvegarde</h3>
-      <p>Si tu n'as pas encore Tir Coach sur ton téléphone, passe directement à l'étape 4.</p>
-      <p>Sinon, ouvre Tir Coach → <b>Infos &amp; avis</b> → <b>Exporter ma sauvegarde</b>, et garde le fichier (envoie-le-toi par mail, par exemple).</p>
+      <p>Ouvre Tir Coach → <b>Infos &amp; avis</b> → <b>Exporter ma sauvegarde</b>, et garde le fichier (envoie-le-toi par mail, par exemple).</p>
     </div>
 
     <div class="carte etape attention">
       <div class="num">3</div>
       <h3>Désinstalle l'ancienne version</h3>
-      <p>Seulement si tu avais l'APK du site. Appuie longtemps sur l'icône <b>Tir Coach</b> de ton téléphone, puis sur <b>Désinstaller</b>.</p>
+      <p>Appuie longtemps sur l'icône <b>Tir Coach</b> de ton téléphone, puis sur <b>Désinstaller</b>.</p>
       <p class="petit">Tes photos restent dans le dossier Documents/TirCoach du téléphone.</p>
     </div>
 
@@ -138,19 +188,10 @@
       <p>C'est tout ! Ensuite, l'appli pourra être publiée pour tout le monde.</p>
     </div>
 
-    <h2 id="apk">Pas de Gmail ? La version test (APK)</h2>
-    <div class="carte">
-      <p>Tu peux aussi installer la version test directement depuis le site, sans passer par le Play Store.</p>
-      <a id="telecharger" class="bouton creux" style="margin:14px auto 6px" href="https://github.com/royvanmil/tir-coach/releases/latest/download/TirCoach.apk">&#11015;&#65039; Télécharger la version test (APK)</a>
-      <p class="petit">Version disponible : <b id="numVersion">v1.0.17</b><span id="dateVersion"></span> — ta version est écrite en bas de l'écran d'accueil de l'appli.</p>
-      <ol style="margin-top:14px">
-        <li>Sur ton téléphone Android, appuie sur <b>« Télécharger la version test »</b>.</li>
-        <li>Si le navigateur prévient que le fichier peut être dangereux, appuie sur <b>Télécharger quand même</b>.</li>
-        <li>Quand c'est fini, ouvre <b>TirCoach.apk</b> dans tes téléchargements.</li>
-        <li>Si l'installation est bloquée : <b>Paramètres</b> → active <b>Autoriser cette source</b>, puis reviens.</li>
-        <li><b>Google Play Protect</b> analyse l'appli : appuie sur <b>Installer</b> (ou « Plus de détails » → « Installer quand même »). Sur Xiaomi ou Samsung, laisse finir l'analyse du fabricant.</li>
-      </ol>
-      <p><b>Mises à jour :</b> refais la même chose. La nouvelle version s'installe par-dessus l'ancienne, sans rien perdre.</p>
+    </div>
+
+    <div class="carte pasGmail">
+      <b>Pas de Gmail ?</b> Ouvre le <b>Play Store</b> sur ton téléphone, et crée un compte Google. C'est gratuit, et ça prend 2 minutes.
     </div>
 
     <h2>&#128274; Ton adresse</h2>
@@ -180,13 +221,14 @@
         try { fetch(url, { mode: 'cors', keepalive: true }); } catch (e) {}
       }
       try { if (!sessionStorage.getItem('vu-tircoach-testeur')) { sessionStorage.setItem('vu-tircoach-testeur', '1'); compte('tircoach-testeur-page'); } } catch (e) {}
-      document.getElementById('testeur').addEventListener('click', function () { compte('tircoach-testeur'); });
-      document.getElementById('telecharger').addEventListener('click', function () { compte('tircoach-telechargement'); });
-      fetch('https://api.github.com/repos/royvanmil/tir-coach/releases/latest').then(function (r) { return r.json(); }).then(function (rel) {
-        var m = /build-(\d+)/.exec(rel && rel.tag_name || ''); if (!m) return;
-        document.getElementById('numVersion').textContent = 'v1.0.' + m[1];
-        if (rel.published_at) document.getElementById('dateVersion').textContent = ' du ' + new Date(rel.published_at).toLocaleDateString('fr-FR');
-      }).catch(function () {});
+      document.querySelectorAll('.btnTesteur').forEach(function (a) { a.addEventListener('click', function () { compte('tircoach-testeur'); }); });
+      document.querySelectorAll('.choixBtn').forEach(function (b) {
+        b.addEventListener('click', function () {
+          document.querySelectorAll('.choixBtn').forEach(function (x) { x.classList.toggle('actif', x === b); });
+          document.querySelectorAll('.parcours').forEach(function (z) { z.classList.toggle('cache', z.id !== b.dataset.cible); });
+          document.getElementById(b.dataset.cible).scrollIntoView({ behavior: 'smooth', block: 'start' });
+        });
+      });
     })();
   </script>
 </body>
