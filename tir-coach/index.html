@@ -53,8 +53,10 @@
       <p class="slogan">Le carnet de tir dans ta poche</p>
       <div class="gratuitGeant">GRATUIT</div>
       <div class="gros-mots"><span>SANS PUB</span><span>100 % LOCAL</span></div>
-      <p style="color:#fff;font-weight:800;font-size:20px;margin:18px 0 0;line-height:1.4">Version test en APK.<br>Bientôt disponible sur Google Play Store</p>
-      <a id="telecharger" class="bouton" href="https://github.com/royvanmil/tir-coach/releases/latest/download/TirCoach.apk">&#11015;&#65039; Télécharger l'appli (Android)</a>
+      <p style="color:#fff;font-weight:800;font-size:20px;margin:18px 0 0;line-height:1.4">Bientôt disponible sur Google Play Store.<br>Il faut 12 testeurs pendant 14 jours.</p>
+      <a id="testeurHaut" class="bouton" href="testeur.html">&#128591; Devenir testeur</a>
+      <p style="color:#fff;font-weight:700;font-size:17px;margin:6px 0 0;line-height:1.45">Cela ne t'engage à rien !<br>Mais cela permet de rendre cette application <span style="color:#ff5a5a">GRATUITE</span> pour tout le monde.</p>
+      <a id="telecharger" class="bouton" style="background:transparent;color:#e0a32e;border:2px solid #e0a32e;font-size:16px;padding:12px;margin-top:22px;max-width:360px" href="https://github.com/royvanmil/tir-coach/releases/latest/download/TirCoach.apk">&#11015;&#65039; Ou télécharger la version test (APK)</a>
       <p class="petit">Fichier APK — environ 8 Mo — toujours la dernière version</p>
       <p class="petit" id="versionDispo">Version disponible : <b id="numVersion">v1.0.16</b><span id="dateVersion"></span><br>Ta version : écrite en bas de l'écran d'accueil de l'appli.</p>
       <p class="petit">&#9888;&#65039; L'appli n'est pas encore sur Google Play : ton téléphone va te demander quelques autorisations. <a href="#installer">Voir comment faire</a>.</p>
@@ -131,6 +133,7 @@
       // Téléchargement et demande de test
       document.getElementById('telecharger').addEventListener('click', function () { compte('tircoach-telechargement'); });
       document.getElementById('testeur').addEventListener('click', function () { compte('tircoach-testeur'); });
+      document.getElementById('testeurHaut').addEventListener('click', function () { compte('tircoach-testeur'); });
       // Dernière version publiée (GitHub)
       fetch('https://api.github.com/repos/royvanmil/tir-coach/releases/latest').then(function (r) { return r.json(); }).then(function (rel) {
         var m = /build-(\d+)/.exec(rel && rel.tag_name || '');
