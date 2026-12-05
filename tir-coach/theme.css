@@ -66,3 +66,33 @@ footer { border-top: 1px solid rgba(232,168,44,.15); padding-top: 26px; }
 @media (max-width: 420px) {
   .tc-marque span { display: none; }
 }
+
+/* ---------- Ancres sous le menu fixe ---------- */
+[id] { scroll-margin-top: 84px; }
+
+/* ---------- Décor : fond du stand en haut de page ---------- */
+body::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 620px; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(ellipse 38% 60% at 50% 40%, rgba(21,25,31,.88), rgba(21,25,31,.5) 60%, rgba(21,25,31,.15)),
+    linear-gradient(180deg, rgba(21,25,31,.2), rgba(21,25,31,.1) 50%, var(--fond)),
+    url("images/fond-stand.webp") center 35% / cover no-repeat;
+}
+body { position: relative; isolation: isolate; }
+@media (max-width: 760px) {
+  body::before { height: 520px; background:
+    radial-gradient(ellipse 85% 55% at 50% 35%, rgba(21,25,31,.85), rgba(21,25,31,.5) 70%, rgba(21,25,31,.25)),
+    linear-gradient(180deg, transparent 45%, var(--fond)),
+    url("images/fond-stand.webp") 50% 0 / auto 100% no-repeat; }
+}
+
+/* ---------- Page testeurs : chiffres et étapes en frise ---------- */
+.chiffres div { background: rgba(21,25,31,.6) !important; border: 1.5px solid var(--or) !important; border-radius: 16px !important; box-shadow: 0 0 30px -10px rgba(232,168,44,.5); }
+.chiffres b { background: linear-gradient(180deg, #FBD77A, var(--or)); -webkit-background-clip: text; background-clip: text; color: transparent !important; }
+.etape { margin-bottom: 0 !important; border-radius: 18px !important; }
+.etape + .etape { margin-top: 18px !important; }
+.etape .num { box-shadow: 0 0 0 5px rgba(232,168,44,.15), 0 0 22px rgba(232,168,44,.45); }
+.etape:not(:last-of-type) .num::after { content: ""; position: absolute; top: 46px; left: 50%; width: 2px; height: 34px; transform: translateX(-50%); background: linear-gradient(var(--or), transparent); }
+.etape.attention { border-left: 1px solid var(--bord) !important; background: linear-gradient(90deg, rgba(217,35,41,.12), rgba(255,255,255,.015) 40%) !important; }
+.etape h3 { color: #fff; }
+.confiance { border-left: 3px solid var(--or) !important; background: radial-gradient(ellipse at 0 50%, rgba(232,168,44,.12), transparent 60%), rgba(255,255,255,.02) !important; }
