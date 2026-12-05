@@ -36,6 +36,10 @@
     .bouton { display: block; text-align: center; text-decoration: none; background: var(--or); color: #111; font-weight: 800; font-size: 20px; border-radius: 16px; padding: 18px; margin: 22px auto 6px; max-width: 440px; }
     .petit { color: var(--gris); font-size: 14px; text-align: center; margin: 4px 0 0; }
     .confiance { border-left: 4px solid var(--or); }
+    .etape { position: relative; padding-left: 70px; margin-bottom: 14px; }
+    .etape .num { position: absolute; left: 16px; top: 16px; width: 40px; height: 40px; border-radius: 50%; background: var(--or); color: #111; font-weight: 900; font-size: 22px; display: flex; align-items: center; justify-content: center; }
+    .etape h3 { margin: 4px 0 8px; font-size: 19px; color: #fff; }
+    .etape.attention { border-left: 4px solid var(--rouge); }
     .signature { color: var(--or); font-weight: 700; }
     footer { text-align: center; color: var(--gris); font-size: 14px; margin-top: 50px; }
   </style>
@@ -69,18 +73,12 @@
       <p>&#9993;&#65039; Une adresse <b>Gmail</b>, celle qui est connectée à ton Google Play.</p>
     </div>
 
-    <h2>Comment ça se passe</h2>
-    <div class="carte">
-      <ol>
-        <li>Tu m'envoies ton adresse Gmail avec le bouton ci-dessous.</li>
-        <li>Je t'ajoute à la liste des testeurs sur Google Play.</li>
-        <li>Tu reçois un lien : tu acceptes d'être testeur, puis tu installes Tir Coach depuis le Play Store.</li>
-        <li>Tu gardes l'appli <b>14 jours</b> sur ton téléphone, et tu l'ouvres de temps en temps.</li>
-        <li>Si tu vois un souci ou une idée, tu me le dis sur <a href="avis.html">la page des avis</a>.</li>
-      </ol>
-      <p style="margin-top:12px">C'est tout ! Ensuite, l'appli pourra être publiée pour tout le monde.</p>
-    </div>
+    <h2>Comment ça se passe — étape par étape</h2>
 
+    <div class="carte etape">
+      <div class="num">1</div>
+      <h3>Envoie ton adresse Gmail à Roy</h3>
+      <p>Celle qui est connectée au Play Store de ton téléphone.</p>
     <a id="testeur" class="bouton" href="mailto:royvanmilperso@gmail.com?subject=Tir%20Coach%20%E2%80%94%20je%20veux%20%C3%AAtre%20testeur&body=Bonjour%20Roy%2C%0A%0AJe%20veux%20bien%20tester%20Tir%20Coach.%0AMon%20adresse%20Gmail%20(celle%20de%20mon%20Google%20Play)%20%3A%20">&#9993;&#65039; Je veux être testeur</a>
     <p class="petit">Ton appli mail s'ouvre avec le message déjà écrit : ajoute ton adresse Gmail et envoie.</p>
     <p class="petit" style="margin-top:14px;font-size:16px;color:#f2f2f2"><b>Ou envoie-moi ton adresse Gmail par SMS ou WhatsApp :</b></p>
@@ -89,12 +87,43 @@
       <a class="bouton" style="flex:1;margin:0;font-size:17px;padding:14px;background:transparent;color:#e0a32e;border:2px solid #e0a32e" href="sms:+33601099859?body=Bonjour%20Roy%2C%20je%20veux%20bien%20tester%20Tir%20Coach.%20Mon%20adresse%20Gmail%20%28celle%20de%20mon%20Google%20Play%29%20%3A%20">&#128241; SMS</a>
     </div>
     <p class="petit">06 01 09 98 59</p>
+      <p class="petit">Roy t'ajoute à la liste des testeurs, puis te prévient. Ça peut prendre quelques heures.</p>
+    </div>
 
-    <h2>&#9989; Déjà inscrit par Roy ?</h2>
-    <div class="carte">
-      <p>Quand Roy t'a ajouté à la liste, ouvre ce lien <b>sur ton téléphone Android</b> (avec ton compte Gmail), accepte d'être testeur, puis installe Tir Coach depuis le Play Store.</p>
+    <div class="carte etape">
+      <div class="num">2</div>
+      <h3>Ouvre ce lien sur ton téléphone</h3>
+      <p>Quand Roy t'a ajouté : ouvre ce lien <b>sur ton téléphone Android</b>, puis appuie sur <b>« Devenir testeur »</b> (ou « Become a tester »).</p>
       <a class="bouton" style="margin:12px auto 4px" href="https://play.google.com/apps/testing/fr.royvanmil.tircoach">&#9654;&#65039; Rejoindre le test sur Google Play</a>
-      <p class="petit">Si la page dit que tu n'as pas accès, c'est que Roy ne t'a pas encore ajouté : envoie-lui ton adresse Gmail.</p>
+      <p class="petit">Si la page dit que tu n'as pas accès, c'est que Roy ne t'a pas encore ajouté.</p>
+    </div>
+
+    <div class="carte etape attention">
+      <div class="num">3</div>
+      <h3>Tu as déjà Tir Coach (APK du site) ? Fais une sauvegarde</h3>
+      <p>Si tu n'as pas encore Tir Coach sur ton téléphone, passe directement à l'étape 5.</p>
+      <p>Sinon, ouvre Tir Coach → <b>Infos &amp; avis</b> → <b>Exporter ma sauvegarde</b>, et garde le fichier (envoie-le-toi par mail, par exemple).</p>
+    </div>
+
+    <div class="carte etape attention">
+      <div class="num">4</div>
+      <h3>Désinstalle l'ancienne version</h3>
+      <p>Dans le Play Store, sur la page de Tir Coach, appuie sur <b>Désinstaller</b>.</p>
+      <p class="petit">Tes photos restent dans le dossier Documents/TirCoach du téléphone.</p>
+    </div>
+
+    <div class="carte etape">
+      <div class="num">5</div>
+      <h3>Installe Tir Coach depuis le Play Store</h3>
+      <p>Sur la même page, appuie sur <b>Installer</b>.</p>
+      <p>Tu avais fait une sauvegarde ? Ouvre Tir Coach → <b>Infos &amp; avis</b> → <b>Restaurer une sauvegarde</b>, et choisis ton fichier.</p>
+    </div>
+
+    <div class="carte etape">
+      <div class="num">6</div>
+      <h3>Garde l'appli 14 jours</h3>
+      <p>Ouvre-la de temps en temps, et dis-moi ce que tu en penses sur <a href="avis.html">la page des avis</a>.</p>
+      <p>C'est tout ! Ensuite, l'appli pourra être publiée pour tout le monde.</p>
     </div>
 
     <h2>&#128274; Ton adresse</h2>
