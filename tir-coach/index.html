@@ -14,111 +14,305 @@
   <meta property="og:url" content="https://royvanmil.fr/tir-coach/">
   <meta property="og:locale" content="fr_FR">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#15191F">
   <link rel="icon" href="images/logo.svg">
+  <link rel="preload" as="image" href="images/fond-stand.webp">
   <style>
-    :root { --fond:#14171c; --carte:#1f242c; --bord:#333a45; --texte:#f2f2f2; --gris:#9aa3ae; --or:#e0a32e; --rouge:#d62828; }
+    :root {
+      --fond: #15191F; --fond2: #1B2028; --carte: rgba(255,255,255,.035); --bord: rgba(232,168,44,.22);
+      --texte: #F4F4F5; --gris: #A3AAB5; --or: #E8A82C; --or2: #F6C453; --rouge: #D92329;
+      --rayon: 18px; --largeur: 1140px;
+    }
     * { box-sizing: border-box; }
-    body { margin: 0; background: var(--fond); color: var(--texte); font-family: system-ui, -apple-system, Roboto, sans-serif; line-height: 1.55; }
-    .page { max-width: 900px; margin: 0 auto; padding: 30px 18px 60px; }
-    header { text-align: center; padding: 10px 0 20px; }
-    header img { width: 130px; }
-    h1 { color: var(--or); letter-spacing: 6px; font-size: 40px; margin: 10px 0 0; }
-    .slogan { color: var(--gris); margin: 4px 0 18px; font-size: 18px; }
-    .gros-mots { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
-    .bandeauTesteurs { display: block; text-decoration: none; background: var(--rouge, #d62828); color: #fff; text-align: center; font-weight: 800; font-size: 17px; padding: 12px 14px; border-radius: 14px; margin: 0 0 18px; line-height: 1.35; }
-    .bandeauTesteurs span { display: inline-block; margin-left: 6px; background: #fff; color: #d62828; border-radius: 10px; padding: 2px 10px; font-size: 15px; }
-    .gratuitGeant { display: inline-block; margin: 6px 0 14px; color: #d62828; border: 3px solid #d62828; border-radius: 16px; padding: 4px 22px; font-size: 44px; font-weight: 900; letter-spacing: 4px; }
-    .gros-mots span { border: 2px solid var(--or); color: var(--or); border-radius: 12px; padding: 6px 16px; font-weight: 800; font-size: 22px; letter-spacing: 1px; }
-    .bouton { display: block; text-align: center; text-decoration: none; background: var(--or); color: #111; font-weight: 800; font-size: 20px; border-radius: 16px; padding: 18px; margin: 24px auto 6px; max-width: 420px; }
-    .petit { color: var(--gris); font-size: 14px; text-align: center; margin: 0; }
-    .compteur { text-align: center; color: var(--or); font-weight: 700; margin-top: 8px; min-height: 1.4em; }
-    h2 { color: var(--or); margin: 40px 0 12px; font-size: 24px; }
-    .grille { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; }
-    .carte { background: var(--carte); border: 1px solid var(--bord); border-radius: 14px; padding: 14px 16px; }
-    .carte b { color: var(--or); }
-    .captures { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 10px; scroll-snap-type: x mandatory; }
-    .captures img { width: 220px; flex-shrink: 0; border-radius: 18px; border: 1px solid var(--bord); scroll-snap-align: start; }
-    ol { padding-left: 22px; } li { margin: 6px 0; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--fond); color: var(--texte); font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; line-height: 1.55; -webkit-font-smoothing: antialiased; }
     a { color: var(--or); }
-    .bientot { text-align: center; border: 1px dashed var(--or); border-radius: 14px; padding: 16px; margin-top: 30px; }
-    footer { text-align: center; color: var(--gris); font-size: 14px; margin-top: 50px; }
+    img { max-width: 100%; display: block; }
+    .conteneur { max-width: var(--largeur); margin: 0 auto; padding: 0 22px; }
+
+    /* ---------- Bandeau testeurs ---------- */
+    .bandeau { display: block; background: var(--rouge); color: #fff; text-decoration: none; text-align: center; font-weight: 700; font-size: 15px; padding: 9px 14px; }
+    .bandeau span { display: inline-block; margin-left: 8px; background: #fff; color: var(--rouge); border-radius: 999px; padding: 1px 12px; font-size: 14px; font-weight: 800; }
+
+    /* ---------- Navigation ---------- */
+    .nav { position: sticky; top: 0; z-index: 50; background: rgba(21,25,31,.86); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid rgba(232,168,44,.15); }
+    .nav .conteneur { display: flex; align-items: center; justify-content: space-between; gap: 18px; height: 64px; }
+    .marque { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--or); font-weight: 800; letter-spacing: 3px; font-size: 17px; white-space: nowrap; }
+    .marque img { width: 34px; height: 34px; }
+    .liens { display: flex; gap: 26px; }
+    .liens a { color: var(--texte); text-decoration: none; font-size: 15px; opacity: .85; }
+    .liens a:hover { color: var(--or); opacity: 1; }
+
+    /* ---------- Boutons ---------- */
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 10px; text-decoration: none; font-weight: 800; border-radius: 14px; transition: transform .15s, box-shadow .15s, background .15s; }
+    .btn:hover { transform: translateY(-2px); }
+    .btn-or { background: linear-gradient(180deg, var(--or2), var(--or)); color: #15191F; box-shadow: 0 10px 30px -8px rgba(232,168,44,.55); }
+    .btn-or:hover { box-shadow: 0 14px 36px -8px rgba(232,168,44,.75); }
+    .btn-contour { border: 1.5px solid var(--or); color: var(--or); background: rgba(21,25,31,.5); }
+    .btn-contour:hover { background: rgba(232,168,44,.1); }
+    .btn-petit { padding: 9px 16px; font-size: 14px; border-radius: 11px; }
+    .btn-grand { padding: 18px 40px; font-size: 21px; min-width: min(100%, 380px); }
+    .btn-moyen { padding: 13px 26px; font-size: 16px; }
+
+    /* ---------- Hero ---------- */
+    .hero { position: relative; overflow: hidden; text-align: center; padding: 64px 0 40px; isolation: isolate; }
+    .hero-fond { position: absolute; left: 0; right: 0; top: 0; height: 860px; z-index: -2; background: url("images/fond-stand.webp") center 40% / cover no-repeat; -webkit-mask-image: linear-gradient(180deg, #000 70%, transparent); mask-image: linear-gradient(180deg, #000 70%, transparent); }
+    .hero::before { content: ""; position: absolute; inset: 0; z-index: -1;
+      background:
+        radial-gradient(ellipse 34% 62% at 50% 34%, rgba(21,25,31,.82) 0%, rgba(21,25,31,.55) 55%, rgba(21,25,31,0) 100%),
+        linear-gradient(180deg, rgba(21,25,31,.25) 0%, rgba(21,25,31,0) 30%, rgba(21,25,31,.15) 60%, var(--fond) 100%); }
+    .hero-logo { width: 116px; height: 116px; margin: 0 auto; filter: drop-shadow(0 0 28px rgba(232,168,44,.35)); }
+    .hero h1 { margin: 14px 0 0; font-size: clamp(42px, 7vw, 72px); letter-spacing: .14em; font-weight: 800; line-height: 1.05;
+      background: linear-gradient(180deg, #FBD77A, var(--or) 60%, #C98A17); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .slogan { display: flex; align-items: center; justify-content: center; gap: 16px; color: #D7DBE0; font-size: clamp(17px, 2.2vw, 21px); margin: 8px 0 26px; letter-spacing: .03em; }
+    .slogan::before, .slogan::after { content: ""; height: 1px; width: min(90px, 12vw); background: linear-gradient(90deg, transparent, var(--or)); }
+    .slogan::after { transform: scaleX(-1); }
+    .gratuit { display: inline-block; color: var(--rouge); border: 2.5px solid var(--rouge); border-radius: 14px; padding: 4px 30px 6px; font-size: clamp(36px, 6vw, 54px); font-weight: 900; letter-spacing: .12em; background: rgba(21,25,31,.55); box-shadow: 0 0 34px -6px rgba(217,35,41,.55), inset 0 0 18px -8px rgba(217,35,41,.6); }
+    .pastilles { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin: 16px 0 30px; }
+    .pastilles span { border: 1.5px solid var(--or); color: var(--or); border-radius: 12px; padding: 7px 20px; font-weight: 800; font-size: clamp(16px, 2.2vw, 21px); letter-spacing: .06em; background: rgba(21,25,31,.55); }
+    .appel { color: #fff; font-weight: 700; font-size: clamp(16px, 2vw, 19px); margin: 20px 0 0; line-height: 1.5; }
+    .appel b { color: var(--or2); }
+    .engage { color: #D7DBE0; font-size: 15.5px; margin: 8px auto 0; max-width: 520px; }
+    .engage strong { color: #FF5A5F; }
+    .apk { margin-top: 26px; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+    .petit { color: var(--gris); font-size: 13.5px; margin: 0; }
+    .compteur { color: var(--or); font-weight: 700; font-size: 15px; min-height: 1.4em; margin-top: 4px; }
+
+    /* ---------- Téléphones ---------- */
+    .telephones { display: flex; justify-content: center; align-items: flex-end; gap: 22px; margin: 44px auto 0; padding: 10px 0 30px; perspective: 1400px; }
+    .tel { flex: 0 0 auto; width: 210px; border-radius: 34px; padding: 9px; position: relative;
+      background: linear-gradient(145deg, #F2CF7A 0%, #9C6E1C 22%, #2A2116 50%, #8C6420 78%, #F0C86A 100%);
+      box-shadow: 0 30px 60px -18px rgba(0,0,0,.85), 0 0 0 1px rgba(255,255,255,.06), 0 0 40px -10px rgba(232,168,44,.35); }
+    .tel::before { content: ""; position: absolute; top: 3px; left: 50%; width: 52px; height: 6px; transform: translateX(-50%); border-radius: 6px; background: #0b0d10; z-index: 2; }
+    .tel img { width: 100%; aspect-ratio: 9 / 16; height: auto; object-fit: cover; border-radius: 26px; background: #15191F; }
+    .tel.t1 { transform: rotate(-7deg) translateY(18px); }
+    .tel.t2 { transform: rotate(-2deg); }
+    .tel.t3 { transform: rotate(2deg); }
+    .tel.t4 { transform: rotate(7deg) translateY(18px); }
+
+    /* ---------- Sections ---------- */
+    section { padding: 70px 0; }
+    .titre { display: flex; align-items: center; justify-content: center; gap: 18px; text-align: center; font-size: clamp(22px, 3vw, 30px); font-weight: 700; margin: 0 0 36px; }
+    .titre::before, .titre::after { content: ""; height: 1px; flex: 0 1 110px; background: linear-gradient(90deg, transparent, var(--or)); }
+    .titre::after { transform: scaleX(-1); }
+    .titre em { font-style: normal; color: var(--or); }
+
+    .cartes { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+    .carte { background: linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.015)); border: 1px solid rgba(255,255,255,.07); border-radius: var(--rayon); padding: 20px 20px 18px; transition: border-color .2s, transform .2s; }
+    .carte:hover { border-color: var(--bord); transform: translateY(-3px); }
+    .carte .ico { font-size: 30px; line-height: 1; margin-bottom: 12px; }
+    .carte h3 { margin: 0 0 6px; color: var(--or); font-size: 17.5px; }
+    .carte p { margin: 0; color: #CDD2D9; font-size: 14.5px; line-height: 1.5; }
+
+    .local { display: grid; grid-template-columns: auto 1fr; gap: 30px; align-items: center; border: 1px solid rgba(232,168,44,.45); border-radius: 22px; padding: 30px 36px;
+      background: radial-gradient(ellipse at 0% 50%, rgba(232,168,44,.14), transparent 60%), rgba(255,255,255,.02); box-shadow: 0 0 50px -20px rgba(232,168,44,.35); }
+    .local-titre { display: flex; align-items: center; gap: 18px; padding-right: 30px; border-right: 1px solid rgba(232,168,44,.3); }
+    .local-titre span { font-size: 46px; }
+    .local-titre h2 { margin: 0; font-size: clamp(26px, 3.2vw, 34px); line-height: 1.1; color: var(--or); }
+    .local p { margin: 0; color: #D7DBE0; }
+    .local b { color: var(--or); }
+
+    .testeurs { text-align: center; }
+    .chiffres { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; margin-bottom: 26px; }
+    .chiffres div { min-width: 150px; border: 1px solid var(--bord); border-radius: var(--rayon); padding: 16px 22px; background: rgba(255,255,255,.025); }
+    .chiffres b { display: block; font-size: 40px; color: var(--or); line-height: 1.1; }
+    .chiffres small { color: var(--gris); font-size: 14px; }
+    .testeurs p { max-width: 620px; margin: 0 auto 24px; color: #D7DBE0; }
+
+    .etapes { display: grid; grid-template-columns: repeat(5, 1fr); gap: 10px; position: relative; }
+    .etape { text-align: center; padding: 0 6px; position: relative; }
+    .etape:not(:last-child)::after { content: "→"; position: absolute; right: -12px; top: 22px; color: var(--or); font-size: 22px; }
+    .etape .pic { width: 58px; height: 58px; margin: 0 auto 12px; border-radius: 16px; border: 1px solid var(--bord); display: flex; align-items: center; justify-content: center; font-size: 26px; background: rgba(255,255,255,.03); position: relative; }
+    .etape .num { position: absolute; top: -9px; left: -9px; width: 24px; height: 24px; border-radius: 50%; background: var(--or); color: #15191F; font-weight: 900; font-size: 13px; display: flex; align-items: center; justify-content: center; }
+    .etape p { margin: 0; font-size: 14px; color: #CDD2D9; line-height: 1.45; }
+    .etape b { color: var(--or); }
+    .note { margin: 34px auto 0; max-width: 760px; text-align: center; border: 1px solid var(--bord); border-radius: 999px; padding: 12px 22px; color: #D7DBE0; font-size: 15px; }
+    .note b { color: var(--or); }
+    details { max-width: 760px; margin: 22px auto 0; background: rgba(255,255,255,.025); border: 1px solid rgba(255,255,255,.07); border-radius: var(--rayon); padding: 14px 20px; }
+    summary { cursor: pointer; color: var(--or); font-weight: 700; }
+    details ol { padding-left: 22px; margin: 12px 0 4px; } details li { margin: 7px 0; color: #D7DBE0; }
+    details p { color: #D7DBE0; }
+
+    .avis { text-align: center; }
+    .avis p { color: #D7DBE0; max-width: 560px; margin: 0 auto 22px; }
+
+    footer { border-top: 1px solid rgba(232,168,44,.15); padding: 34px 0 40px; text-align: center; color: var(--gris); font-size: 14px; }
+    footer nav { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; margin-top: 10px; }
+    footer a { color: var(--gris); }
+    footer a:hover { color: var(--or); }
+
+    /* ---------- Responsive ---------- */
+    @media (max-width: 980px) {
+      .liens { display: none; }
+      .cartes { grid-template-columns: repeat(2, 1fr); }
+      .etapes { grid-template-columns: 1fr; gap: 14px; max-width: 520px; margin: 0 auto; }
+      .etape { display: grid; grid-template-columns: 58px 1fr; gap: 16px; align-items: center; text-align: left; }
+      .etape .pic { margin: 0; }
+      .etape:not(:last-child)::after { content: none; }
+      .local { grid-template-columns: 1fr; gap: 18px; padding: 26px 24px; }
+      .local-titre { border-right: 0; padding-right: 0; border-bottom: 1px solid rgba(232,168,44,.3); padding-bottom: 16px; }
+    }
+    @media (max-width: 760px) {
+      .hero { padding-top: 44px; }
+      .hero-fond { height: 640px; background-position: 50% 0; background-size: auto 100%; opacity: .9; }
+      .hero::before { background: radial-gradient(ellipse 80% 50% at 50% 30%, rgba(21,25,31,.8), rgba(21,25,31,.45) 70%, rgba(21,25,31,.25)), linear-gradient(180deg, transparent 50%, var(--fond) 100%); }
+      .telephones { justify-content: flex-start; overflow-x: auto; scroll-snap-type: x mandatory; gap: 16px; padding: 10px 22px 30px; margin: 34px -22px 0; perspective: none; scrollbar-width: none; }
+      .telephones::-webkit-scrollbar { display: none; }
+      .tel { width: 200px; scroll-snap-align: center; transform: none !important; }
+      section { padding: 54px 0; }
+      .btn-grand { width: 100%; padding: 17px 20px; }
+      .note { border-radius: 16px; }
+    }
+    @media (max-width: 480px) {
+      .cartes { grid-template-columns: 1fr; }
+      .slogan::before, .slogan::after, .titre::before, .titre::after { display: none; }
+      .tel { width: 170px; border-radius: 28px; padding: 7px; }
+      .tel img { border-radius: 22px; }
+      .bandeau { font-size: 14px; }
+      .marque span { display: none; }
+      .chiffres div { min-width: 0; flex: 1; padding: 14px 10px; }
+      .chiffres b { font-size: 32px; }
+    }
+    @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn, .carte { transition: none; } }
   </style>
 </head>
 <body>
-  <div class="page">
-    <a class="bandeauTesteurs" href="testeur.html">&#128591; Je cherche des testeurs pour le Play Store ! <span>Je veux aider &rarr;</span></a>
-    <header>
-      <img src="images/logo.svg" alt="Logo Tir Coach">
-      <h1>TIR COACH</h1>
-      <p class="slogan">Le carnet de tir dans ta poche</p>
-      <div class="gratuitGeant">GRATUIT</div>
-      <div class="gros-mots"><span>SANS PUB</span><span>100 % LOCAL</span></div>
-      <p style="color:#fff;font-weight:800;font-size:20px;margin:18px 0 0;line-height:1.4">Bientôt disponible sur Google Play Store.<br>Il faut 12 testeurs pendant 14 jours.</p>
-      <a id="testeurHaut" class="bouton" href="testeur.html">&#128591; Devenir testeur</a>
-      <p style="color:#fff;font-weight:700;font-size:17px;margin:6px 0 0;line-height:1.45">Cela ne t'engage à rien !<br>Mais cela permet de rendre cette application <span style="color:#ff5a5a">GRATUITE</span> pour tout le monde.</p>
-      <a id="telecharger" class="bouton" style="background:transparent;color:#e0a32e;border:2px solid #e0a32e;font-size:16px;padding:12px;margin-top:22px;max-width:360px" href="https://github.com/royvanmil/tir-coach/releases/latest/download/TirCoach.apk">&#11015;&#65039; Ou télécharger la version test (APK)</a>
-      <p class="petit">Fichier APK — environ 8 Mo — toujours la dernière version</p>
-      <p class="petit" id="versionDispo">Version disponible : <b id="numVersion">v1.0.16</b><span id="dateVersion"></span><br>Ta version : écrite en bas de l'écran d'accueil de l'appli.</p>
-      <p class="petit">&#9888;&#65039; L'appli n'est pas encore sur Google Play : ton téléphone va te demander quelques autorisations. <a href="#installer">Voir comment faire</a>.</p>
-      <p id="compteur" class="compteur"></p>
-    </header>
 
-    <div class="captures">
-      <img src="images/c1-accueil.jpg" alt="Écran d'accueil">
-      <img src="images/c2-menu.jpg" alt="Menu de l'appli">
-      <img src="images/c3-seance.jpg" alt="Une séance du carnet de tir">
-      <img src="images/c4-munitions.jpg" alt="Stock de munitions avec les calibres">
-      <img src="images/c5-apprendre.jpg" alt="Espace Apprendre">
-      <img src="images/c6-jeu.jpg" alt="Jeu de précision">
+  <a class="bandeau" href="testeur.html">&#128591; Je cherche des testeurs pour le Play Store ! <span>Je veux aider &rarr;</span></a>
+
+  <header class="nav">
+    <div class="conteneur">
+      <a class="marque" href="#haut"><img src="images/logo.svg" alt=""><span>TIR COACH</span></a>
+      <nav class="liens" aria-label="Navigation principale">
+        <a href="#fonctions">Fonctionnalités</a>
+        <a href="#confidentialite">Confidentialité</a>
+        <a href="#installer">Installation</a>
+        <a href="avis.html">Avis</a>
+      </nav>
+      <a id="testeurNav" class="btn btn-or btn-petit" href="testeur.html">&#128101; Devenir testeur</a>
+    </div>
+  </header>
+
+  <main id="haut">
+    <!-- ===================== HERO ===================== -->
+    <div class="hero">
+      <div class="hero-fond" role="presentation"></div>
+      <div class="conteneur">
+        <img class="hero-logo" src="images/logo.svg" alt="Logo Tir Coach : une cible dorée avec sept impacts rouges">
+        <h1>TIR COACH</h1>
+        <p class="slogan">Le carnet de tir dans ta poche</p>
+        <div class="gratuit">GRATUIT</div>
+        <div class="pastilles"><span>SANS PUB</span><span>100 % LOCAL</span></div>
+
+        <a id="testeurHaut" class="btn btn-or btn-grand" href="testeur.html">&#128101; Devenir testeur</a>
+        <p class="appel">Bientôt disponible sur Google Play Store.<br>Il faut <b>12 testeurs</b> pendant <b>14 jours</b>.</p>
+        <p class="engage">Cela ne t'engage à rien ! Mais cela permet de rendre cette application <strong>GRATUITE</strong> pour tout le monde.</p>
+
+        <div class="apk">
+          <a id="telecharger" class="btn btn-contour btn-moyen" href="https://github.com/royvanmil/tir-coach/releases/latest/download/TirCoach.apk">&#11015;&#65039; Ou télécharger la version test (APK)</a>
+          <p class="petit">Fichier APK — environ 8 Mo — toujours la dernière version</p>
+          <p class="petit" id="versionDispo">Version disponible : <b id="numVersion">v1.0.17</b><span id="dateVersion"></span> · Ta version : écrite en bas de l'écran d'accueil de l'appli.</p>
+          <p class="petit">&#9888;&#65039; Ton téléphone va te demander quelques autorisations. <a href="#installer">Voir comment faire</a>.</p>
+          <p id="compteur" class="compteur"></p>
+        </div>
+
+        <div class="telephones" aria-label="Captures d'écran de l'appli">
+          <div class="tel t1"><img src="images/e1-accueil.webp" alt="Écran d'accueil de Tir Coach" width="540" height="960" loading="lazy"></div>
+          <div class="tel t2"><img src="images/e2-menu.webp" alt="Menu de l'appli avec toutes les rubriques" width="540" height="960" loading="lazy"></div>
+          <div class="tel t3"><img src="images/e3-seance.webp" alt="Une séance du carnet de tir avec les armes tirées" width="540" height="960" loading="lazy"></div>
+          <div class="tel t4"><img src="images/e4-munitions.webp" alt="Stock de munitions avec les boutons plus et moins" width="540" height="960" loading="lazy"></div>
+        </div>
+      </div>
     </div>
 
-    <h2>Ce que fait Tir Coach</h2>
-    <div class="grille">
-      <div class="carte"><b>&#128214; Carnet de tir</b><br>Chaque séance : date, lieu, note sur 10, les armes tirées, les munitions, le nombre de coups, les photos de cibles et les scores.</div>
-      <div class="carte"><b>&#9989; Tirs contrôlés</b><br>Un compteur sur 12 mois, avec l'écart de 2 mois, pour savoir où tu en es.</div>
-      <div class="carte"><b>&#128452;&#65039; Mon râtelier</b><br>Tes armes en photos, les chargeurs, les modifications (organes de visée, détente…) et l'entretien.</div>
-      <div class="carte"><b>&#128230; Munitions</b><br>Ton stock à la maison, avec le dessin de chaque calibre. Les coups tirés se retirent tout seuls.</div>
-      <div class="carte"><b>&#128193; Mes papiers</b><br>Autorisations, papiers des armes, assurance : à montrer en plein écran en cas de contrôle.</div>
-      <div class="carte"><b>&#129706; Licence &amp; certificat</b><br>Ton numéro de licence en très grand (pratique pour le cahier de présence) et des rappels avant la fin de validité.</div>
-      <div class="carte"><b>&#128197; Stands &amp; tirs de contrôle</b><br>Les horaires de ton stand et les dates des tirs de contrôle, toujours sous la main.</div>
-      <div class="carte"><b>&#127891; Apprendre &amp; &#127919; jouer</b><br>Le petit lexique du tireur (calibres, lunettes, visée, réglementation) et un jeu de précision.</div>
+    <!-- ===================== FONCTIONS ===================== -->
+    <section id="fonctions">
+      <div class="conteneur">
+        <h2 class="titre"><span>Tout pour <em>progresser</em> et bien organiser ta pratique</span></h2>
+        <div class="cartes">
+          <article class="carte"><div class="ico">&#128214;</div><h3>Carnet de tir</h3><p>Chaque séance : date, stand, note sur 10, armes, calibres, munitions, coups tirés et photos de cartons.</p></article>
+          <article class="carte"><div class="ico">&#9989;</div><h3>Tirs d'assiduité</h3><p>Un compteur sur la saison (1er septembre → 31 août) : 3 séances espacées de 2 mois.</p></article>
+          <article class="carte"><div class="ico">&#128452;&#65039;</div><h3>Mon râtelier</h3><p>Tes armes en photos, les accessoires (red dot, lunette, silencieux…), les modifications et l'entretien.</p></article>
+          <article class="carte"><div class="ico">&#128230;</div><h3>Munitions</h3><p>Ton stock à la maison, calibre par calibre. Après une séance, tu choisis de le déduire ou non.</p></article>
+          <article class="carte"><div class="ico">&#128193;</div><h3>Mes papiers</h3><p>Autorisations, papiers des armes, assurance, factures, en photo ou en PDF, à montrer en plein écran.</p></article>
+          <article class="carte"><div class="ico">&#129706;</div><h3>Licence &amp; certificat</h3><p>Ton numéro de licence en très grand, ta licence en image ou PDF, et des rappels avant la fin.</p></article>
+          <article class="carte"><div class="ico">&#128197;</div><h3>Stands &amp; bloc-notes</h3><p>Les horaires de ton stand, les dates des tirs de contrôle et un bloc-notes pour tes codes d'accès.</p></article>
+          <article class="carte"><div class="ico">&#127919;</div><h3>Apprendre &amp; jouer</h3><p>Calibres, lunettes, MOA / MRAD avec calculette de clics, réglementation, et un jeu de précision.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== LOCAL ===================== -->
+    <section id="confidentialite" style="padding-top:10px">
+      <div class="conteneur">
+        <div class="local">
+          <div class="local-titre"><span aria-hidden="true">&#128274;</span><h2>100 % local,<br>vraiment</h2></div>
+          <p>Pas de compte, pas de pub, pas de suivi. Tes données et tes photos restent sur ton téléphone, dans le dossier <b>Documents/TirCoach</b>. Aucune de tes données n'est envoyée sur internet. L'appli peut seulement recevoir un petit message de Roy (nouvelle version, demande de testeurs…). <a href="confidentialite.html">Politique de confidentialité</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================== TESTEURS ===================== -->
+    <section class="testeurs" id="testeurs">
+      <div class="conteneur">
+        <h2 class="titre"><span>Aide Tir Coach à arriver sur <em>Google Play</em></span></h2>
+        <div class="chiffres">
+          <div><b>12</b><small>testeurs</small></div>
+          <div><b>14</b><small>jours</small></div>
+          <div><b>0 €</b><small>gratuit</small></div>
+        </div>
+        <p>Il suffit d'un téléphone Android et d'une adresse Gmail. Ton adresse sert uniquement à t'ajouter à la liste des testeurs sur Google Play.</p>
+        <a id="testeur" class="btn btn-or btn-grand" href="testeur.html">&#128101; Je veux être testeur</a>
+      </div>
+    </section>
+
+    <!-- ===================== INSTALLATION ===================== -->
+    <section id="installer">
+      <div class="conteneur">
+        <h2 class="titre"><span><em>Installer l'appli</em> (version test)</span></h2>
+        <div class="etapes">
+          <div class="etape"><div class="pic"><span class="num">1</span>&#11015;&#65039;</div><p>Sur ton téléphone Android, appuie sur <b>« Télécharger la version test »</b>.</p></div>
+          <div class="etape"><div class="pic"><span class="num">2</span>&#9888;&#65039;</div><p>Si le navigateur prévient que le fichier peut être dangereux, appuie sur <b>Télécharger quand même</b>.</p></div>
+          <div class="etape"><div class="pic"><span class="num">3</span>&#128230;</div><p>Quand c'est fini, ouvre <b>TirCoach.apk</b> dans tes téléchargements.</p></div>
+          <div class="etape"><div class="pic"><span class="num">4</span>&#9881;&#65039;</div><p>Si l'installation est bloquée : <b>Paramètres</b> → active <b>Autoriser cette source</b>, puis reviens.</p></div>
+          <div class="etape"><div class="pic"><span class="num">5</span>&#9654;&#65039;</div><p><b>Google Play Protect</b> analyse l'appli : appuie sur <b>Installer</b> (ou « Installer quand même »).</p></div>
+        </div>
+        <p class="note">&#8505;&#65039; <b>Mises à jour :</b> refais la même chose. La nouvelle version s'installe par-dessus l'ancienne, sans rien perdre.</p>
+        <details>
+          <summary>Plus de détails (APK, Xiaomi, Samsung…)</summary>
+          <p><b>C'est quoi un APK ?</b> C'est le fichier d'installation d'une appli Android, comme un « .exe » sur un ordinateur. Tant que Tir Coach n'est pas sur Google Play, on l'installe avec ce fichier.</p>
+          <p>Par sécurité, les téléphones bloquent les applis qui ne viennent pas du Play Store. C'est normal : il faut juste donner ton accord une fois.</p>
+          <ol>
+            <li>Si Android affiche « Pour votre sécurité, l'installation d'applis inconnues est bloquée » : appuie sur <b>Paramètres</b>, active <b>Autoriser cette source</b>, puis reviens en arrière.</li>
+            <li>Si Google Play Protect affiche un avertissement : appuie sur <b>Plus de détails</b> puis <b>Installer quand même</b>.</li>
+            <li>Sur certains téléphones (Xiaomi, Samsung…), une <b>analyse de sécurité</b> du fabricant se lance aussi : laisse-la finir, puis appuie sur <b>Installer</b> ou <b>OK</b>.</li>
+            <li>Ouvre Tir Coach. C'est prêt !</li>
+          </ol>
+        </details>
+      </div>
+    </section>
+
+    <!-- ===================== AVIS ===================== -->
+    <section class="avis" style="padding-top:20px">
+      <div class="conteneur">
+        <h2 class="titre"><span>Ton avis <em>compte</em></span></h2>
+        <p>Une idée, un souci, ton stand à ajouter ? Donne une note sur 10 et dis-moi ce qu'il faut améliorer.</p>
+        <a class="btn btn-contour btn-moyen" href="avis.html">&#11088; Les avis — donne le tien</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="conteneur">
+      Tir Coach — créé par Roy VAN MIL, tireur sportif, pour les tireurs.
+      <nav aria-label="Liens du bas">
+        <a href="testeur.html">Devenir testeur</a>
+        <a href="avis.html">Les avis</a>
+        <a href="confidentialite.html">Confidentialité</a>
+        <a href="https://github.com/royvanmil/tir-coach/releases/latest/download/TirCoach.apk">Télécharger l'APK</a>
+      </nav>
     </div>
-
-    <h2>&#128274; 100 % local, vraiment</h2>
-    <div class="carte">
-      Pas de compte, pas de pub, pas de suivi. Tes données et tes photos restent sur ton téléphone, dans le dossier <b>Documents/TirCoach</b>. Aucune de tes données n'est envoyée sur internet. L'appli peut seulement recevoir un petit message de Roy (nouvelle version, demande de testeurs…).
-      <a href="confidentialite.html">Politique de confidentialité</a>.
-    </div>
-
-    <h2 id="installer">Installer l'appli</h2>
-    <div class="carte">
-      <p><b>C'est quoi un APK ?</b> C'est le fichier d'installation d'une appli Android, comme un « .exe » sur un ordinateur. Tant que Tir Coach n'est pas sur Google Play, on l'installe avec ce fichier.</p>
-      <p>Par sécurité, les téléphones bloquent les applis qui ne viennent pas du Play Store. C'est normal : il faut juste donner ton accord une fois.</p>
-      <ol>
-        <li>Sur ton téléphone Android, appuie sur <b>« Télécharger l'appli »</b> en haut de cette page.</li>
-        <li>Si le navigateur prévient que « ce type de fichier peut être dangereux », appuie sur <b>Télécharger quand même</b>.</li>
-        <li>Quand c'est fini, appuie sur <b>Ouvrir</b> (ou ouvre <b>TirCoach.apk</b> dans tes téléchargements).</li>
-        <li>Si Android affiche « Pour votre sécurité, l'installation d'applis inconnues est bloquée » : appuie sur <b>Paramètres</b>, active <b>Autoriser cette source</b>, puis reviens en arrière.</li>
-        <li><b>Google Play Protect</b> analyse l'appli : attends quelques secondes, puis appuie sur <b>Installer</b>. S'il affiche un avertissement, appuie sur <b>Plus de détails</b> puis <b>Installer quand même</b>.</li>
-        <li>Sur certains téléphones (Xiaomi, Samsung…), une <b>analyse de sécurité</b> du fabricant se lance aussi : laisse-la finir, puis appuie sur <b>Installer</b> ou <b>OK</b>.</li>
-        <li>Ouvre Tir Coach. C'est prêt !</li>
-      </ol>
-      <p><b>Mises à jour :</b> refais la même chose. La nouvelle version s'installe par-dessus l'ancienne, sans rien perdre.</p>
-    </div>
-
-    <div class="bientot">
-      <b>&#11088; Bientôt sur Google Play !</b><br>
-      Tu veux faire partie des testeurs ? Envoie ton adresse Gmail (celle de ton Play Store, sur un téléphone Android).<br>
-      <a id="testeur" class="bouton" style="font-size:18px" href="testeur.html">&#9993;&#65039; Je veux être testeur</a>
-    </div>
-
-    <a class="bouton" href="avis.html">&#11088; Les avis — donne le tien</a>
-
-    <footer>
-      Tir Coach — créé par Roy VAN MIL, tireur sportif.<br>
-      <a href="avis.html">Une idée, un avis ? Dis-le-moi</a>
-    </footer>
-  </div>
+  </footer>
 
   <script>
     (function () {
@@ -128,24 +322,24 @@
         try { if (navigator.sendBeacon && navigator.sendBeacon(url)) return; } catch (e) {}
         try { fetch(url, { mode: 'cors', keepalive: true }); } catch (e) {}
       }
+      function $(id) { return document.getElementById(id); }
       // Visite (une fois par session)
       try { if (!sessionStorage.getItem('vu-tircoach')) { sessionStorage.setItem('vu-tircoach', '1'); compte('tircoach-page'); } } catch (e) { compte('tircoach-page'); }
       // Téléchargement et demande de test
-      document.getElementById('telecharger').addEventListener('click', function () { compte('tircoach-telechargement'); });
-      document.getElementById('testeur').addEventListener('click', function () { compte('tircoach-testeur'); });
-      document.getElementById('testeurHaut').addEventListener('click', function () { compte('tircoach-testeur'); });
+      $('telecharger').addEventListener('click', function () { compte('tircoach-telechargement'); });
+      ['testeur', 'testeurHaut', 'testeurNav'].forEach(function (id) { $(id).addEventListener('click', function () { compte('tircoach-testeur'); }); });
       // Dernière version publiée (GitHub)
       fetch('https://api.github.com/repos/royvanmil/tir-coach/releases/latest').then(function (r) { return r.json(); }).then(function (rel) {
         var m = /build-(\d+)/.exec(rel && rel.tag_name || '');
         if (!m) return;
-        document.getElementById('numVersion').textContent = 'v1.0.' + m[1];
-        if (rel.published_at) document.getElementById('dateVersion').textContent = ' du ' + new Date(rel.published_at).toLocaleDateString('fr-FR');
+        $('numVersion').textContent = 'v1.0.' + m[1];
+        if (rel.published_at) $('dateVersion').textContent = ' du ' + new Date(rel.published_at).toLocaleDateString('fr-FR');
       }).catch(function () {});
-      // Affichage du nombre de téléchargements
+      // Nombre de téléchargements
       fetch(API + '/periodes?cles=tircoach-telechargement').then(function (r) { return r.json(); }).then(function (s) {
         var d = s && s['tircoach-telechargement'];
         var n = d ? (d.total || 0) : 0;
-        if (n > 0) document.getElementById('compteur').textContent = '🎯 Déjà ' + n + ' téléchargement' + (n > 1 ? 's' : '') + ' !';
+        if (n > 0) $('compteur').textContent = '🎯 Déjà ' + n + ' téléchargement' + (n > 1 ? 's' : '') + ' !';
       }).catch(function () {});
     })();
   </script>
