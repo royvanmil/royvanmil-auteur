@@ -70,7 +70,7 @@
     .gratuit { display: inline-block; color: var(--rouge); border: 2.5px solid var(--rouge); border-radius: 14px; padding: 4px 30px 6px; font-size: clamp(36px, 6vw, 54px); font-weight: 900; letter-spacing: .12em; background: rgba(21,25,31,.55); box-shadow: 0 0 34px -6px rgba(217,35,41,.55), inset 0 0 18px -8px rgba(217,35,41,.6); }
     .pastilles { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin: 16px 0 30px; }
     .pastilles span { border: 1.5px solid var(--or); color: var(--or); border-radius: 12px; padding: 7px 20px; font-weight: 800; font-size: clamp(16px, 2.2vw, 21px); letter-spacing: .06em; background: rgba(21,25,31,.55); }
-    .appel { color: #fff; font-weight: 700; font-size: clamp(16px, 2vw, 19px); margin: 20px 0 0; line-height: 1.5; }
+    .appel { color: #fff; font-weight: 800; font-size: clamp(16px, 2vw, 19px); margin: 20px 0 0; line-height: 1.5; }
     .appel b { color: var(--or2); }
     .engage { color: #D7DBE0; font-size: 15.5px; margin: 8px auto 0; max-width: 520px; }
     .engage strong { color: #FF5A5F; }
@@ -186,7 +186,7 @@
       <nav class="liens" aria-label="Navigation principale">
         <a href="#fonctions">Fonctionnalités</a>
         <a href="#confidentialite">Confidentialité</a>
-        <a href="#installer">Installation</a>
+        <a href="testeur.html">Comment faire</a>
         <a href="avis.html">Avis</a>
       </nav>
       <a id="testeurNav" class="btn btn-or btn-petit" href="testeur.html">&#128101; Devenir testeur</a>
@@ -203,18 +203,8 @@
         <p class="slogan">Le carnet de tir dans ta poche</p>
         <div class="gratuit">GRATUIT</div>
         <div class="pastilles"><span>SANS PUB</span><span>100 % LOCAL</span></div>
-
         <a id="testeurHaut" class="btn btn-or btn-grand" href="testeur.html">&#128101; Devenir testeur</a>
-        <p class="appel">Bientôt disponible sur Google Play Store.<br>Il faut <b>12 testeurs</b> pendant <b>14 jours</b>.</p>
-        <p class="engage">Cela ne t'engage à rien ! Mais cela permet de rendre cette application <strong>GRATUITE</strong> pour tout le monde.</p>
-
-        <div class="apk">
-          <a id="telecharger" class="btn btn-contour btn-moyen" href="https://github.com/royvanmil/tir-coach/releases/latest/download/TirCoach.apk">&#11015;&#65039; Ou télécharger la version test (APK)</a>
-          <p class="petit">Fichier APK — environ 8 Mo — toujours la dernière version</p>
-          <p class="petit" id="versionDispo">Version disponible : <b id="numVersion">v1.0.17</b><span id="dateVersion"></span> · Ta version : écrite en bas de l'écran d'accueil de l'appli.</p>
-          <p class="petit">&#9888;&#65039; Ton téléphone va te demander quelques autorisations. <a href="#installer">Voir comment faire</a>.</p>
-          <p id="compteur" class="compteur"></p>
-        </div>
+        <p class="appel">Version test en cours : application 100 % gratuite à suivre.</p>
 
         <div class="telephones" aria-label="Captures d'écran de l'appli">
           <div class="tel t1"><img src="images/e1-accueil.webp" alt="Écran d'accueil de Tir Coach" width="540" height="960" loading="lazy"></div>
@@ -266,32 +256,6 @@
       </div>
     </section>
 
-    <!-- ===================== INSTALLATION ===================== -->
-    <section id="installer">
-      <div class="conteneur">
-        <h2 class="titre"><span><em>Installer l'appli</em> (version test)</span></h2>
-        <div class="etapes">
-          <div class="etape"><div class="pic"><span class="num">1</span>&#11015;&#65039;</div><p>Sur ton téléphone Android, appuie sur <b>« Télécharger la version test »</b>.</p></div>
-          <div class="etape"><div class="pic"><span class="num">2</span>&#9888;&#65039;</div><p>Si le navigateur prévient que le fichier peut être dangereux, appuie sur <b>Télécharger quand même</b>.</p></div>
-          <div class="etape"><div class="pic"><span class="num">3</span>&#128230;</div><p>Quand c'est fini, ouvre <b>TirCoach.apk</b> dans tes téléchargements.</p></div>
-          <div class="etape"><div class="pic"><span class="num">4</span>&#9881;&#65039;</div><p>Si l'installation est bloquée : <b>Paramètres</b> → active <b>Autoriser cette source</b>, puis reviens.</p></div>
-          <div class="etape"><div class="pic"><span class="num">5</span>&#9654;&#65039;</div><p><b>Google Play Protect</b> analyse l'appli : appuie sur <b>Installer</b> (ou « Installer quand même »).</p></div>
-        </div>
-        <p class="note">&#8505;&#65039; <b>Mises à jour :</b> refais la même chose. La nouvelle version s'installe par-dessus l'ancienne, sans rien perdre.</p>
-        <details>
-          <summary>Plus de détails (APK, Xiaomi, Samsung…)</summary>
-          <p><b>C'est quoi un APK ?</b> C'est le fichier d'installation d'une appli Android, comme un « .exe » sur un ordinateur. Tant que Tir Coach n'est pas sur Google Play, on l'installe avec ce fichier.</p>
-          <p>Par sécurité, les téléphones bloquent les applis qui ne viennent pas du Play Store. C'est normal : il faut juste donner ton accord une fois.</p>
-          <ol>
-            <li>Si Android affiche « Pour votre sécurité, l'installation d'applis inconnues est bloquée » : appuie sur <b>Paramètres</b>, active <b>Autoriser cette source</b>, puis reviens en arrière.</li>
-            <li>Si Google Play Protect affiche un avertissement : appuie sur <b>Plus de détails</b> puis <b>Installer quand même</b>.</li>
-            <li>Sur certains téléphones (Xiaomi, Samsung…), une <b>analyse de sécurité</b> du fabricant se lance aussi : laisse-la finir, puis appuie sur <b>Installer</b> ou <b>OK</b>.</li>
-            <li>Ouvre Tir Coach. C'est prêt !</li>
-          </ol>
-        </details>
-      </div>
-    </section>
-
     <!-- ===================== AVIS ===================== -->
     <section class="avis" style="padding-top:20px">
       <div class="conteneur">
@@ -309,7 +273,6 @@
         <a href="testeur.html">Devenir testeur</a>
         <a href="avis.html">Les avis</a>
         <a href="confidentialite.html">Confidentialité</a>
-        <a href="https://github.com/royvanmil/tir-coach/releases/latest/download/TirCoach.apk">Télécharger l'APK</a>
       </nav>
     </div>
   </footer>
@@ -325,22 +288,7 @@
       function $(id) { return document.getElementById(id); }
       // Visite (une fois par session)
       try { if (!sessionStorage.getItem('vu-tircoach')) { sessionStorage.setItem('vu-tircoach', '1'); compte('tircoach-page'); } } catch (e) { compte('tircoach-page'); }
-      // Téléchargement et demande de test
-      $('telecharger').addEventListener('click', function () { compte('tircoach-telechargement'); });
       ['testeur', 'testeurHaut', 'testeurNav'].forEach(function (id) { $(id).addEventListener('click', function () { compte('tircoach-testeur'); }); });
-      // Dernière version publiée (GitHub)
-      fetch('https://api.github.com/repos/royvanmil/tir-coach/releases/latest').then(function (r) { return r.json(); }).then(function (rel) {
-        var m = /build-(\d+)/.exec(rel && rel.tag_name || '');
-        if (!m) return;
-        $('numVersion').textContent = 'v1.0.' + m[1];
-        if (rel.published_at) $('dateVersion').textContent = ' du ' + new Date(rel.published_at).toLocaleDateString('fr-FR');
-      }).catch(function () {});
-      // Nombre de téléchargements
-      fetch(API + '/periodes?cles=tircoach-telechargement').then(function (r) { return r.json(); }).then(function (s) {
-        var d = s && s['tircoach-telechargement'];
-        var n = d ? (d.total || 0) : 0;
-        if (n > 0) $('compteur').textContent = '🎯 Déjà ' + n + ' téléchargement' + (n > 1 ? 's' : '') + ' !';
-      }).catch(function () {});
     })();
   </script>
 </body>

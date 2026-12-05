@@ -52,7 +52,7 @@
     <div class="tc-liens">
       <a href="./#fonctions">Fonctionnalités</a>
       <a href="confidentialite.html">Confidentialité</a>
-      <a href="./#installer">Installation</a>
+      <a href="testeur.html">Comment faire</a>
       <a href="avis.html">Avis</a>
     </div>
     <a class="tc-btn" href="testeur.html">&#128101; Devenir testeur</a>
@@ -138,6 +138,21 @@
       <p>C'est tout ! Ensuite, l'appli pourra être publiée pour tout le monde.</p>
     </div>
 
+    <h2 id="apk">Pas de Gmail ? La version test (APK)</h2>
+    <div class="carte">
+      <p>Tu peux aussi installer la version test directement depuis le site, sans passer par le Play Store.</p>
+      <a id="telecharger" class="bouton creux" style="margin:14px auto 6px" href="https://github.com/royvanmil/tir-coach/releases/latest/download/TirCoach.apk">&#11015;&#65039; Télécharger la version test (APK)</a>
+      <p class="petit">Version disponible : <b id="numVersion">v1.0.17</b><span id="dateVersion"></span> — ta version est écrite en bas de l'écran d'accueil de l'appli.</p>
+      <ol style="margin-top:14px">
+        <li>Sur ton téléphone Android, appuie sur <b>« Télécharger la version test »</b>.</li>
+        <li>Si le navigateur prévient que le fichier peut être dangereux, appuie sur <b>Télécharger quand même</b>.</li>
+        <li>Quand c'est fini, ouvre <b>TirCoach.apk</b> dans tes téléchargements.</li>
+        <li>Si l'installation est bloquée : <b>Paramètres</b> → active <b>Autoriser cette source</b>, puis reviens.</li>
+        <li><b>Google Play Protect</b> analyse l'appli : appuie sur <b>Installer</b> (ou « Plus de détails » → « Installer quand même »). Sur Xiaomi ou Samsung, laisse finir l'analyse du fabricant.</li>
+      </ol>
+      <p><b>Mises à jour :</b> refais la même chose. La nouvelle version s'installe par-dessus l'ancienne, sans rien perdre.</p>
+    </div>
+
     <h2>&#128274; Ton adresse</h2>
     <div class="carte confiance">
       <p>Ton adresse Gmail sert <b>uniquement</b> à t'ajouter à la liste des testeurs sur Google Play.</p>
@@ -166,6 +181,12 @@
       }
       try { if (!sessionStorage.getItem('vu-tircoach-testeur')) { sessionStorage.setItem('vu-tircoach-testeur', '1'); compte('tircoach-testeur-page'); } } catch (e) {}
       document.getElementById('testeur').addEventListener('click', function () { compte('tircoach-testeur'); });
+      document.getElementById('telecharger').addEventListener('click', function () { compte('tircoach-telechargement'); });
+      fetch('https://api.github.com/repos/royvanmil/tir-coach/releases/latest').then(function (r) { return r.json(); }).then(function (rel) {
+        var m = /build-(\d+)/.exec(rel && rel.tag_name || ''); if (!m) return;
+        document.getElementById('numVersion').textContent = 'v1.0.' + m[1];
+        if (rel.published_at) document.getElementById('dateVersion').textContent = ' du ' + new Date(rel.published_at).toLocaleDateString('fr-FR');
+      }).catch(function () {});
     })();
   </script>
 </body>
