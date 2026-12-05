@@ -1,0 +1,68 @@
+/* =====================================================================
+   Tir Coach — thème commun des pages annexes (avis, testeur, confidentialité)
+   Chargé APRÈS le style propre de chaque page : il le remplace.
+   ===================================================================== */
+:root {
+  --fond: #15191F; --carte: rgba(255,255,255,.035); --bord: rgba(255,255,255,.08);
+  --texte: #F4F4F5; --gris: #A3AAB5; --or: #E8A82C; --or2: #F6C453; --rouge: #D92329;
+}
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; color: var(--texte); line-height: 1.6; -webkit-font-smoothing: antialiased;
+  font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  background:
+    radial-gradient(ellipse 70% 420px at 50% 0, rgba(232,168,44,.13), transparent 70%),
+    var(--fond) !important;
+  background-attachment: scroll;
+}
+a { color: var(--or); }
+
+/* ---------- Bandeau + navigation ---------- */
+.tc-bandeau { display: block; background: var(--rouge); color: #fff; text-decoration: none; text-align: center; font-weight: 700; font-size: 15px; padding: 9px 14px; }
+.tc-bandeau span { display: inline-block; margin-left: 8px; background: #fff; color: var(--rouge); border-radius: 999px; padding: 1px 12px; font-size: 14px; font-weight: 800; }
+.tc-nav { position: sticky; top: 0; z-index: 50; background: rgba(21,25,31,.86); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid rgba(232,168,44,.15); }
+.tc-nav-in { max-width: 1140px; margin: 0 auto; padding: 0 22px; display: flex; align-items: center; justify-content: space-between; gap: 18px; height: 64px; }
+.tc-marque { display: flex; align-items: center; gap: 10px; text-decoration: none; color: var(--or); font-weight: 800; letter-spacing: 3px; font-size: 17px; white-space: nowrap; }
+.tc-marque img { width: 34px; height: 34px; }
+.tc-liens { display: flex; gap: 26px; }
+.tc-liens a { color: var(--texte); text-decoration: none; font-size: 15px; opacity: .85; }
+.tc-liens a:hover, .tc-liens a.actif { color: var(--or); opacity: 1; }
+.tc-btn { display: inline-flex; align-items: center; gap: 8px; text-decoration: none; font-weight: 800; font-size: 14px; padding: 9px 16px; border-radius: 11px; background: linear-gradient(180deg, var(--or2), var(--or)); color: #15191F; box-shadow: 0 8px 24px -8px rgba(232,168,44,.55); white-space: nowrap; }
+
+/* ---------- Page ---------- */
+.page { max-width: 820px !important; padding-top: 34px !important; }
+.retour { display: none !important; }
+header { text-align: center; }
+header img { filter: drop-shadow(0 0 22px rgba(232,168,44,.35)); }
+h1 {
+  font-weight: 800 !important; letter-spacing: .06em !important; line-height: 1.15 !important;
+  background: linear-gradient(180deg, #FBD77A, var(--or) 60%, #C98A17); -webkit-background-clip: text; background-clip: text; color: transparent !important;
+}
+h2 { display: flex; align-items: center; gap: 14px; color: var(--or) !important; font-weight: 700; }
+h2::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, rgba(232,168,44,.5), transparent); }
+.carte {
+  background: linear-gradient(180deg, rgba(255,255,255,.045), rgba(255,255,255,.015)) !important;
+  border: 1px solid var(--bord) !important; border-radius: 18px !important;
+}
+.bouton {
+  background: linear-gradient(180deg, var(--or2), var(--or)); color: #15191F;
+  border-radius: 14px !important; box-shadow: 0 10px 30px -8px rgba(232,168,44,.55);
+  transition: transform .15s, box-shadow .15s;
+}
+.bouton:hover { transform: translateY(-2px); box-shadow: 0 14px 36px -8px rgba(232,168,44,.75); }
+.bouton.creux { background: rgba(21,25,31,.5) !important; color: var(--or) !important; border: 1.5px solid var(--or) !important; box-shadow: none; }
+input[type=text], input[type=email], input[type=password], textarea {
+  background: rgba(0,0,0,.25) !important; border: 1px solid rgba(255,255,255,.12) !important; border-radius: 12px !important; color: var(--texte) !important;
+}
+input:focus, textarea:focus { outline: none; border-color: var(--or) !important; box-shadow: 0 0 0 3px rgba(232,168,44,.18); }
+.notes button { background: rgba(0,0,0,.25) !important; border: 1px solid rgba(255,255,255,.12) !important; }
+.notes button.choisi { background: linear-gradient(180deg, var(--or2), var(--or)) !important; border-color: var(--or) !important; color: #15191F !important; }
+footer { border-top: 1px solid rgba(232,168,44,.15); padding-top: 26px; }
+
+@media (max-width: 760px) {
+  .tc-liens { display: none; }
+  .tc-bandeau { font-size: 14px; }
+}
+@media (max-width: 420px) {
+  .tc-marque span { display: none; }
+}
