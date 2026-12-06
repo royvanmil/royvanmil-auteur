@@ -102,12 +102,27 @@
   <div class="num">Question 2</div>
   <h2>Roy s'occupe de TOUT ?</h2>
   <div class="carres">
-    <button class="carre vert" onclick="rep('achat','Roy');aller(3)"><span class="e">👍</span><b>OUI</b>
-      <small>Domaine 5&nbsp;ans inclus<br>50&nbsp;€&nbsp;TTC</small></button>
+    <button class="carre vert" onclick="rep('achat','Roy');aller('fac')"><span class="e">👍</span><b>OUI</b></button>
     <button class="carre rouge-c" onclick="rep('achat','Club');aller(3)"><span class="e">👎</span><b>NON</b>
       <small>Le club achète<br>lui-même</small></button>
   </div>
   <button class="retour" onclick="aller(1)">← Retour</button>
+</div>
+
+<!-- Facturation (si Roy s'occupe de tout) -->
+<div class="bulle etape" data-n="fac">
+  <div class="num">Facturation</div>
+  <h2>🧾 Roy s'occupe de tout</h2>
+  <div class="recap" style="font-size:1.1rem;padding-left:1.2rem">
+    <p>Roy achète le nom de domaine pour <b>5 ans</b>.</p>
+    <p style="margin-top:.5rem">Le club reçoit <b>UNE facture</b> de <b>Pro2Tec</b> :
+       <b>50 € TTC</b> (TVA comprise) pour l'achat du nom de domaine.</p>
+    <p style="margin-top:.5rem">C'est tout. Le site et les mises à jour sont gratuits.</p>
+  </div>
+  <input class="champ" id="facNom" placeholder="Nom pour la facture (ex. T.A.A. — Tireurs et Arquebusiers de l'Armagnac)">
+  <textarea class="champ" id="facAdresse" rows="3" placeholder="Adresse de facturation"></textarea>
+  <div class="bas"><button class="bouton rouge" style="min-width:220px" onclick="validerFac()">Suivant ➜</button></div>
+  <button class="retour" onclick="aller(2)">← Retour</button>
 </div>
 
 <!-- 3 -->
@@ -122,7 +137,7 @@
   </div>
   <input class="champ" id="autreDomaine" placeholder="✏️ Autre nom (ex. club-tir-eauze.fr)">
   <div class="bas"><button class="bouton" onclick="autreDom()">Valider cet autre nom</button></div>
-  <button class="retour" onclick="aller(2)">← Retour</button>
+  <button class="retour" onclick="aller(R.achat==='Roy'?'fac':2)">← Retour</button>
 </div>
 
 <!-- 4 -->
@@ -189,7 +204,7 @@
 
 <script>
 var R = {};
-var ordre = {1:10, 2:25, 3:40, 4:55, 5:70, 6:85, 7:100, non:100};
+var ordre = {1:10, 2:25, fac:32, 3:40, 4:55, 5:70, 6:85, 7:100, non:100};
 
 function rep(k, v){ R[k] = v; }
 
@@ -199,6 +214,14 @@ function aller(n){
   if (n == 4) remplir4();
   if (n == 7) remplir7();
   window.scrollTo({top: document.querySelector('.progres').offsetTop - 90, behavior: 'smooth'});
+}
+
+function validerFac(){
+  var n = document.getElementById('facNom'), a = document.getElementById('facAdresse');
+  if (!n.value.trim()) { n.focus(); return; }
+  if (!a.value.trim()) { a.focus(); return; }
+  rep('facNom', n.value.trim()); rep('facAdresse', a.value.trim().replace(/\n+/g, ', '));
+  aller(3);
 }
 
 function autreDom(){
@@ -212,7 +235,8 @@ function lignes4(){
            'Nom de domaine : <b>' + R.domaine + '</b>'];
   if (R.achat === 'Roy') {
     l.push('Roy achète le nom de domaine pour <b>5 ans</b>.');
-    l.push('Roy envoie une facture Pro2Tec au club : <b>50 € TTC</b>.');
+    l.push('Le club reçoit une facture Pro2Tec : <b>50 € TTC</b> (TVA comprise).');
+    if (R.facNom) l.push('Facture au nom de : <b>' + R.facNom + '</b> — ' + R.facAdresse);
   } else {
     l.push('Le club achète lui-même le nom de domaine.');
   }
