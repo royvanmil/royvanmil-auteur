@@ -38,7 +38,7 @@
 
   /* Compteur de visites (même Worker que royvanmil.fr) */
   var CLES = {'index.html':'taa-accueil','stands.html':'taa-stands','devenir-membre.html':'taa-devenir-membre',
-    'reglementation.html':'taa-armes-demarches','divers.html':'taa-divers','apprendre.html':'taa-apprendre','comment-ca-marche.html':'taa-comment',
+    'reglementation.html':'taa-armes-demarches','divers.html':'taa-divers','apprendre.html':'taa-apprendre','nouveau-site.html':'taa-nouveau-site','acheter-domaine.html':'taa-acheter-domaine',
     'espace-membres.html':'taa-espace-membres','membres-accueil.html':'taa-membres-accueil','tirs-controle.html':'taa-tirs-controle',
     'membres.html':'taa-qui-est-qui','reglement-interieur.html':'taa-reglement','ventes.html':'taa-ventes',
     'le-club.html':'taa-club','disciplines.html':'taa-disciplines','nouvelles.html':'taa-nouvelles','mentions-legales.html':'taa-mentions','jeu.html':'taa-jeu'};
