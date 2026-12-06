@@ -29,13 +29,13 @@
 }
 .carre:hover{transform:scale(1.04)}
 .carre:active{transform:scale(.97)}
-.carre .e{font-size:clamp(3.2rem,12vw,5rem);line-height:1}
-.carre b{font-size:clamp(1rem,3.5vw,1.3rem);line-height:1.2}
-.carre small{font-size:.85rem;opacity:.92;line-height:1.25}
-.vert{background:#2e9d4b}
-.vert-clair{background:#7cbf3a}
-.orange{background:#ef8a17}
-.rouge-c{background:var(--rouge)}
+.carre .e{font-size:clamp(3rem,11vw,4.6rem);line-height:1}
+.carre b{font-size:clamp(1.3rem,4.5vw,1.7rem);line-height:1.2;text-shadow:0 1px 3px rgba(0,0,0,.35)}
+.carre small{font-size:clamp(1rem,3.4vw,1.15rem);font-weight:700;line-height:1.3;text-shadow:0 1px 3px rgba(0,0,0,.4)}
+.vert{background:#1f7d3a}
+.vert-clair{background:#4f8f1c}
+.orange{background:#c96407}
+.rouge-c{background:#b71c1c}
 .bleu-c{background:var(--bleu)}
 
 /* Noms de domaine */
@@ -103,9 +103,9 @@
   <h2>Roy s'occupe de TOUT ?</h2>
   <div class="carres">
     <button class="carre vert" onclick="rep('achat','Roy');aller(3)"><span class="e">👍</span><b>OUI</b>
-      <small>Nom de domaine 5 ans inclus<br>Facture Pro2Tec : 50 € TTC</small></button>
+      <small>Domaine 5&nbsp;ans inclus<br>50&nbsp;€&nbsp;TTC</small></button>
     <button class="carre rouge-c" onclick="rep('achat','Club');aller(3)"><span class="e">👎</span><b>NON</b>
-      <small>Le club achète lui-même<br>le nom de domaine</small></button>
+      <small>Le club achète<br>lui-même</small></button>
   </div>
   <button class="retour" onclick="aller(1)">← Retour</button>
 </div>
@@ -142,7 +142,7 @@
 <!-- 5 -->
 <div class="bulle etape" data-n="5">
   <div class="num">Question 4</div>
-  <h2>Le site vous plaît ?</h2>
+  <h2>Ce site actuel, fait par Roy, vous plaît ?</h2>
   <div class="carres quatre">
     <button class="carre vert" onclick="rep('avis','Oui');rep('changer','');aller(7)"><span class="e">😀</span><b>OUI</b></button>
     <button class="carre vert-clair" onclick="rep('avis','Oui, avec des changements');aller(6)"><span class="e">🙂</span><b>OUI</b><small>avec des changements</small></button>
