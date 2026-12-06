@@ -3,304 +3,250 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Un instant, ou Deux… — Histoires audio pour aveugles et malvoyants — Roy Van Mil</title>
-<meta name="description" content="Écoutez gratuitement les microhistoires du livre « Un instant, ou Deux… » de Roy Van Mil, en version audio pensée pour les personnes aveugles et malvoyantes.">
+<title>Histoires audio — Un instant, ou Deux… — Roy Van Mil</title>
+<meta name="description" content="Écoutez gratuitement les microhistoires du livre « Un instant, ou Deux… » de Roy Van Mil, lues par Hervé Carrasco. Page accessible aux lecteurs d'écran.">
+<link rel="canonical" href="https://royvanmil.fr/Piste-Audio.html">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
 <style>
-  *{ margin:0; padding:0; box-sizing:border-box; }
-  html{ scroll-behavior:smooth; }
-  body{
-    font-family:Georgia,'Times New Roman',serif;
-    background:#ffffff;
-    color:#000000;
-    line-height:1.7;
-    font-size:1.3rem;
-    font-weight:bold;
-  }
-
-  /* Lien d'évitement : premier au clavier, saute au contenu */
-  .skip{
-    position:absolute;
-    left:-9999px;
-    top:0;
-    background:#000;
-    color:#fff;
-    padding:.8rem 1.4rem;
-    z-index:200;
-    font-size:1.2rem;
-  }
-  .skip:focus{ left:0; }
-
-  .wrap{
-    max-width:820px;
-    margin:0 auto;
-    padding:2.5rem 1.6rem 5rem;
-  }
-
-  .retour{
-    display:inline-block;
-    margin-bottom:2.5rem;
-    color:#0a4a86;
-    font-size:1.2rem;
-    text-decoration:underline;
-  }
-  .retour:focus{ outline:4px solid #000; outline-offset:3px; }
-
-  h1{
-    font-size:clamp(2rem,6vw,2.8rem);
-    line-height:1.25;
-    color:#000;
-    margin-bottom:1.2rem;
-    text-align:center;
-  }
-
-  .intro{
-    font-size:1.35rem;
-    margin-bottom:2.5rem;
-    text-align:center;
-  }
-
-  /* Bouton du mot de bienvenue */
-  .bienvenue{
-    text-align:center;
-    margin:0 0 3.5rem;
-    padding:2rem 1.5rem;
-    border:4px solid #000;
-    border-radius:8px;
-  }
-  .bienvenue p{
-    font-size:1.25rem;
-    margin-bottom:1.2rem;
-  }
-  .bienvenue audio{
-    width:100%;
-    max-width:600px;
-    height:56px;
-  }
-
-  /* Bloc d'une histoire */
-  .histoire{
-    margin:0 0 3.5rem;
-    padding-bottom:3rem;
-    border-bottom:3px solid #000;
-  }
-  .histoire:last-of-type{ border-bottom:none; }
-
-  .histoire h2{
-    font-size:clamp(1.6rem,5vw,2.1rem);
-    color:#000;
-    margin-bottom:1.3rem;
-    line-height:1.3;
-  }
-
-  .histoire audio{
-    width:100%;
-    max-width:640px;
-    height:56px;
-    display:block;
-    margin-bottom:1.2rem;
-  }
-
-  .telecharger{
-    display:inline-block;
-    color:#0a4a86;
-    font-size:1.15rem;
-    text-decoration:underline;
-  }
-  .telecharger:focus{ outline:4px solid #000; outline-offset:3px; }
-
-  /* Mention « à venir » */
-  .a-venir{
-    font-size:1.2rem;
-    padding:1.2rem 1.4rem;
-    border:3px dashed #000;
-    border-radius:6px;
-  }
-  .a-venir a{ color:#0a4a86; text-decoration:underline; }
-  .a-venir a:focus{ outline:4px solid #000; outline-offset:3px; }
-
-  /* Rectangle d'information en bas */
-  .info-bas{
-    margin-top:4rem;
-    padding:2rem 1.6rem;
-    border:4px solid #000;
-    border-radius:8px;
-    font-size:1.25rem;
-    text-align:center;
-  }
-  .info-bas .moche{
-    font-size:1.6rem;
-    font-weight:bold;
-    margin-bottom:1.4rem;
-  }
+/* Liste des histoires */
+.pistes{list-style:none;border-top:1px solid var(--line)}
+.piste{display:grid;grid-template-columns:56px 1fr auto;gap:18px;align-items:center;padding:18px 6px;border-bottom:1px solid var(--line)}
+.piste .num{font-family:"Playfair Display",Georgia,serif;font-size:1.5rem;color:#c9c4b8;text-align:center}
+.piste h3{font-size:1.25rem}
+.piste .etat{font-size:.82rem;color:#9a9a9a}
+.piste.dispo .num{color:var(--gold)}
+.lire{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:#fff;display:grid;place-items:center;cursor:pointer;transition:.2s;box-shadow:0 6px 14px -8px rgba(0,0,0,.25)}
+.lire:hover{border-color:var(--red)}
+.lire svg{width:18px;height:18px;fill:var(--red)}
+.lire .pause{display:none}
+.piste.joue .lire .play{display:none}
+.piste.joue .lire .pause{display:block}
+.piste.joue{background:var(--soft)}
+.barre{grid-column:2/4;display:none;align-items:center;gap:12px;font-size:.8rem;color:var(--txt)}
+.piste.ouverte .barre{display:flex}
+.barre input{flex:1;accent-color:var(--red);height:4px}
+.barre a{color:var(--txt);border-bottom:1px solid var(--line);white-space:nowrap}
+.barre a:hover{color:var(--ink)}
+.bienvenue{display:flex;align-items:center;gap:18px;margin:0 0 34px;padding:22px 26px;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:14px}
+.bienvenue .lire{flex:none}
+.bienvenue .barre{grid-column:auto}
+.voix{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:center}
+.voix img{border-radius:14px;filter:grayscale(1)}
+.voix h2{font-size:clamp(1.9rem,3.6vw,2.6rem);margin-bottom:16px}
+.voix p{margin-bottom:14px}
+@media(max-width:900px){.voix{grid-template-columns:1fr}}
+@media(max-width:560px){.piste{grid-template-columns:38px 1fr auto;gap:12px}.piste h3{font-size:1.08rem}.bienvenue{padding:18px}}
 </style>
 </head>
-<body>
+<body data-page="audio" data-compte="piste-audio">
 
-<a href="#contenu" class="skip">Aller directement aux histoires</a>
+<a href="#histoires" class="skip" data-i18n="skip">Aller directement aux histoires</a>
 
-<div class="wrap">
+<header id="entete"></header>
 
-  <a href="index.html" class="retour">← Retour à l'accueil</a>
+<main>
 
-  <main id="contenu">
+<!-- HÉROS -->
+<section style="padding-top:30px">
+  <div class="wrap">
+    <div class="panneau heros">
+      <div>
+        <div class="kicker" data-i18n="kicker">Gratuit · accessible</div>
+        <h1 data-i18n="titre">Des histoires <em>à écouter</em></h1>
+        <p class="chapo" data-i18n="chapo">Les microhistoires de « Un instant, ou Deux… », lues par un comédien. Gratuites pour tous, et pensées d'abord pour les personnes aveugles et malvoyantes.</p>
+        <div class="puces">
+          <span class="puce" id="nbDispo"></span>
+          <span class="puce" data-i18n="puceVoix">Lu par Hervé Carrasco</span>
+          <span class="puce" data-i18n="puceLangue">En français</span>
+        </div>
+        <div class="btns">
+          <a class="btn rouge" href="#histoires" data-i18n="ecouter">Écouter les histoires</a>
+          <a class="btn" href="audio-accessible.html" data-i18n="pourquoi">Pourquoi cette page ?</a>
+        </div>
+      </div>
+      <div class="couv-ronde">
+        <img src="img/couv-un-instant.png" alt="Couverture Un instant, ou Deux…">
+      </div>
+    </div>
+  </div>
+</section>
 
-    <h1>Un instant, ou Deux…</h1>
-    <p class="intro">16 microhistoires à écouter. 8 vous attendent déjà.</p>
+<!-- LES HISTOIRES -->
+<section id="histoires" class="serre">
+  <div class="wrap etroit">
+    <h2 class="titre">Un instant, <em>ou Deux…</em></h2>
 
-    <!-- Mot de bienvenue : déclenché par la personne, jamais automatique -->
-    <div class="bienvenue">
-      <p>Écoutez le mot de bienvenue&nbsp;:</p>
-      <audio controls preload="none">
-        <source src="audio/un-instant-ou-deux/00-bienvenue.mp3" type="audio/mpeg">
-        Votre navigateur ne peut pas lire l'audio. Vous pouvez télécharger le fichier.
-      </audio>
+    <div class="bienvenue piste dispo" data-src="audio/un-instant-ou-deux/00-bienvenue.mp3" data-titre="Mot de bienvenue">
+      <button class="lire" type="button" aria-label="Écouter le mot de bienvenue">
+        <svg class="play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg>
+        <svg class="pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>
+      </button>
+      <div style="flex:1">
+        <h3 data-i18n="bienvenue">Mot de bienvenue</h3>
+        <div class="barre"></div>
+      </div>
     </div>
 
-    <!-- ===== HISTOIRE 1 — disponible ===== -->
-    <div class="histoire">
-      <h2>1. Le bouton rouge</h2>
-      <audio controls preload="none">
-        <source src="audio/un-instant-ou-deux/01-le-bouton-rouge.mp3" type="audio/mpeg">
-        Votre navigateur ne peut pas lire l'audio.
-      </audio>
-      <a class="telecharger" href="audio/un-instant-ou-deux/01-le-bouton-rouge.mp3" download>Télécharger l'histoire 1 : Le bouton rouge (MP3)</a>
-    </div>
+    <ol class="pistes" id="liste"></ol>
+  </div>
+</section>
 
-    <!-- ===== HISTOIRE 2 — disponible ===== -->
-    <div class="histoire">
-      <h2>2. Les Deux</h2>
-      <audio controls preload="none">
-        <source src="audio/un-instant-ou-deux/02-les-deux.mp3" type="audio/mpeg">
-        Votre navigateur ne peut pas lire l'audio.
-      </audio>
-      <a class="telecharger" href="audio/un-instant-ou-deux/02-les-deux.mp3" download>Télécharger l'histoire 2 : Les Deux (MP3)</a>
+<!-- LA VOIX -->
+<section>
+  <div class="wrap">
+    <div class="voix">
+      <img src="img/herve-carrasco-1.jpg" alt="Hervé Carrasco en studio">
+      <div>
+        <div class="kicker" data-i18n="vKicker">La voix</div>
+        <h2>Hervé <em>Carrasco</em></h2>
+        <p data-i18n="vTexte1">Comédien voix-off, il enregistre les histoires dans son studio. Pubs, doublages… et maintenant des microhistoires.</p>
+        <p data-i18n="vTexte2">Les nouvelles histoires arrivent au fil des enregistrements. Chaque don aide à en enregistrer une de plus.</p>
+        <div class="btns" style="margin-top:10px">
+          <a class="btn" href="https://www.leetchi.com/fr/c/des-histoires-pour-aveugles-1218180" target="_blank" rel="noopener" onclick="compte('audio-don')" data-i18n="don">Faire un don</a>
+          <a class="btn" href="un-instant.html" data-i18n="livre">Voir le livre</a>
+        </div>
+      </div>
     </div>
+  </div>
+</section>
 
-    <!-- ===== HISTOIRE 3 — disponible ===== -->
-    <div class="histoire">
-      <h2>3. La main qui fait du bien</h2>
-      <audio controls preload="none">
-        <source src="audio/un-instant-ou-deux/03-la-main-qui-fait-du-bien.mp3" type="audio/mpeg">
-        Votre navigateur ne peut pas lire l'audio.
-      </audio>
-      <a class="telecharger" href="audio/un-instant-ou-deux/03-la-main-qui-fait-du-bien.mp3" download>Télécharger l'histoire 3 : La main qui fait du bien (MP3)</a>
+<!-- BANDEAU -->
+<section class="serre" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="bandeau">
+      <div>
+        <div class="kicker" data-i18n="bKicker">Le livre papier</div>
+        <h2>Un instant, <em>ou Deux…</em></h2>
+      </div>
+      <div class="btns">
+        <a class="btn blanc" href="https://amzn.eu/d/0fEAc7cG" target="_blank" rel="noopener" onclick="compte('audio-amazon')" data-i18n="commander">Commander sur Amazon →</a>
+      </div>
     </div>
+  </div>
+</section>
 
-    <!-- ===== HISTOIRE 4 — disponible ===== -->
-    <div class="histoire">
-      <h2>4. Les Dormeurs</h2>
-      <audio controls preload="none">
-        <source src="audio/un-instant-ou-deux/04-les-dormeurs.mp3" type="audio/mpeg">
-        Votre navigateur ne peut pas lire l'audio.
-      </audio>
-      <a class="telecharger" href="audio/un-instant-ou-deux/04-les-dormeurs.mp3" download>Télécharger l'histoire 4 : Les Dormeurs (MP3)</a>
-    </div>
+</main>
 
-    <!-- ===== HISTOIRE 5 — à venir ===== -->
-    <div class="histoire">
-      <h2>5. Je sais déjà</h2>
-      <p class="a-venir">Audio à venir. Vous pouvez aider à financer l'enregistrement via la <a href="https://www.leetchi.com/fr/c/des-histoires-pour-aveugles-1218180" target="_blank" rel="noopener noreferrer">cagnotte Leetchi</a>.</p>
-    </div>
+<footer id="pied"></footer>
 
-    <!-- ===== HISTOIRE 6 — à venir ===== -->
-    <div class="histoire">
-      <h2>6. L'Autre Monde</h2>
-      <p class="a-venir">Audio à venir. Vous pouvez aider à financer l'enregistrement via la <a href="https://www.leetchi.com/fr/c/des-histoires-pour-aveugles-1218180" target="_blank" rel="noopener noreferrer">cagnotte Leetchi</a>.</p>
-    </div>
-
-    <!-- ===== HISTOIRE 7 — à venir ===== -->
-    <div class="histoire">
-      <h2>7. La Révolution numérique</h2>
-      <p class="a-venir">Audio à venir. Vous pouvez aider à financer l'enregistrement via la <a href="https://www.leetchi.com/fr/c/des-histoires-pour-aveugles-1218180" target="_blank" rel="noopener noreferrer">cagnotte Leetchi</a>.</p>
-    </div>
-
-    <!-- ===== HISTOIRE 8 — à venir ===== -->
-    <div class="histoire">
-      <h2>8. Présences passées</h2>
-      <p class="a-venir">Audio à venir. Vous pouvez aider à financer l'enregistrement via la <a href="https://www.leetchi.com/fr/c/des-histoires-pour-aveugles-1218180" target="_blank" rel="noopener noreferrer">cagnotte Leetchi</a>.</p>
-    </div>
-
-    <!-- ===== HISTOIRE 9 — disponible ===== -->
-    <div class="histoire">
-      <h2>9. La Bouteille d'Armagnac</h2>
-      <audio controls preload="none">
-        <source src="audio/un-instant-ou-deux/09-la-bouteille-d-armagnac.mp3" type="audio/mpeg">
-        Votre navigateur ne peut pas lire l'audio.
-      </audio>
-      <a class="telecharger" href="audio/un-instant-ou-deux/09-la-bouteille-d-armagnac.mp3" download>Télécharger l'histoire 9 : La Bouteille d'Armagnac (MP3)</a>
-    </div>
-
-    <!-- ===== HISTOIRE 10 — disponible ===== -->
-    <div class="histoire">
-      <h2>10. Le Banquet invisible</h2>
-      <audio controls preload="none">
-        <source src="audio/un-instant-ou-deux/10-le-banquet-invisible.mp3" type="audio/mpeg">
-        Votre navigateur ne peut pas lire l'audio.
-      </audio>
-      <a class="telecharger" href="audio/un-instant-ou-deux/10-le-banquet-invisible.mp3" download>Télécharger l'histoire 10 : Le Banquet invisible (MP3)</a>
-    </div>
-
-    <!-- ===== HISTOIRE 11 — à venir ===== -->
-    <div class="histoire">
-      <h2>11. Le Casque</h2>
-      <p class="a-venir">Audio à venir. Vous pouvez aider à financer l'enregistrement via la <a href="https://www.leetchi.com/fr/c/des-histoires-pour-aveugles-1218180" target="_blank" rel="noopener noreferrer">cagnotte Leetchi</a>.</p>
-    </div>
-
-    <!-- ===== HISTOIRE 12 — à venir ===== -->
-    <div class="histoire">
-      <h2>12. La Valise</h2>
-      <p class="a-venir">Audio à venir. Vous pouvez aider à financer l'enregistrement via la <a href="https://www.leetchi.com/fr/c/des-histoires-pour-aveugles-1218180" target="_blank" rel="noopener noreferrer">cagnotte Leetchi</a>.</p>
-    </div>
-
-    <!-- ===== HISTOIRE 13 — disponible ===== -->
-    <div class="histoire">
-      <h2>13. La vidéo savait</h2>
-      <audio controls preload="none">
-        <source src="audio/un-instant-ou-deux/13-la-video-savait.mp3" type="audio/mpeg">
-        Votre navigateur ne peut pas lire l'audio.
-      </audio>
-      <a class="telecharger" href="audio/un-instant-ou-deux/13-la-video-savait.mp3" download>Télécharger l'histoire 13 : La vidéo savait (MP3)</a>
-    </div>
-
-    <!-- ===== HISTOIRE 14 — à venir ===== -->
-    <div class="histoire">
-      <h2>14. Le vieux four</h2>
-      <p class="a-venir">Audio à venir. Vous pouvez aider à financer l'enregistrement via la <a href="https://www.leetchi.com/fr/c/des-histoires-pour-aveugles-1218180" target="_blank" rel="noopener noreferrer">cagnotte Leetchi</a>.</p>
-    </div>
-
-    <!-- ===== HISTOIRE 15 — disponible ===== -->
-    <div class="histoire">
-      <h2>15. Ma Tante</h2>
-      <audio controls preload="none">
-        <source src="audio/un-instant-ou-deux/15-ma-tante.mp3" type="audio/mpeg">
-        Votre navigateur ne peut pas lire l'audio.
-      </audio>
-      <a class="telecharger" href="audio/un-instant-ou-deux/15-ma-tante.mp3" download>Télécharger l'histoire 15 : Ma Tante (MP3)</a>
-    </div>
-
-    <!-- ===== HISTOIRE 16 — à venir ===== -->
-    <div class="histoire">
-      <h2>16. La Décision finale</h2>
-      <p class="a-venir">Audio à venir. Vous pouvez aider à financer l'enregistrement via la <a href="https://www.leetchi.com/fr/c/des-histoires-pour-aveugles-1218180" target="_blank" rel="noopener noreferrer">cagnotte Leetchi</a>.</p>
-    </div>
-
-    <!-- Rectangle d'information en bas -->
-    <div class="info-bas">
-      <p class="moche">Cette page est moche… mais pratique pour les malvoyants et aveugles.</p>
-      <p>Cette page est faite spécialement pour les personnes malvoyantes et aveugles. Les outils de lecture d'écran de vos appareils sont pleinement pris en charge par ce site.</p>
-    </div>
-
-  </main>
-</div>
+<audio id="lecteur" preload="none"></audio>
 
 <script>
-  var API = "https://compteurs.royvanmil86.workers.dev";
-  function compte(cle){
-    try{ fetch(API + "/compte?c=" + cle, {mode:"cors", keepalive:true}); }catch(e){}
-  }
-  compte("piste-audio");
-</script>
+window.TEXTES = {
+  fr:{ skip:"Aller directement aux histoires", kicker:"Gratuit · accessible", titre:"Des histoires <em>à écouter</em>",
+       chapo:"Les microhistoires de « Un instant, ou Deux… », lues par un comédien. Gratuites pour tous, et pensées d'abord pour les personnes aveugles et malvoyantes.",
+       puceVoix:"Lu par Hervé Carrasco", puceLangue:"En français", ecouter:"Écouter les histoires", pourquoi:"Pourquoi cette page ?",
+       bienvenue:"Mot de bienvenue", vKicker:"La voix",
+       vTexte1:"Comédien voix-off, il enregistre les histoires dans son studio. Pubs, doublages… et maintenant des microhistoires.",
+       vTexte2:"Les nouvelles histoires arrivent au fil des enregistrements. Chaque don aide à en enregistrer une de plus.",
+       don:"Faire un don", livre:"Voir le livre", bKicker:"Le livre papier", commander:"Commander sur Amazon →",
+       dispo:"histoires disponibles", aVenir:"Bientôt en audio", telecharger:"Télécharger (MP3)", ecouterT:"Écouter : ", pauseT:"Pause : " },
+  en:{ skip:"Go straight to the stories", kicker:"Free · accessible", titre:"Stories <em>to listen to</em>",
+       chapo:"The short stories of « Un instant, ou Deux… », read by an actor. Free for everyone, and designed first for blind and visually impaired people.",
+       puceVoix:"Read by Hervé Carrasco", puceLangue:"In French", ecouter:"Listen to the stories", pourquoi:"Why this page?",
+       bienvenue:"Welcome message", vKicker:"The voice",
+       vTexte1:"A voice-over actor, he records the stories in his studio. Adverts, dubbing… and now short stories.",
+       vTexte2:"New stories arrive as they are recorded. Every donation helps record one more.",
+       don:"Make a donation", livre:"See the book", bKicker:"The printed book", commander:"Order on Amazon →",
+       dispo:"stories available", aVenir:"Audio coming soon", telecharger:"Download (MP3)", ecouterT:"Listen: ", pauseT:"Pause: " },
+  nl:{ skip:"Direct naar de verhalen", kicker:"Gratis · toegankelijk", titre:"Verhalen <em>om te luisteren</em>",
+       chapo:"De korte verhalen van « Un instant, ou Deux… », voorgelezen door een acteur. Gratis voor iedereen, en vooral bedoeld voor blinden en slechtzienden.",
+       puceVoix:"Voorgelezen door Hervé Carrasco", puceLangue:"In het Frans", ecouter:"Luister naar de verhalen", pourquoi:"Waarom deze pagina?",
+       bienvenue:"Welkomstwoord", vKicker:"De stem",
+       vTexte1:"Als voice-over-acteur neemt hij de verhalen op in zijn studio. Reclames, nasynchronisatie… en nu korte verhalen.",
+       vTexte2:"Nieuwe verhalen komen erbij zodra ze zijn opgenomen. Elke donatie helpt er één meer op te nemen.",
+       don:"Doneren", livre:"Bekijk het boek", bKicker:"Het papieren boek", commander:"Bestellen op Amazon →",
+       dispo:"verhalen beschikbaar", aVenir:"Binnenkort als audio", telecharger:"Downloaden (MP3)", ecouterT:"Luister: ", pauseT:"Pauze: " }
+};
 
-<script src="/app-retour.js" defer></script>
+/* Les 16 histoires — mettre le nom du fichier MP3 quand il est prêt */
+var HISTOIRES = [
+  ["Le bouton rouge","01-le-bouton-rouge.mp3"],
+  ["Les Deux","02-les-deux.mp3"],
+  ["La main qui fait du bien","03-la-main-qui-fait-du-bien.mp3"],
+  ["Les Dormeurs","04-les-dormeurs.mp3"],
+  ["Je sais déjà",""],
+  ["L'Autre Monde",""],
+  ["La Révolution numérique",""],
+  ["Présences passées",""],
+  ["La Bouteille d'Armagnac","09-la-bouteille-d-armagnac.mp3"],
+  ["Le Banquet invisible","10-le-banquet-invisible.mp3"],
+  ["Le Casque",""],
+  ["La Valise",""],
+  ["La vidéo savait","13-la-video-savait.mp3"],
+  ["Le vieux four",""],
+  ["Ma Tante","15-ma-tante.mp3"],
+  ["La Décision finale",""]
+];
+var DOSSIER = "audio/un-instant-ou-deux/";
+</script>
+<script src="js/site.js"></script>
+<script>
+(function(){
+  function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];}); }
+  function T(k){ var l=document.documentElement.lang||"fr"; return (TEXTES[l]||TEXTES.fr)[k]; }
+  var PLAY='<svg class="play" viewBox="0 0 24 24"><path d="M8 5v14l11-7z"/></svg><svg class="pause" viewBox="0 0 24 24"><path d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>';
+
+  /* construire la liste */
+  var liste = document.getElementById("liste");
+  liste.innerHTML = HISTOIRES.map(function(h,i){
+    var n=i+1, ok=!!h[1];
+    return '<li class="piste'+(ok?' dispo':'')+'"'+(ok?' data-src="'+DOSSIER+esc(h[1])+'" data-titre="'+esc(h[0])+'"':'')+'>'+
+      '<span class="num" aria-hidden="true">'+n+'</span>'+
+      '<div><h3>'+esc(h[0])+'</h3>'+(ok?'':'<span class="etat" data-a-venir></span>')+'</div>'+
+      (ok?'<button class="lire" type="button">'+PLAY+'</button>':'<span></span>')+
+      (ok?'<div class="barre"></div>':'')+
+    '</li>';
+  }).join("");
+
+  var nb = HISTOIRES.filter(function(h){return h[1];}).length;
+  function textes(){
+    document.getElementById("nbDispo").textContent = nb+" / "+HISTOIRES.length+" "+T("dispo");
+    document.querySelectorAll("[data-a-venir]").forEach(function(e){ e.textContent=T("aVenir"); });
+    document.querySelectorAll(".piste.dispo").forEach(function(p){
+      var b=p.querySelector(".lire"); var joue=p.classList.contains("joue");
+      b.setAttribute("aria-label",(joue?T("pauseT"):T("ecouterT"))+p.getAttribute("data-titre"));
+      var a=p.querySelector(".barre a"); if(a) a.textContent=T("telecharger");
+    });
+  }
+
+  /* lecteur unique */
+  var audio = document.getElementById("lecteur"), courante=null;
+  function fmt(s){ if(!isFinite(s)) return "0:00"; s=Math.floor(s); return Math.floor(s/60)+":"+String(s%60).padStart(2,"0"); }
+  function barre(p){
+    var b=p.querySelector(".barre");
+    if(!b.innerHTML){
+      b.innerHTML='<span class="t">0:00</span><input type="range" min="0" max="100" value="0" step="0.1" aria-label="Position"><span class="d">0:00</span><a href="'+p.getAttribute("data-src")+'" download></a>';
+      b.querySelector("input").addEventListener("input",function(){ if(courante===p && audio.duration) audio.currentTime=this.value/100*audio.duration; });
+    }
+    return b;
+  }
+  function etat(){
+    document.querySelectorAll(".piste.dispo").forEach(function(p){ p.classList.toggle("joue", p===courante && !audio.paused); });
+    textes();
+  }
+  document.querySelectorAll(".piste.dispo").forEach(function(p){
+    p.querySelector(".lire").addEventListener("click",function(){
+      if(courante===p){ audio.paused?audio.play():audio.pause(); return; }
+      if(courante) courante.classList.remove("ouverte");
+      courante=p; barre(p); p.classList.add("ouverte");
+      audio.src=p.getAttribute("data-src"); audio.play();
+      textes();
+      try{ compte("audio-"+p.getAttribute("data-src").split("/").pop().replace(".mp3","")); }catch(e){}
+    });
+  });
+  audio.addEventListener("play",etat); audio.addEventListener("pause",etat); audio.addEventListener("ended",etat);
+  audio.addEventListener("timeupdate",function(){
+    if(!courante) return; var b=courante.querySelector(".barre");
+    b.querySelector(".t").textContent=fmt(audio.currentTime);
+    b.querySelector(".d").textContent=fmt(audio.duration);
+    if(audio.duration) b.querySelector("input").value=audio.currentTime/audio.duration*100;
+  });
+  textes(); document.addEventListener("langue",textes);
+})();
+</script>
 </body>
 </html>

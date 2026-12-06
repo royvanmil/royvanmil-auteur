@@ -3,852 +3,287 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Roy Van Mil — Auteur | Technique, microhistoires & roman</title>
-<meta name="description" content="Découvrez les livres de Roy Van Mil : le livre technique Cette maison, les recueils de microhistoires Un instant, ou Deux… et Un instant, ou Trois…, et le roman La Cloche des Morts.">
+<title>Roy Van Mil — Auteur | Microhistoires, roman & livre technique</title>
+<meta name="description" content="Les livres de Roy Van Mil : les recueils de microhistoires Un instant, ou Deux…, Trois… et bientôt Quatre…, le roman La Cloche des Morts et le livre technique Cette maison.">
 <meta name="author" content="Roy Van Mil">
 <link rel="canonical" href="https://royvanmil.fr/">
-
 <meta property="og:type" content="website">
 <meta property="og:title" content="Roy Van Mil — Auteur">
-<meta property="og:description" content="Technique, microhistoires et roman : choisissez votre livre.">
+<meta property="og:description" content="Microhistoires, roman et livre technique : choisissez votre livre.">
 <meta property="og:image" content="https://royvanmil.fr/img/og-image.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="629">
-<meta property="og:image:alt" content="Les livres de Roy Van Mil : Un instant, ou Trois…, Un instant, ou Deux… et Cette maison, elle vaut vraiment le prix ?">
 <meta property="og:url" content="https://royvanmil.fr/">
 <meta name="twitter:card" content="summary_large_image">
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-<style>
-:root{
-  --bg:#f3f7f9;
-  --paper:#fff;
-  --paper-soft:#e9f1f4;
-  --ink:#22364a;
-  --muted:#56687a;
-  --orange:#ff7a00;
-  --wine:#2e6e73;
-  --wine-dark:#235a5e;
-  --blue-soft:#edf3f5;
-  --bronze-soft:#eaf1ee;
-  --line:#d9e4ea;
-  --shadow:0 18px 50px rgba(30,55,75,.10);
-  --shadow-soft:0 8px 28px rgba(30,55,75,.07);
-  --radius:28px;
-  --max:1200px;
-}
-
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0;
-  color:var(--ink);
-  background:
-    radial-gradient(circle at 8% 4%,rgba(120,170,205,.12),transparent 24rem),
-    radial-gradient(circle at 92% 8%,rgba(46,110,115,.05),transparent 28rem),
-    var(--bg);
-  font-family:Inter,Arial,sans-serif;
-  line-height:1.6;
-}
-img{display:block;max-width:100%}
-a{color:inherit;text-decoration:none}
-button{font:inherit}
-
-.sr-only{
-  position:absolute!important;
-  width:1px!important;height:1px!important;
-  padding:0!important;margin:-1px!important;
-  overflow:hidden!important;
-  clip:rect(0,0,0,0)!important;
-  white-space:nowrap!important;
-  border:0!important;
-}
-.wrap{width:min(calc(100% - 36px),var(--max));margin:auto}
-
-/* ===== Bandeau orange audio ===== */
-.bandeau-audio{
-  display:flex;align-items:center;justify-content:center;gap:.75rem;
-  width:100%;padding:.82rem 1rem;
-  color:#19120b;background:#ff7a00;
-  text-align:center;
-  font-family:"Cormorant Garamond",Georgia,serif;
-  border-bottom:2px solid rgba(73,38,5,.25);
-  position:relative;z-index:70;
-}
-.bandeau-audio:hover,.bandeau-audio:focus-visible{background:#ff9638}
-.bandeau-audio__icone{font-size:1.5rem}
-.bandeau-audio__txt{font-size:clamp(1.05rem,2.5vw,1.35rem);line-height:1.15}
-.bandeau-audio__txt strong{font-weight:700}
-.bandeau-audio__sous{
-  display:block;
-  font-family:Inter,Arial,sans-serif;
-  font-size:.75rem;font-weight:600;margin-top:.1rem;
-}
-
-/* ===== Navigation ===== */
-.site-header{
-  position:sticky;top:0;z-index:60;
-  background:rgba(243,247,249,.94);
-  backdrop-filter:blur(15px);
-  border-bottom:1px solid rgba(214,226,233,.9);
-}
-.nav{min-height:74px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.brand{display:flex;flex-direction:column;align-items:center;min-width:max-content}
-.brand-logo{height:54px;width:auto}
-.brand small{
-  display:block;margin-top:-.15rem;
-  color:var(--muted);font-size:.68rem;
-  text-transform:uppercase;letter-spacing:.12em;font-weight:700;
-}
-.nav-right{display:flex;align-items:center;gap:24px}
-.menu{display:flex;gap:12px;align-items:center}
-.menu a{
-  display:inline-flex;align-items:center;gap:8px;
-  min-height:48px;padding:0 20px;border-radius:999px;
-  font-size:1.02rem;font-weight:800;color:#fff;
-  box-shadow:0 8px 20px rgba(30,55,75,.18);
-  transition:transform .2s ease,filter .2s ease;
-}
-.menu a:hover{transform:translateY(-2px);filter:brightness(1.1)}
-.menu-ico{font-size:1.25rem;line-height:1}
-.m-video{background:#7a1018;box-shadow:0 8px 20px rgba(122,16,24,.28)}
-.m-audio{background:#1f3a5f}
-.m-contact{background:#111}
-.m-avis{
-  background:#e69500;color:#1d1208!important;
-  animation:clignote 2s ease-in-out infinite;
-}
-@keyframes clignote{
-  0%,60%,100%{background:#e69500;box-shadow:0 8px 20px rgba(30,55,75,.18);transform:scale(1)}
-  75%{background:#ffbf1f;box-shadow:0 0 0 6px rgba(255,191,31,.35),0 8px 24px rgba(230,149,0,.5);transform:scale(1.07)}
-}
-@media(prefers-reduced-motion:reduce){.m-avis{animation:none}}
-.langs{
-  display:flex;gap:3px;padding:4px;
-  border:1px solid var(--line);border-radius:999px;
-  background:#fff;box-shadow:var(--shadow-soft);
-}
-.lang-btn{
-  border:0;background:transparent;color:#526374;
-  border-radius:999px;padding:6px 9px;cursor:pointer;
-  font-size:.77rem;font-weight:800;
-}
-.lang-btn.active{background:var(--wine);color:#fff}
-
-/* ===== Intro : une seule phrase ===== */
-.intro{padding:70px 0 34px;text-align:center}
-.intro h1{
-  margin:0;
-  font-family:"Cormorant Garamond",Georgia,serif;
-  font-size:clamp(2.6rem,6vw,4.4rem);
-  line-height:1.05;letter-spacing:-.04em;
-}
-.nl-coin{position:relative;height:0}
-.btn-nl{
-  position:absolute;left:0;top:-52px;
-  display:inline-flex;align-items:center;gap:.6rem;
-  padding:.55rem 1.2rem .55rem .7rem;border-radius:999px;
-  background:#fff;border:1px solid var(--line);box-shadow:var(--shadow-soft);
-  font-weight:700;font-size:.95rem;color:var(--ink);transition:.2s ease;
-}
-.btn-nl:hover{transform:translateY(-2px);border-color:var(--wine)}
-.btn-amazon{
-  margin-top:22px;min-height:54px;padding:0 26px;font-size:1.08rem;
-  background:#ffd814;color:#111;border:1px solid #e6c200;
-  box-shadow:0 10px 26px rgba(30,55,75,.16);
-}
-.btn-amazon:hover{background:#f7ca00}
-.nl-vlag{width:30px;height:20px;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.12);flex-shrink:0}
-
-/* ===== Boutons ===== */
-.btn{
-  min-height:49px;padding:0 20px;border-radius:999px;
-  display:inline-flex;align-items:center;justify-content:center;gap:8px;
-  border:1px solid transparent;font-weight:700;transition:.2s ease;
-}
-.btn:hover{transform:translateY(-2px)}
-.btn-main{background:var(--wine);color:#fff;box-shadow:0 10px 26px rgba(46,110,115,.18)}
-.btn-main:hover{background:var(--wine-dark)}
-.btn-light{background:#fff;border-color:var(--line);box-shadow:var(--shadow-soft)}
-.btn-orange{background:var(--orange);color:#1d1208}
-
-/* ===== Les 3 bulles ===== */
-.bulles{padding:10px 0 40px}
-.bulle{
-  border:1px solid var(--line);
-  border-radius:var(--radius);
-  background:rgba(255,255,255,.9);
-  box-shadow:var(--shadow);
-  overflow:hidden;
-}
-.bulle + .bulle{margin-top:28px}
-.bulles .wrap > * + *{margin-top:28px}
-h2,h3{margin:0;font-family:"Cormorant Garamond",Georgia,serif;line-height:1.05}
-.label{
-  display:inline-flex;padding:6px 11px;border-radius:999px;
-  font-size:.75rem;text-transform:uppercase;letter-spacing:.11em;font-weight:800;
-  margin-bottom:13px;background:var(--blue-soft);color:#42616e;
-}
-
-/* bulle 1 et 3 : un livre */
-.bulle-un{
-  display:grid;grid-template-columns:.9fr 1.1fr;gap:48px;
-  align-items:center;padding:40px;
-}
-.visuel{
-  position:relative;min-height:400px;
-  display:grid;place-items:center;
-  border-radius:22px;overflow:hidden;
-  background:linear-gradient(145deg,#edf4f6,#dfeaed);
-}
-.visuel:after{
-  content:"";position:absolute;width:270px;height:270px;border-radius:50%;
-  border:1px solid rgba(50,50,50,.08);top:-60px;right:-50px;
-}
-.visuel > a{display:block;width:100%;position:relative;z-index:2}
-.couv{
-  position:relative;z-index:2;width:min(250px,66%);height:auto;margin:0 auto;
-  filter:drop-shadow(0 22px 28px rgba(25,45,65,.16));transition:.25s ease;
-}
-.couv:hover{transform:translateY(-5px) rotate(-1deg)}
-.texte h3{font-size:clamp(2.4rem,4vw,3.8rem);letter-spacing:-.04em}
-.texte p{color:var(--muted);font-size:1.04rem}
-.texte .btn{margin-top:8px}
-
-/* bulle 2 : deux livres */
-.bulle-deux{padding:34px 40px 40px;text-align:center}
-.deux-livres{display:grid;grid-template-columns:1fr 1fr;gap:30px;margin-top:6px}
-.livre{
-  display:flex;flex-direction:column;align-items:center;
-  padding:28px 20px 26px;border-radius:22px;
-  background:linear-gradient(180deg,#e8f0f3 0%,#fff 55%);
-}
-.livre > a:first-child{display:block;width:100%}
-.livre-couv{
-  width:min(320px,90%);height:auto;margin:0 auto;
-  filter:drop-shadow(0 25px 30px rgba(25,45,65,.18));transition:.25s ease;
-}
-.livre:hover .livre-couv{transform:translateY(-6px)}
-.livre h3{font-size:clamp(1.9rem,3.2vw,2.8rem);margin-top:22px}
-.livre p{color:var(--muted);max-width:420px;margin:10px auto 0}
-.livre .btn{margin-top:16px}
-
-/* ===== Cagnotte ===== */
-.zone{padding:30px 0}
-.support{
-  display:grid;grid-template-columns:1fr auto;gap:28px;align-items:center;
-  padding:34px 38px;border-radius:26px;
-  background:linear-gradient(125deg,#fff2e3,#fbfdfe);
-  border:1px solid #f0cda8;box-shadow:var(--shadow-soft);
-}
-.support h2{font-size:clamp(2rem,4vw,3rem)}
-/* ===== Bulle concours ===== */
-.bulle-concours{
-  display:grid;grid-template-columns:auto 1fr auto auto;gap:26px;align-items:center;
-  padding:30px 34px;border-radius:26px;color:inherit;text-decoration:none;
-  background:linear-gradient(125deg,#fdecee,#fbfdfe 55%,#eaf4ee);
-  border:1px solid #efc3c9;box-shadow:var(--shadow-soft);
-  transition:transform .25s,box-shadow .25s;
-}
-.bulle-concours:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
-.bc-sapin{font-size:4rem;line-height:1}
-.bulle-concours .bc-kicker{color:#b3152a}
-.bulle-concours h2{color:#b3152a;font-size:clamp(2.4rem,5vw,3.4rem);line-height:1;margin:0}
-.bc-sous{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;font-size:1.4rem;color:var(--ink)!important;margin:.2rem 0 .3rem!important}
-.bulle-concours p{color:#526374;margin:.3rem 0 0}
-.bc-nb{font-weight:700;color:#b3152a!important;min-height:1.2em}
-.bc-livres{display:flex;gap:8px}
-.bc-livres img{width:70px;aspect-ratio:2/3;object-fit:cover;border-radius:4px;box-shadow:0 8px 18px rgba(30,55,75,.22)}
-.bc-livres img:nth-child(1){transform:rotate(-4deg)}
-.bc-livres img:nth-child(3){transform:rotate(4deg)}
-@media(max-width:900px){
-  .bulle-concours{grid-template-columns:1fr;text-align:center;justify-items:center;gap:16px;padding:26px 20px}
-  .bc-sapin{font-size:3rem}
-}
-.support p{color:#526374;margin:.6rem 0 0;max-width:760px}
-.kicker{
-  color:#b75d10;font-size:.78rem;font-weight:800;
-  text-transform:uppercase;letter-spacing:.12em;margin-bottom:9px;
-}
-
-/* ===== 3 cartes ===== */
-.quick-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
-.quick{
-  padding:26px;background:#fff;border:1px solid var(--line);
-  border-radius:22px;box-shadow:var(--shadow-soft);
-}
-.quick-icon{
-  width:48px;height:48px;display:grid;place-items:center;
-  border-radius:15px;background:var(--paper-soft);
-  font-size:1.35rem;margin-bottom:17px;
-}
-.quick h3{font-size:1.55rem}
-.quick p{color:var(--muted);font-size:.94rem}
-.quick a{color:var(--wine);font-weight:700}
-.centre{display:flex;justify-content:center;margin-top:30px}
-
-/* ===== Bulle 4 : Un instant, ou Quatre… ===== */
-.quatre .visuel{background:linear-gradient(145deg,#f8eeea,#ecdfd8)}
-.quatre h3{color:#a3242c}
-.label-rouge{background:#f8e3e3;color:#a3242c}
-.btn-rouge{background:#a3242c;color:#fff;box-shadow:0 10px 26px rgba(163,36,44,.2)}
-.btn-rouge:hover{background:#861c23}
-
-/* ===== Rectangle IA et moi (sous Nederlandse website) ===== */
-.btn-ia{
-  position:absolute;left:0;top:64px;
-  display:inline-flex;align-items:center;gap:.55rem;
-  padding:.6rem 1.2rem;border-radius:10px;
-  background:#8a0303;border:2px solid #5c0000;
-  box-shadow:0 8px 20px rgba(138,3,3,.3);
-  font-weight:800;font-size:1.08rem;color:#fff;transition:.2s ease;
-}
-.btn-ia:hover{transform:translateY(-2px);background:#a30808}
-.btn-ia span:first-child{font-size:1.25rem;line-height:1}
-
-/* ===== 2 LED autour du bouton Amazon ===== */
-.amazon-ligne{display:inline-flex;align-items:center;gap:18px;margin-top:22px}
-.amazon-ligne .btn-amazon{margin-top:0}
-.led{
-  width:14px;height:14px;border-radius:50%;flex-shrink:0;
-  background:#e69500;
-  animation:led 1.6s ease-in-out infinite;
-}
-.led-2{animation-delay:.8s}
-@keyframes led{
-  0%,40%,100%{background:#c98200;box-shadow:0 0 0 0 rgba(255,191,31,0);transform:scale(1)}
-  20%{background:#ffd23f;box-shadow:0 0 0 5px rgba(255,191,31,.35),0 0 16px 4px rgba(255,191,31,.8);transform:scale(1.15)}
-}
-@media(prefers-reduced-motion:reduce){.led{animation:none}}
-
-/* ===== Footer ===== */
-footer{padding:40px 0 120px;color:#56687a;font-size:.9rem}
-.footer-inner{
-  display:flex;justify-content:space-between;gap:20px;align-items:center;flex-wrap:wrap;
-  border-top:1px solid var(--line);padding-top:28px;
-}
-.lien-photo{opacity:.45}
-.lien-photo:hover{opacity:1}
-.footer-links{display:flex;gap:15px;flex-wrap:wrap}
-
-/* ===== Popup cagnotte ===== */
-.popup-backdrop{
-  position:fixed;inset:0;z-index:9998;display:none;
-  align-items:center;justify-content:center;padding:18px;
-  background:rgba(25,45,65,.26);backdrop-filter:blur(4px);
-}
-.popup-backdrop.show{display:flex}
-.popup{
-  position:relative;width:min(520px,100%);padding:34px;border-radius:28px;
-  background:#fbfdfe;border:1px solid #d7e5ea;
-  box-shadow:0 28px 90px rgba(25,45,65,.22);text-align:center;
-}
-.popup-close{
-  position:absolute;top:12px;right:13px;width:36px;height:36px;
-  border:0;border-radius:50%;background:#eaf2f4;cursor:pointer;
-  color:#4d5e6f;font-size:1.2rem;
-}
-.popup-heart{font-size:2.2rem}
-.popup h2{font-size:2.5rem;margin-top:6px}
-.popup p{color:var(--muted)}
-.popup .btn{margin-top:8px}
-.popup-noel h2{color:#b3152a;font-size:3.4rem;line-height:1;margin-top:2px}
-.popup-sapin{font-size:2.6rem;line-height:1}
-.popup-sous{font-family:"Cormorant Garamond",Georgia,serif;font-style:italic;font-weight:600;font-size:1.45rem;color:var(--ink)!important;margin:4px 0 14px}
-.popup-livres{display:flex;justify-content:center;gap:12px;margin:0 0 14px}
-.popup-livres img{width:28%;max-width:110px;border-radius:4px;box-shadow:0 10px 22px rgba(30,55,75,.22)}
-.popup-livres img:nth-child(1){transform:rotate(-4deg)}
-.popup-livres img:nth-child(3){transform:rotate(4deg)}
-.popup-nb{font-weight:600;color:#b3152a!important;min-height:1.2em;margin:2px 0}
-.btn-noel{background:#b3152a;color:#fff;box-shadow:0 10px 26px rgba(179,21,42,.25)}
-.btn-noel:hover{background:#8c0f20}
-@media(max-width:520px){.popup{padding:26px 18px}.popup-noel h2{font-size:2.8rem}}
-
-/* ===== Responsive ===== */
-@media(max-width:900px){
-  .bulle-un{grid-template-columns:1fr;padding:28px;gap:28px}
-  .roman .visuel{order:-1}
-  .visuel{min-height:360px}
-  .quick-grid{grid-template-columns:1fr}
-  .support{grid-template-columns:1fr}
-  .quatre .visuel{order:-1}
-}
-@media(max-width:680px){
-  .wrap{width:min(calc(100% - 24px),var(--max))}
-  .bandeau-audio{padding:.72rem .7rem}
-  .bandeau-audio__sous{font-size:.7rem}
-  .site-header{position:relative}
-  .nav{min-height:68px;flex-wrap:wrap;padding:8px 0}
-  .brand small{display:none}
-  .brand-logo{height:40px}
-  .nav-right{gap:10px;display:contents}
-  .menu{order:3;width:100%;max-width:340px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding-bottom:6px}
-  .menu a{min-height:42px;padding:0 10px;font-size:.9rem;gap:6px;justify-content:center}
-  .menu-ico{font-size:.95rem}
-  .langs{padding:3px}
-  .lang-btn{padding:5px 7px;font-size:.7rem}
-  .intro{padding:26px 0 26px}
-  .nl-coin{height:auto;text-align:center;margin-bottom:18px}
-  .btn-nl{position:static}
-  .btn-ia{position:static;margin:20px auto 0}
-  .nl-coin{display:flex;flex-direction:column;align-items:center}
-  .bulle-un{padding:18px;gap:22px}
-  .visuel{min-height:320px}
-  .couv{width:min(210px,66%)}
-  .bulle-deux{padding:24px 16px 20px}
-  .deux-livres{grid-template-columns:1fr;gap:18px}
-  .support{padding:26px 22px}
-  .footer-inner{justify-content:center;text-align:center}
-}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
 <link rel="manifest" href="/app/manifest.webmanifest">
 <link rel="apple-touch-icon" href="/app/img/apple-touch-icon.png">
 </head>
+<body data-page="accueil" data-compte="accueil">
 
-<body>
+<a href="Piste-Audio.html" class="skip" data-i18n="skipAudio">Aller directement aux histoires audio</a>
+<p class="sr-only" data-i18n="srBienvenue">Bienvenue sur le site de Roy Van Mil. Des histoires audio gratuites vous attendent si vous êtes aveugle ou malvoyant.</p>
 
-<p class="sr-only" data-i18n="srWelcome">
-Bienvenue sur le site des Microhistoires de Roy Van Mil. Des histoires audio vous sont spécialement dédiées si vous êtes aveugle ou malvoyant, pour vous surprendre, sourire ou pleurer. Le premier lien ci-dessous vous conduit directement aux histoires à écouter.
-</p>
-
-<!-- BANDEAU ORANGE AUDIO -->
-<a href="Piste-Audio.html" class="bandeau-audio" aria-label="Écouter les histoires audio">
-  <span class="bandeau-audio__icone" aria-hidden="true">🔊</span>
-  <span class="bandeau-audio__txt">
-    <strong data-i18n="audioBannerMain">PAGE AUDIO — pour aveugles & malvoyants</strong>
-    <span class="bandeau-audio__sous" data-i18n="audioBannerSub">Des histoires à écouter gratuitement • lecture d'écran intégrée</span>
-  </span>
-</a>
-
-<header class="site-header">
-  <div class="wrap nav">
-    <a href="index.html" class="brand" aria-label="Roy Van Mil — accueil">
-      <img class="brand-logo" src="img/roy-van-mil.png" alt="Roy Van Mil">
-      <small data-i18n="author">Auteur</small>
-    </a>
-
-    <div class="nav-right">
-      <nav class="menu" aria-label="Navigation principale">
-        <a href="videos.html" class="m-video"><span class="menu-ico" aria-hidden="true">🎬</span><span data-i18n="navVideo">Vidéo</span></a>
-        <a href="Piste-Audio.html" class="m-audio"><span class="menu-ico" aria-hidden="true">🔊</span><span data-i18n="navAudio">Audio</span></a>
-        <a href="temoignages.html" class="m-avis"><span class="menu-ico" aria-hidden="true">👍</span><span data-i18n="navReviews">Avis</span></a>
-        <a href="contact.html" class="m-contact"><span class="menu-ico" aria-hidden="true">✉️</span><span data-i18n="navContact">Contact</span></a>
-      </nav>
-
-      <div class="langs" aria-label="Choix de la langue">
-        <button type="button" class="lang-btn active" data-lang="fr">FR</button>
-        <button type="button" class="lang-btn" data-lang="en">EN</button>
-        <button type="button" class="lang-btn" data-lang="nl">NL</button>
-      </div>
-    </div>
-  </div>
-</header>
+<header id="entete"></header>
 
 <main>
 
-  <!-- UNE SEULE PHRASE -->
-  <section class="intro">
-    <div class="wrap nl-coin">
-      <a href="NL/indexNL.html" class="btn-nl" lang="nl" hreflang="nl"><svg class="nl-vlag" viewBox="0 0 3 2" aria-hidden="true"><rect width="3" height="2" fill="#21468B"/><rect width="3" height="1.333" fill="#fff"/><rect width="3" height=".667" fill="#AE1C28"/></svg><span>Nederlandse website</span></a>
-      <a href="ia-et-moi.html" class="btn-ia"><span aria-hidden="true">🤖</span><span data-i18n="iaLink">IA et moi ?</span></a>
-    </div>
-    <div class="wrap">
-      <h1 data-i18n="chooseBook">Choisissez votre livre</h1>
-      <div class="amazon-ligne">
-        <span class="led led-1" aria-hidden="true"></span>
-        <a class="btn btn-amazon"
-           href="https://www.amazon.fr/stores/author/B0HH4KJ7HN/allbooks"
-           target="_blank" rel="noopener noreferrer"><span aria-hidden="true">🛒</span><span data-i18n="buyAmazon">Acheter sur Amazon</span></a>
-        <span class="led led-2" aria-hidden="true"></span>
+<!-- HÉROS : le dernier livre paru -->
+<section style="padding-top:30px">
+  <div class="wrap">
+    <div class="panneau heros">
+      <div>
+        <div class="kicker" data-i18n="kMicro">Microhistoires</div>
+        <h1>Un instant,<br><em>ou Trois…</em></h1>
+        <p class="chapo" data-i18n="herosTexte">13 microhistoires entre rires, larmes et surprises. À lire dans l'ordre que vous voulez, selon votre humeur.</p>
+        <div class="puces">
+          <span class="puce" data-i18n="puce1">13 histoires</span>
+          <span class="puce" data-i18n="puce2">Broché · Relié · Kindle</span>
+          <span class="puce" data-i18n="puce3">Livre en français</span>
+        </div>
+        <div class="btns">
+          <a class="btn rouge" href="https://www.amazon.fr/dp/B0HJNHL521" target="_blank" rel="noopener" onclick="compte('accueil-amazon-trois')" data-i18n="commander">Commander sur Amazon →</a>
+          <a class="btn" href="trois-instants.html" data-i18n="decouvrir">Découvrir</a>
+        </div>
       </div>
-    </div>
-  </section>
-
-  <section class="bulles">
-    <div class="wrap">
-
-      <!-- BULLE 1 : TECHNIQUE -->
-      <article class="bulle bulle-un tech">
-        <div class="visuel">
-          <a href="cette-maison.html" aria-label="Cette maison">
-            <img class="couv" src="img/couv-cette-maison.jpg"
-                 alt="Couverture du livre Cette maison, elle vaut vraiment le prix ?">
-          </a>
-        </div>
-        <div class="texte">
-          <span class="label" data-i18n="techLabel">Livre technique</span>
-          <h3>Cette maison</h3>
-          <p data-i18n="techText">Un livre concret pour regarder une maison autrement : comprendre, repérer et mieux appréhender ce qui se cache derrière les murs.</p>
-          <a href="cette-maison.html" class="btn btn-main" data-i18n="discoverBook">Découvrir ce livre →</a>
-        </div>
-      </article>
-
-      <!-- CONCOURS DE NOËL -->
-      <a class="bulle-concours" href="concours.html" onclick="try{compte('concours-bulle')}catch(e){}">
-        <div class="bc-sapin" aria-hidden="true">🎄</div>
-        <div class="bc-texte">
-          <div class="kicker bc-kicker" data-i18n="contestKicker">Concours de Noël</div>
-          <h2 data-i18n="contestTitle">Concours</h2>
-          <p class="bc-sous" data-i18n="contestSub">pour gagner un livre gratuitement</p>
-          <p data-i18n="contestText">3 livres à gagner, envoyés chez vous pour Noël. Participation gratuite, tirage au sort le 19 décembre.</p>
-          <p class="bc-nb" id="bulleNb"></p>
-        </div>
-        <div class="bc-livres" aria-hidden="true">
-          <img src="img/couv-un-instant.png" alt="">
-          <img src="img/couv-trois-instants.png" alt="">
-          <img src="img/Couverture_Un_instant_ou_Quatre.jpg" alt="">
-        </div>
-        <span class="btn btn-noel bc-btn" data-i18n="contestButton">Je participe 🎁</span>
+      <a class="couv-ronde" href="trois-instants.html" aria-label="Un instant, ou Trois…">
+        <img src="img/couv-trois-instants.png" alt="Couverture Un instant, ou Trois…">
       </a>
-
-      <!-- BULLE 2 : MICROHISTOIRES -->
-      <article class="bulle bulle-deux">
-        <span class="label" data-i18n="microLabel">Microhistoires</span>
-        <div class="deux-livres">
-
-          <div class="livre">
-            <a href="un-instant.html">
-              <img class="livre-couv" src="img/couv-un-instant.png" alt="Couverture Un instant, ou Deux…">
-            </a>
-            <h3>Un instant,<br>ou Deux…</h3>
-            <p data-i18n="bookTwoText">16 microhistoires à découvrir séparément, selon votre humeur et votre curiosité.</p>
-            <a href="un-instant.html" class="btn btn-main" data-i18n="enterBook">Entrer dans le livre →</a>
-          </div>
-
-          <div class="livre">
-            <a href="trois-instants.html">
-              <img class="livre-couv" src="img/couv-trois-instants.png" alt="Couverture Un instant, ou Trois…">
-            </a>
-            <h3>Un instant,<br>ou Trois…</h3>
-            <p data-i18n="bookThreeText">De nouvelles microhistoires, de nouvelles rencontres et leurs coulisses.</p>
-            <a href="trois-instants.html" class="btn btn-main" data-i18n="enterBook">Entrer dans le livre →</a>
-          </div>
-
-        </div>
-      </article>
-
-      <!-- CAGNOTTE (don libre) -->
-      <div class="support">
-        <div>
-          <div class="kicker" data-i18n="supportKicker">Projet audio accessible</div>
-          <h2 data-i18n="supportTitle">Envie de plus d'histoires ? ❤️</h2>
-          <p data-i18n="supportText">Aidez-moi à en créer d'autres avec un don libre, du montant de votre choix. Les dons financent aussi les histoires audio gratuites pour les personnes aveugles et malvoyantes.</p>
-        </div>
-        <a class="btn btn-orange"
-           href="https://www.leetchi.com/fr/c/des-histoires-pour-aveugles-1218180"
-           target="_blank" rel="noopener noreferrer"
-           data-i18n="supportButton">Faire un don ❤️</a>
-      </div>
-
-      <!-- BULLE 3 : ROMAN -->
-      <article class="bulle bulle-un roman">
-        <div class="texte">
-          <span class="label" data-i18n="novelLabel">Roman</span>
-          <h3>La Cloche des Morts</h3>
-          <p data-i18n="novelText">Un autre rythme, une autre atmosphère. Un roman où le mystère s'installe doucement et où certaines choses semblent refuser de rester silencieuses.</p>
-          <a href="la-cloche-des-morts.html" class="btn btn-main" data-i18n="discoverNovel">Découvrir le roman →</a>
-        </div>
-        <div class="visuel">
-          <a href="la-cloche-des-morts.html" aria-label="La Cloche des Morts">
-            <img class="couv" src="img/couv-cloche.png" alt="Couverture La Cloche des Morts">
-          </a>
-        </div>
-      </article>
-
-      <!-- BULLE 4 : BIENTÔT — UN INSTANT, OU QUATRE… -->
-      <article class="bulle bulle-un quatre">
-        <div class="visuel">
-          <a href="quatre-instants.html" aria-label="Un instant, ou Quatre…">
-            <img class="couv" src="img/Couverture_Un_instant_ou_Quatre.jpg" alt="Couverture Un instant, ou Quatre…">
-          </a>
-        </div>
-        <div class="texte">
-          <span class="label label-rouge" data-i18n="fourLabel">Bientôt</span>
-          <h3>Un instant,<br>ou Quatre…</h3>
-          <p data-i18n="fourText">Le prochain recueil de microhistoires arrive. De nouvelles histoires pour rire, être surpris… et peut-être laisser couler une larme.</p>
-          <a href="quatre-instants.html" class="btn btn-rouge" data-i18n="fourButton">Découvrir →</a>
-        </div>
-      </article>
-
     </div>
-  </section>
+  </div>
+</section>
 
-  <!-- 3 CARTES : AUDIO / POURQUOI / AVIS -->
-  <section class="zone">
-    <div class="wrap">
-      <div class="quick-grid">
+<!-- LES AUTRES LIVRES -->
+<section id="livres" class="serre">
+  <div class="wrap">
+    <h2 class="titre" data-i18n="titreLivres">Les autres <em>livres</em></h2>
+    <div class="livres">
+      <a class="livre" href="un-instant.html">
+        <div class="img"><img src="img/couv-un-instant.png" alt="Un instant, ou Deux…"></div>
+        <span class="cat" data-i18n="kMicro">Microhistoires</span>
+        <h3>Un instant, ou Deux…</h3>
+        <p data-i18n="txtDeux">16 microhistoires pour sourire, réfléchir et se souvenir de l'essentiel.</p>
+      </a>
+      <a class="livre" href="quatre-instants.html">
+        <div class="img"><img src="img/Couverture_Un_instant_ou_Quatre.jpg" alt="Un instant, ou Quatre…"></div>
+        <span class="cat" data-i18n="kMicro">Microhistoires</span>
+        <h3>Un instant, ou Quatre…</h3>
+        <p data-i18n="txtQuatre">Le prochain recueil. De nouvelles histoires pour rire, être surpris… et peut-être verser une larme.</p>
+        <span class="bientot" data-i18n="bientot">Bientôt</span>
+      </a>
+      <a class="livre" href="la-cloche-des-morts.html">
+        <div class="img"><img src="img/couv-cloche.png" alt="La Cloche des Morts"></div>
+        <span class="cat" data-i18n="kRoman">Roman gothique</span>
+        <h3>La Cloche des Morts</h3>
+        <p data-i18n="txtCloche">An 720. Un village sous la brume, un enfant silencieux, et une cloche qui sonne pour la délivrance.</p>
+        <span class="bientot" data-i18n="enPrepa">En préparation</span>
+      </a>
+      <a class="livre" href="cette-maison.html">
+        <div class="img"><img src="img/couv-cette-maison.jpg" alt="Cette maison, elle vaut vraiment le prix ?"></div>
+        <span class="cat" data-i18n="kTech">Livre technique</span>
+        <h3>Cette maison</h3>
+        <p data-i18n="txtMaison">Regarder une maison autrement : comprendre ce qui se cache derrière les murs.</p>
+      </a>
+    </div>
+  </div>
+</section>
 
-        <article class="quick">
-          <div class="quick-icon">🎧</div>
-          <h3 data-i18n="audioCardTitle">Histoires à écouter</h3>
-          <p data-i18n="audioCardText">Retrouvez les histoires déjà disponibles en version audio.</p>
-          <a href="Piste-Audio.html" data-i18n="audioCardLink">Écouter →</a>
-        </article>
+<!-- AUDIO / VIDÉO / AVIS -->
+<section class="serre">
+  <div class="wrap">
+    <div class="feuilles">
+      <a class="feuille" href="Piste-Audio.html">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 14v-2a8 8 0 0 1 16 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.5"/><rect x="17" y="14" width="4" height="6" rx="1.5"/></svg>
+        <span data-i18n="fAudio">Audio</span>
+      </a>
+      <a class="feuille" href="videos.html">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9.5v5l4.5-2.5z"/></svg>
+        <span data-i18n="fVideo">Vidéo</span>
+      </a>
+      <a class="feuille" href="temoignages.html">
+        <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.8.8-4.2 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.2-4.1 5.8-.8z"/></svg>
+        <span data-i18n="fAvis">Avis</span>
+      </a>
+    </div>
+  </div>
+</section>
 
-        <article class="quick">
-          <div class="quick-icon">♿</div>
-          <h3 data-i18n="whyAudioTitle">Pourquoi l'audio ?</h3>
-          <p data-i18n="whyAudioText">Découvrez pourquoi cette page a été pensée pour les personnes aveugles et malvoyantes.</p>
-          <a href="audio-accessible.html" data-i18n="learnMore">En savoir plus →</a>
-        </article>
-
-        <article class="quick">
-          <div class="quick-icon">⭐</div>
-          <h3 data-i18n="reviewsTitle">Vos avis comptent</h3>
-          <p data-i18n="reviewsText">Vous avez lu ou écouté une histoire ? Découvrez les avis et laissez le vôtre.</p>
-          <a href="temoignages.html" data-i18n="reviewsLink">Voir les avis →</a>
-        </article>
-
+<!-- CONCOURS (disparaît tout seul après le tirage) -->
+<section class="serre" id="blocConcours" style="padding-bottom:0">
+  <div class="wrap">
+    <a class="encadre" href="concours.html" onclick="compte('concours-bulle')">
+      <div>
+        <div class="kicker" data-i18n="cKicker">Concours de Noël</div>
+        <h2 data-i18n="cTitre">Gagnez un livre <em>pour Noël</em></h2>
+        <p data-i18n="cTexte">3 livres à gagner, envoyés chez vous. Participation gratuite, tirage au sort le 19 décembre.</p>
+        <p class="jours" style="color:var(--red);font-weight:600;font-size:.9rem;margin-top:6px"></p>
       </div>
+      <div class="mini-couvs" aria-hidden="true">
+        <img src="img/couv-un-instant.png" alt="">
+        <img src="img/couv-trois-instants.png" alt="">
+        <img src="img/Couverture_Un_instant_ou_Quatre.jpg" alt="">
+      </div>
+      <span class="btn" data-i18n="cBouton">Je participe →</span>
+    </a>
+  </div>
+</section>
 
-      <div class="centre">
-        <a href="contact.html" class="btn btn-light" data-i18n="contactMe">✒️ Me contacter</a>
+<!-- L'AUTEUR -->
+<section>
+  <div class="wrap">
+    <div class="panneau auteur">
+      <div class="rond"><img src="img/roy-auteur.jpg" alt="Roy Van Mil"></div>
+      <div>
+        <div class="kicker" data-i18n="aKicker">L'auteur</div>
+        <h2 data-i18n="aTitre">À propos de <em>Roy</em></h2>
+        <p data-i18n="aTexte1">Je m'appelle Roy Van Mil. Je vis dans le Gers, je suis artisan, et j'écris. Des histoires courtes, un livre technique, et bientôt un roman gothique.</p>
+        <p data-i18n="aTexte2">Mes microhistoires parlent de petits moments : ceux qui font sourire, qui serrent le cœur, ou qui restent longtemps dans la tête.</p>
+        <div class="btns" style="margin-top:8px">
+          <a class="btn" href="contact.html" data-i18n="aEcrire">M'écrire</a>
+          <a class="btn" href="ia-et-moi.html" data-i18n="aIA">IA et moi ?</a>
+        </div>
       </div>
     </div>
-  </section>
+  </div>
+</section>
+
+<!-- BANDEAU FINAL -->
+<section class="serre" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="bandeau">
+      <div>
+        <div class="kicker" data-i18n="bKicker">Disponibles sur Amazon</div>
+        <h2 data-i18n="bTitre">Tous les livres de <em>Roy Van Mil</em></h2>
+      </div>
+      <div class="btns">
+        <a class="btn blanc" href="https://www.amazon.fr/stores/author/B0HH4KJ7HN/allbooks" target="_blank" rel="noopener" onclick="compte('accueil-amazon-tous')" data-i18n="bAmazon">Voir sur Amazon →</a>
+        <a class="btn" href="NL/indexNL.html" lang="nl">Nederlandse website</a>
+      </div>
+    </div>
+  </div>
+</section>
 
 </main>
 
-<footer>
-  <div class="wrap footer-inner">
-    <div>© 2026 Roy Van Mil</div>
-    <div class="footer-links">
-      <a href="cette-maison.html">Cette maison</a>
-      <a href="un-instant.html">Un instant, ou Deux…</a>
-      <a href="trois-instants.html">Un instant, ou Trois…</a>
-      <a href="quatre-instants.html">Un instant, ou Quatre…</a>
-      <a href="la-cloche-des-morts.html">La Cloche des Morts</a>
-      <a href="ia-et-moi.html" data-i18n="iaLink">IA et moi ?</a>
-      <a href="NL/indexNL.html" lang="nl">🇳🇱 Nederlandse website</a>
-      <a href="IndexPhotos.html" class="lien-photo" aria-label="Photographe" title="Photographe">📷</a>
-    </div>
-  </div>
-</footer>
+<footer id="pied"></footer>
 
-<!-- POPUP CONCOURS DE NOËL : affiché à chaque chargement de la page -->
-<div class="popup-backdrop" id="supportPopup" role="dialog" aria-modal="true" aria-labelledby="supportPopupTitle">
-  <div class="popup popup-noel">
-    <button class="popup-close" id="popupClose" aria-label="Fermer">×</button>
-    <div class="popup-sapin" aria-hidden="true">🎄</div>
-    <h2 id="supportPopupTitle" data-i18n="popupTitle">Concours</h2>
-    <p class="popup-sous" data-i18n="popupSub">pour gagner un livre gratuitement</p>
-    <div class="popup-livres" aria-hidden="true">
+<!-- FENÊTRE CONCOURS : une fois par visite -->
+<div class="fenetre-fond" id="fenetreConcours" role="dialog" aria-modal="true" aria-labelledby="fcTitre">
+  <div class="fenetre">
+    <button class="fermer" type="button" aria-label="Fermer">×</button>
+    <div class="kicker" data-i18n="cKicker">Concours de Noël</div>
+    <h2 id="fcTitre" data-i18n="fcTitre">Gagnez un <em>livre</em></h2>
+    <div class="mini-couvs" aria-hidden="true">
       <img src="img/couv-un-instant.png" alt="">
       <img src="img/couv-trois-instants.png" alt="">
       <img src="img/Couverture_Un_instant_ou_Quatre.jpg" alt="">
     </div>
-    <p data-i18n="popupText">3 livres à gagner, envoyés chez vous pour Noël. Participation gratuite, tirage au sort le 19 décembre.</p>
-    <p class="popup-nb" id="popupNb"></p>
-    <a class="btn btn-noel" href="concours.html" data-i18n="popupButton" onclick="try{compte('concours-popup')}catch(e){}">Je participe 🎁</a>
+    <p data-i18n="cTexte">3 livres à gagner, envoyés chez vous. Participation gratuite, tirage au sort le 19 décembre.</p>
+    <p class="jours"></p>
+    <a class="btn rouge" href="concours.html" onclick="compte('concours-popup')" data-i18n="cBouton">Je participe →</a>
   </div>
 </div>
 
 <script>
-const translations = {
+window.TEXTES = {
   fr:{
-    srWelcome:"Bienvenue sur le site des Microhistoires de Roy Van Mil. Des histoires audio vous sont spécialement dédiées si vous êtes aveugle ou malvoyant, pour vous surprendre, sourire ou pleurer. Le premier lien ci-dessous vous conduit directement aux histoires à écouter.",
-    audioBannerMain:"PAGE AUDIO — pour aveugles & malvoyants",
-    audioBannerSub:"Des histoires à écouter gratuitement • lecture d'écran intégrée",
-    author:"Auteur", navVideo:"Vidéo", navAudio:"Audio", navReviews:"Avis", navContact:"Contact",
-    chooseBook:"Choisissez votre livre", buyAmazon:"Acheter sur Amazon",
-    techLabel:"Livre technique",
-    techText:"Un livre concret pour regarder une maison autrement : comprendre, repérer et mieux appréhender ce qui se cache derrière les murs.",
-    discoverBook:"Découvrir ce livre →",
-    microLabel:"Microhistoires",
-    bookTwoText:"16 microhistoires à découvrir séparément, selon votre humeur et votre curiosité.",
-    bookThreeText:"De nouvelles microhistoires, de nouvelles rencontres et leurs coulisses.",
-    enterBook:"Entrer dans le livre →",
-    novelLabel:"Roman",
-    novelText:"Un autre rythme, une autre atmosphère. Un roman où le mystère s'installe doucement et où certaines choses semblent refuser de rester silencieuses.",
-    discoverNovel:"Découvrir le roman →",
-    supportKicker:"Projet audio accessible", supportTitle:"Envie de plus d'histoires ? ❤️",
-    supportText:"Aidez-moi à en créer d'autres avec un don libre, du montant de votre choix. Les dons financent aussi les histoires audio gratuites pour les personnes aveugles et malvoyantes.",
-    supportButton:"Faire un don ❤️",
-    audioCardTitle:"Histoires à écouter", audioCardText:"Retrouvez les histoires déjà disponibles en version audio.", audioCardLink:"Écouter →",
-    whyAudioTitle:"Pourquoi l'audio ?", whyAudioText:"Découvrez pourquoi cette page a été pensée pour les personnes aveugles et malvoyantes.", learnMore:"En savoir plus →",
-    reviewsTitle:"Vos avis comptent", reviewsText:"Vous avez lu ou écouté une histoire ? Découvrez les avis et laissez le vôtre.", reviewsLink:"Voir les avis →",
-    contactMe:"✒️ Me contacter",
-    popupTitle:"Concours",
-    popupSub:"pour gagner un livre gratuitement",
-    popupText:"3 livres à gagner, envoyés chez vous pour Noël. Participation gratuite, tirage au sort le 19 décembre.",
-    popupButton:"Je participe 🎁",
-    contestKicker:"Concours de Noël", contestTitle:"Concours", contestSub:"pour gagner un livre gratuitement",
-    contestText:"3 livres à gagner, envoyés chez vous pour Noël. Participation gratuite, tirage au sort le 19 décembre.",
-    contestButton:"Je participe 🎁",
-    fourLabel:"Bientôt",
-    fourText:"Le prochain recueil de microhistoires arrive. De nouvelles histoires pour rire, être surpris… et peut-être laisser couler une larme.",
-    fourButton:"Découvrir →",
-    iaLink:"IA et moi ?"
+    skipAudio:"Aller directement aux histoires audio",
+    srBienvenue:"Bienvenue sur le site de Roy Van Mil. Des histoires audio gratuites vous attendent si vous êtes aveugle ou malvoyant.",
+    kMicro:"Microhistoires", kRoman:"Roman gothique", kTech:"Livre technique",
+    herosTexte:"13 microhistoires entre rires, larmes et surprises. À lire dans l'ordre que vous voulez, selon votre humeur.",
+    puce1:"13 histoires", puce2:"Broché · Relié · Kindle", puce3:"Livre en français",
+    commander:"Commander sur Amazon →", decouvrir:"Découvrir",
+    titreLivres:"Les autres <em>livres</em>",
+    txtDeux:"16 microhistoires pour sourire, réfléchir et se souvenir de l'essentiel.",
+    txtQuatre:"Le prochain recueil. De nouvelles histoires pour rire, être surpris… et peut-être verser une larme.",
+    txtCloche:"An 720. Un village sous la brume, un enfant silencieux, et une cloche qui sonne pour la délivrance.",
+    txtMaison:"Regarder une maison autrement : comprendre ce qui se cache derrière les murs.",
+    bientot:"Bientôt", enPrepa:"En préparation",
+    fAudio:"Audio", fVideo:"Vidéo", fAvis:"Avis",
+    cKicker:"Concours de Noël", cTitre:"Gagnez un livre <em>pour Noël</em>", fcTitre:"Gagnez un <em>livre</em>",
+    cTexte:"3 livres à gagner, envoyés chez vous. Participation gratuite, tirage au sort le 19 décembre.",
+    cBouton:"Je participe →",
+    aKicker:"L'auteur", aTitre:"À propos de <em>Roy</em>",
+    aTexte1:"Je m'appelle Roy Van Mil. Je vis dans le Gers, je suis artisan, et j'écris. Des histoires courtes, un livre technique, et bientôt un roman gothique.",
+    aTexte2:"Mes microhistoires parlent de petits moments : ceux qui font sourire, qui serrent le cœur, ou qui restent longtemps dans la tête.",
+    aEcrire:"M'écrire", aIA:"IA et moi ?",
+    bKicker:"Disponibles sur Amazon", bTitre:"Tous les livres de <em>Roy Van Mil</em>", bAmazon:"Voir sur Amazon →"
   },
   en:{
-    srWelcome:"Welcome to the short stories of Roy Van Mil. Audio stories are specially made for you if you are blind or visually impaired, to surprise you, make you smile or cry. The first link below takes you straight to the stories to listen to.",
-    audioBannerMain:"AUDIO PAGE — for blind & visually impaired listeners",
-    audioBannerSub:"Free audio stories • screen-reader friendly",
-    author:"Author", navVideo:"Video", navAudio:"Audio", navReviews:"Reviews", navContact:"Contact",
-    chooseBook:"Choose your book", buyAmazon:"Buy on Amazon",
-    techLabel:"Technical book",
-    techText:"A practical book to help you look at a house differently: understand it, spot important details and see what may be hidden behind the walls.",
-    discoverBook:"Discover this book →",
-    microLabel:"Short stories",
-    bookTwoText:"16 short stories to discover separately, depending on your mood and curiosity.",
-    bookThreeText:"New short stories, new encounters and a look behind the scenes.",
-    enterBook:"Enter the book →",
-    novelLabel:"Novel",
-    novelText:"A different pace and atmosphere. A novel in which mystery slowly settles in and some things seem unwilling to remain silent.",
-    discoverNovel:"Discover the novel →",
-    supportKicker:"Accessible audio project", supportTitle:"Want more stories? ❤️",
-    supportText:"Help me create more with a donation of any amount. Donations also fund free audio stories for blind and visually impaired listeners.",
-    supportButton:"Donate ❤️",
-    audioCardTitle:"Listen to the stories", audioCardText:"Find the stories already available in audio.", audioCardLink:"Listen →",
-    whyAudioTitle:"Why audio?", whyAudioText:"Discover why this page was designed specifically with blind and visually impaired listeners in mind.", learnMore:"Learn more →",
-    reviewsTitle:"Your opinion matters", reviewsText:"Have you read or listened to a story? Read the reviews and leave your own.", reviewsLink:"See the reviews →",
-    contactMe:"✒️ Contact me",
-    popupTitle:"Contest",
-    popupSub:"win a free book",
-    popupText:"3 books to win, sent to your home for Christmas (France only). Free entry, prize draw on 19 December. The books are in French.",
-    popupButton:"Enter now 🎁",
-    contestKicker:"Christmas contest", contestTitle:"Contest", contestSub:"win a free book",
-    contestText:"3 books to win, sent to your home for Christmas (France only). Free entry, prize draw on 19 December. The books are in French.",
-    contestButton:"Enter now 🎁",
-    fourLabel:"Coming soon",
-    fourText:"The next collection of short stories is on its way. New stories to make you laugh, surprise you… and maybe bring a tear to your eye.",
-    fourButton:"Discover →",
-    iaLink:"AI and me?"
+    skipAudio:"Go straight to the audio stories",
+    srBienvenue:"Welcome to Roy Van Mil's website. Free audio stories are waiting for you if you are blind or visually impaired.",
+    kMicro:"Short stories", kRoman:"Gothic novel", kTech:"Practical book",
+    herosTexte:"13 short stories full of laughter, tears and surprises. Read them in any order, as the mood takes you.",
+    puce1:"13 stories", puce2:"Paperback · Hardcover · Kindle", puce3:"Book in French",
+    commander:"Order on Amazon →", decouvrir:"Discover",
+    titreLivres:"More <em>books</em>",
+    txtDeux:"16 short stories to make you smile, think and remember what really matters.",
+    txtQuatre:"The next collection. New stories to laugh, be surprised… and maybe shed a tear.",
+    txtCloche:"The year 720. A village in the mist, a silent child, and a bell that tolls for deliverance.",
+    txtMaison:"See a house differently: understand what hides behind the walls.",
+    bientot:"Coming soon", enPrepa:"In progress",
+    fAudio:"Audio", fVideo:"Video", fAvis:"Reviews",
+    cKicker:"Christmas contest", cTitre:"Win a book <em>for Christmas</em>", fcTitre:"Win a <em>book</em>",
+    cTexte:"3 books to win, sent to your home. Free entry, prize draw on 19 December.",
+    cBouton:"Enter →",
+    aKicker:"The author", aTitre:"About <em>Roy</em>",
+    aTexte1:"My name is Roy Van Mil. I live in the Gers, in south-west France. I'm a craftsman, and I write: short stories, a practical book, and soon a gothic novel.",
+    aTexte2:"My short stories are about small moments: the ones that make you smile, tug at your heart, or stay with you for a long time.",
+    aEcrire:"Write to me", aIA:"AI and me?",
+    bKicker:"Available on Amazon", bTitre:"All books by <em>Roy Van Mil</em>", bAmazon:"See on Amazon →"
   },
   nl:{
-    srWelcome:"Welkom bij de korte verhalen van Roy Van Mil. Er zijn audioverhalen speciaal voor jou als je blind of slechtziend bent, om je te verrassen, te laten glimlachen of te ontroeren. De eerste link hieronder brengt je rechtstreeks naar de verhalen om te beluisteren.",
-    audioBannerMain:"AUDIOPAGINA — voor blinde & slechtziende luisteraars",
-    audioBannerSub:"Gratis verhalen om te beluisteren • geschikt voor schermlezers",
-    author:"Schrijver", navVideo:"Video", navAudio:"Audio", navReviews:"Reacties", navContact:"Contact",
-    chooseBook:"Kies je boek", buyAmazon:"Kopen op Amazon",
-    techLabel:"Technisch boek",
-    techText:"Een praktisch boek waarmee je anders naar een huis leert kijken: begrijpen, belangrijke details herkennen en ontdekken wat er achter de muren kan schuilgaan.",
-    discoverBook:"Ontdek dit boek →",
-    microLabel:"Korte verhalen",
-    bookTwoText:"16 korte verhalen die je los van elkaar kunt ontdekken, afhankelijk van je stemming en nieuwsgierigheid.",
-    bookThreeText:"Nieuwe korte verhalen, nieuwe ontmoetingen en een kijkje achter de schermen.",
-    enterBook:"Open het boek →",
-    novelLabel:"Roman",
-    novelText:"Een ander tempo en een andere sfeer. Een roman waarin het mysterie langzaam groeit en sommige dingen niet stil lijken te willen blijven.",
-    discoverNovel:"Ontdek de roman →",
-    supportKicker:"Toegankelijk audioproject", supportTitle:"Zin in meer verhalen? ❤️",
-    supportText:"Help mij er meer te maken met een vrije gift, van elk bedrag. Giften betalen ook de gratis audioverhalen voor blinde en slechtziende luisteraars.",
-    supportButton:"Doe een gift ❤️",
-    audioCardTitle:"Verhalen beluisteren", audioCardText:"Luister naar de verhalen die al als audio beschikbaar zijn.", audioCardLink:"Luisteren →",
-    whyAudioTitle:"Waarom audio?", whyAudioText:"Ontdek waarom deze pagina speciaal is ontworpen met blinde en slechtziende luisteraars in gedachten.", learnMore:"Meer informatie →",
-    reviewsTitle:"Jouw mening telt", reviewsText:"Heb je een verhaal gelezen of beluisterd? Lees de reacties en laat die van jou achter.", reviewsLink:"Bekijk de reacties →",
-    contactMe:"✒️ Neem contact op",
-    popupTitle:"Wedstrijd",
-    popupSub:"win gratis een boek",
-    popupText:"3 boeken te winnen, voor Kerst bij je thuis bezorgd (alleen in Frankrijk). Gratis meedoen, loting op 19 december. De boeken zijn in het Frans.",
-    popupButton:"Ik doe mee 🎁",
-    contestKicker:"Kerstwedstrijd", contestTitle:"Wedstrijd", contestSub:"win gratis een boek",
-    contestText:"3 boeken te winnen, voor Kerst bij je thuis bezorgd (alleen in Frankrijk). Gratis meedoen, loting op 19 december. De boeken zijn in het Frans.",
-    contestButton:"Ik doe mee 🎁",
-    fourLabel:"Binnenkort",
-    fourText:"De volgende bundel korte verhalen komt eraan. Nieuwe verhalen om te lachen, verrast te worden… en misschien een traantje te laten.",
-    fourButton:"Ontdekken →",
-    iaLink:"AI en ik?"
+    skipAudio:"Direct naar de audioverhalen",
+    srBienvenue:"Welkom op de website van Roy Van Mil. Gratis audioverhalen wachten op je als je blind of slechtziend bent.",
+    kMicro:"Korte verhalen", kRoman:"Gotische roman", kTech:"Praktisch boek",
+    herosTexte:"13 korte verhalen vol lachen, tranen en verrassingen. Lees ze in de volgorde die je wilt, naar je stemming.",
+    puce1:"13 verhalen", puce2:"Paperback · Gebonden · Kindle", puce3:"Boek in het Frans",
+    commander:"Bestellen op Amazon →", decouvrir:"Ontdekken",
+    titreLivres:"Andere <em>boeken</em>",
+    txtDeux:"16 korte verhalen om te glimlachen, na te denken en te onthouden wat echt telt.",
+    txtQuatre:"De volgende bundel. Nieuwe verhalen om te lachen, verrast te worden… en misschien een traantje te laten.",
+    txtCloche:"Het jaar 720. Een dorp in de mist, een stil kind, en een klok die luidt voor de verlossing.",
+    txtMaison:"Een huis anders bekijken: begrijpen wat er achter de muren schuilgaat.",
+    bientot:"Binnenkort", enPrepa:"In voorbereiding",
+    fAudio:"Audio", fVideo:"Video", fAvis:"Recensies",
+    cKicker:"Kerstwedstrijd", cTitre:"Win een boek <em>voor Kerst</em>", fcTitre:"Win een <em>boek</em>",
+    cTexte:"3 boeken te winnen, bij je thuis bezorgd. Gratis meedoen, loting op 19 december.",
+    cBouton:"Ik doe mee →",
+    aKicker:"De auteur", aTitre:"Over <em>Roy</em>",
+    aTexte1:"Ik ben Roy Van Mil. Ik woon in de Gers, in Zuidwest-Frankrijk. Ik ben vakman, en ik schrijf: korte verhalen, een praktisch boek, en binnenkort een gotische roman.",
+    aTexte2:"Mijn korte verhalen gaan over kleine momenten: die je laten glimlachen, je hart raken, of lang in je hoofd blijven.",
+    aEcrire:"Schrijf me", aIA:"AI en ik?",
+    bKicker:"Verkrijgbaar op Amazon", bTitre:"Alle boeken van <em>Roy Van Mil</em>", bAmazon:"Bekijk op Amazon →"
   }
 };
-
-function setLanguage(lang){
-  const t=translations[lang] || translations.fr;
-  document.documentElement.lang=lang;
-  document.querySelectorAll("[data-i18n]").forEach(el=>{
-    const key=el.dataset.i18n;
-    if(t[key]!==undefined) el.innerHTML=t[key];
-  });
-  document.querySelectorAll(".lang-btn").forEach(b=>b.classList.toggle("active",b.dataset.lang===lang));
-  try{localStorage.setItem("royvanmil-lang",lang)}catch(e){}
-}
-document.querySelectorAll(".lang-btn").forEach(b=>b.addEventListener("click",()=>setLanguage(b.dataset.lang)));
-
-let initial="fr";
-try{
-  const saved=localStorage.getItem("royvanmil-lang");
-  if(saved && translations[saved]) initial=saved;
-  else{
-    const l=(navigator.language||"fr").toLowerCase();
-    if(l.startsWith("nl")) initial="nl";
-    else if(l.startsWith("en")) initial="en";
+</script>
+<script src="js/site.js"></script>
+<script>
+/* Concours : jours restants, bloc et fenêtre cachés après le tirage */
+(function(){
+  var tirage = new Date("2026-12-19T18:00:00+01:00");
+  var bloc = document.getElementById("blocConcours");
+  var fen = document.getElementById("fenetreConcours");
+  if (new Date() >= tirage){ bloc.style.display="none"; return; }
+  function jours(){
+    var j = Math.ceil((tirage - new Date())/86400000);
+    var l = document.documentElement.lang || "fr";
+    var t = j<=1 ? {fr:"Dernier jour pour participer !",en:"Last day to enter!",nl:"Laatste dag om mee te doen!"}[l]
+                 : {fr:"Plus que "+j+" jours",en:"Only "+j+" days left",nl:"Nog "+j+" dagen"}[l];
+    document.querySelectorAll(".jours").forEach(function(p){ p.textContent = t; });
   }
-}catch(e){}
-setLanguage(initial);
-
-/* Popup concours : jours restants avant le tirage, dans la langue de la page */
-function majJoursConcours(){
-  try{
-    const reste=new Date("2026-12-19T18:00:00+01:00")-new Date();
-    if(reste<=0) return;
-    const j=Math.ceil(reste/86400000);
-    const l=document.documentElement.lang||"fr";
-    let txt;
-    if(j<=1) txt={fr:"⏳ Dernier jour pour participer !",en:"⏳ Last day to enter!",nl:"⏳ Laatste dag om mee te doen!"}[l];
-    else txt={fr:"⏳ Plus que "+j+" jours",en:"⏳ Only "+j+" days left",nl:"⏳ Nog "+j+" dagen"}[l];
-    txt=txt||("⏳ Plus que "+j+" jours");
-    const p=document.getElementById("popupNb"); if(p) p.textContent=txt;
-    const b=document.getElementById("bulleNb"); if(b) b.textContent=txt;
-  }catch(e){}
-}
-majJoursConcours();
-document.querySelectorAll(".lang-btn").forEach(b=>b.addEventListener("click",majJoursConcours));
-(function(){
-  const pop=document.getElementById("supportPopup");
-  const close=document.getElementById("popupClose");
-  setTimeout(()=>{pop.classList.add("show")},1800);
-  function fermer(){pop.classList.remove("show")}
-  close.addEventListener("click",fermer);
-  pop.addEventListener("click",e=>{if(e.target===pop) fermer()});
-  document.addEventListener("keydown",e=>{if(e.key==="Escape") fermer()});
+  jours(); document.addEventListener("langue", jours);
+  /* une seule fois par visite */
+  var vu = false; try { vu = sessionStorage.getItem("concours-vu") === "1"; } catch(e){}
+  if (!vu) setTimeout(function(){ fen.classList.add("ouverte"); try{sessionStorage.setItem("concours-vu","1");}catch(e){} }, 2500);
+  function fermer(){ fen.classList.remove("ouverte"); }
+  fen.querySelector(".fermer").addEventListener("click", fermer);
+  fen.addEventListener("click", function(e){ if (e.target === fen) fermer(); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") fermer(); });
 })();
 </script>
-
-<!-- Compteur existant conservé -->
-<script>
-var API = "https://compteurs.royvanmil86.workers.dev";
-function compte(cle){
-  var url = API + "/compte?c=" + cle;
-  try {
-    if (navigator.sendBeacon && navigator.sendBeacon(url)) return;
-  } catch(e){}
-  try { fetch(url, {mode:"cors", keepalive:true}); } catch(e){}
-}
-compte("accueil");
-</script>
-
-<!-- Bouton « Installez l'App » -->
-<a href="app/" class="btn-appli" id="btn-appli">📱 Installez l'App</a>
-<script>
-(function(){
-  var evt=null, b=document.getElementById('btn-appli');
-  if('serviceWorker' in navigator){try{navigator.serviceWorker.register('/sw-app.js',{scope:'/'});}catch(e){}}
-  window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();evt=e;});
-  window.addEventListener('appinstalled',function(){try{compte('app-installe');}catch(x){}b.style.display='none';});
-  b.addEventListener('click',function(e){
-    try{compte('app-bouton');}catch(x){}
-    if(evt){e.preventDefault();evt.prompt();evt.userChoice.then(function(r){evt=null;if(r.outcome==='accepted')b.style.display='none';});}
-  });
-})();
-</script>
-<style>
-.btn-appli{position:fixed;left:20px;bottom:20px;z-index:9998;display:inline-flex;align-items:center;gap:.4rem;
-padding:.85rem 1.3rem;border-radius:999px;background:#4fc3f7;color:#fff;font:700 1rem Inter,system-ui,sans-serif;
-text-decoration:none;border:2px solid #fff;box-shadow:0 0 0 0 rgba(79,195,247,.7),0 8px 20px rgba(79,195,247,.45);
-animation:appli-clign 1.4s ease-in-out infinite}
-.btn-appli:hover{background:#29b6f6}
-@keyframes appli-clign{0%,100%{box-shadow:0 0 0 0 rgba(79,195,247,.7),0 8px 20px rgba(79,195,247,.45);transform:scale(1)}
-50%{box-shadow:0 0 0 14px rgba(79,195,247,0),0 8px 20px rgba(79,195,247,.45);transform:scale(1.07);background:#81d4fa}}
-@media(max-width:600px){.btn-appli{left:14px;bottom:14px;padding:.75rem 1.1rem;font-size:.95rem}}
-@media(display-mode:standalone){.btn-appli{display:none}}
-</style>
-
-<!-- Bouton flottant Avis existant -->
-<script src="avis-bouton.js" defer></script>
-
-<script src="/app-retour.js" defer></script>
 </body>
 </html>

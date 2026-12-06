@@ -1,0 +1,171 @@
+/* ============================================================
+   royvanmil.fr — style commun (refonte épurée, déc. 2026)
+   Blanc, gris très clair, encre bleu nuit, un seul rouge.
+   Titres : Playfair Display — texte : Inter.
+   ============================================================ */
+:root{
+  --ink:#1c1d2b;
+  --txt:#55575f;
+  --soft:#f4f3f0;
+  --line:#e7e5e0;
+  --red:#b3122e;
+  --red-dark:#951026;
+  --gold:#a8812f;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Inter,system-ui,sans-serif;color:var(--txt);background:#fff;line-height:1.7;letter-spacing:.01em;font-size:16px}
+img{max-width:100%;display:block}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1180px;margin:0 auto;padding:0 28px}
+.etroit{max-width:820px}
+h1,h2,h3{font-family:"Playfair Display",Georgia,serif;font-weight:400;color:var(--ink);line-height:1.15}
+h1 em,h2 em,h3 em{font-style:italic}
+.kicker{font-size:.74rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--gold);margin-bottom:14px}
+section{padding:70px 0}
+section.serre{padding-top:10px}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.skip{position:absolute;left:-999px;top:0;background:var(--ink);color:#fff;padding:12px 18px;z-index:99}
+.skip:focus{left:10px;top:10px}
+:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+
+/* ---------- En-tête ---------- */
+.entete{padding:30px 0 16px;text-align:center}
+.top{display:flex;align-items:center;justify-content:space-between}
+.top .cote{flex:1;display:flex;gap:16px;font-size:.8rem;font-weight:600;letter-spacing:.08em;align-items:center}
+.top .cote.d{justify-content:flex-end}
+.top .cote a,.top .cote button{color:#9a9a9a;background:none;border:0;font:inherit;letter-spacing:inherit;cursor:pointer;padding:4px 0}
+.top .cote a:hover,.top .cote button:hover{color:var(--ink)}
+.top .cote .on{color:var(--ink)}
+.logo img{height:62px;width:auto}
+.menu{margin-top:22px;display:flex;justify-content:center;gap:34px;flex-wrap:wrap;font-size:.98rem}
+.menu a{color:var(--ink);padding:4px 0;border-bottom:1px solid transparent}
+.menu a:hover{border-bottom-color:var(--ink)}
+.menu a.actif{font-weight:600;border-bottom-color:var(--ink)}
+
+/* ---------- Boutons (angles droits) ---------- */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 26px;font-weight:600;font-size:.95rem;border-radius:0;border:1px solid var(--line);background:#fff;color:var(--ink);transition:.2s;cursor:pointer;font-family:inherit;line-height:1.3}
+.btn:hover{border-color:var(--ink)}
+.btn.rouge{background:var(--red);border-color:var(--red);color:#fff;box-shadow:0 10px 24px -12px rgba(179,18,46,.7)}
+.btn.rouge:hover{background:var(--red-dark);border-color:var(--red-dark)}
+.btns{display:flex;gap:12px;flex-wrap:wrap}
+.lien{color:var(--ink);font-weight:600;border-bottom:1px solid var(--line);padding-bottom:2px}
+.lien:hover{border-color:var(--ink)}
+
+/* ---------- Panneau clair (héros) ---------- */
+.panneau{background:var(--soft);border-radius:18px;padding:70px 56px}
+.heros{display:grid;grid-template-columns:1.2fr .8fr;gap:40px;align-items:center}
+.heros h1{font-size:clamp(2.5rem,5.5vw,4.4rem);margin-bottom:22px}
+.heros .chapo{font-size:1.1rem;max-width:520px;margin-bottom:26px}
+.puces{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px}
+.puce{border:1px solid #d9d6cf;border-radius:30px;padding:6px 15px;font-size:.88rem;color:var(--ink);background:#fff}
+.couv-ronde{position:relative;display:flex;justify-content:center}
+.couv-ronde::before{content:"";position:absolute;width:118%;aspect-ratio:1;border:1px dashed #cbbf9f;border-radius:50%;top:50%;left:50%;transform:translate(-50%,-50%)}
+.couv-ronde img{position:relative;width:250px;border-radius:3px;box-shadow:0 30px 50px -20px rgba(0,0,0,.45);transform:rotate(-2deg)}
+
+/* ---------- Titres de section ---------- */
+.titre{font-size:clamp(2rem,4vw,2.8rem);margin-bottom:38px}
+
+/* ---------- Grille de livres qui flottent ---------- */
+.livres{display:grid;grid-template-columns:repeat(4,1fr);gap:30px}
+.livre .img{position:relative;background:var(--soft);border-radius:12px;height:340px;display:flex;align-items:center;justify-content:center}
+.livre .img img{width:58%;border-radius:2px;box-shadow:0 22px 30px -16px rgba(0,0,0,.45);animation:flotte 5s ease-in-out infinite}
+.livre .img::after{content:"";position:absolute;bottom:26px;left:50%;width:46%;height:12px;border-radius:50%;background:rgba(0,0,0,.14);filter:blur(5px);transform:translateX(-50%);animation:ombre 5s ease-in-out infinite}
+.livre:nth-child(2) .img img,.livre:nth-child(2) .img::after{animation-delay:-1.2s}
+.livre:nth-child(3) .img img,.livre:nth-child(3) .img::after{animation-delay:-2.5s}
+.livre:nth-child(4) .img img,.livre:nth-child(4) .img::after{animation-delay:-3.7s}
+.livre .cat{display:block;margin:20px 0 6px;font-size:.72rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+.livre h3{font-size:1.5rem;margin-bottom:8px}
+.livre p{font-size:.93rem}
+.livre .bientot{display:inline-block;margin-top:8px;font-size:.8rem;color:var(--red);font-weight:600}
+@keyframes flotte{0%,100%{transform:translateY(0) rotate(-1deg)}50%{transform:translateY(-12px) rotate(1deg)}}
+@keyframes ombre{0%,100%{transform:translateX(-50%) scale(1);opacity:1}50%{transform:translateX(-50%) scale(.8);opacity:.6}}
+
+/* ---------- Feuilles posées (Audio / Vidéo / Avis) ---------- */
+.feuilles{display:grid;grid-template-columns:repeat(3,1fr);gap:34px;max-width:860px;margin:0 auto}
+.feuille{aspect-ratio:1;background:#fff;color:var(--ink);border:1px solid #e4e1db;border-radius:14px;box-shadow:0 1px 2px rgba(0,0,0,.05),0 8px 18px -10px rgba(0,0,0,.22);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;font-family:"Playfair Display",Georgia,serif;font-size:1.45rem;transition:.25s;text-align:center}
+.feuille:nth-child(1){transform:rotate(-1.2deg)}
+.feuille:nth-child(2){transform:rotate(.6deg)}
+.feuille:nth-child(3){transform:rotate(-.5deg)}
+.feuille:hover{transform:rotate(0) translateY(-5px);box-shadow:0 2px 4px rgba(0,0,0,.05),0 16px 26px -12px rgba(0,0,0,.28)}
+.ico{width:34px;height:34px;stroke:var(--red);fill:none;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- Encadré fin (concours, info) ---------- */
+.encadre{display:flex;justify-content:space-between;align-items:center;gap:30px;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:14px;padding:44px 48px}
+.encadre h2{font-size:2rem;margin-bottom:8px}
+.mini-couvs{display:flex}
+.mini-couvs img{width:70px;margin-left:-18px;border-radius:2px;box-shadow:0 10px 20px -10px rgba(0,0,0,.5)}
+
+/* ---------- Auteur ---------- */
+.auteur{display:grid;grid-template-columns:240px 1fr;gap:56px;align-items:center;padding:60px 56px}
+.rond{position:relative;width:220px;height:220px}
+.rond::before{content:"";position:absolute;inset:-14px;border:1px dashed #cbbf9f;border-radius:50%}
+.rond img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:50%;border:3px solid var(--gold);filter:grayscale(1)}
+.auteur h2{font-size:clamp(2rem,4vw,2.8rem);margin-bottom:18px}
+.auteur p{margin-bottom:14px}
+
+/* ---------- Bandeau foncé final ---------- */
+.bandeau{background:var(--ink);border-radius:18px;padding:46px 56px;display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+.bandeau h2{color:#fff;font-size:2rem}
+.bandeau .kicker{color:#d4ad5c;margin-bottom:8px}
+.bandeau .btn{background:transparent;color:#fff;border-color:#5a5c70}
+.bandeau .btn:hover{border-color:#fff}
+.bandeau .btn.blanc{background:#fff;color:var(--ink);border-color:#fff}
+
+/* ---------- Pied de page ---------- */
+.pied{padding:80px 0 40px}
+.cols{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:40px}
+.pied h4{font-family:Inter,sans-serif;font-size:1.15rem;color:var(--ink);font-weight:600;margin-bottom:18px}
+.pied h4::after{content:".";color:var(--red);font-weight:700}
+.pied p{font-size:.9rem}
+.pied .col a{display:block;padding:10px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.pied .col a:hover{color:var(--red)}
+.fin{text-align:center;margin-top:60px}
+.fin img{height:52px;width:auto;margin:0 auto 14px}
+.fin small{font-size:.85rem}
+.photo-discret{display:inline-block;margin-left:10px;opacity:.35;vertical-align:middle}
+.photo-discret:hover{opacity:.8}
+.photo-discret svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.6}
+
+/* ---------- Fenêtre (concours) ---------- */
+.fenetre-fond{position:fixed;inset:0;background:rgba(28,29,43,.45);display:none;align-items:center;justify-content:center;z-index:10000;padding:20px}
+.fenetre-fond.ouverte{display:flex}
+.fenetre{position:relative;background:#fff;max-width:440px;width:100%;padding:44px 40px 38px;text-align:center;border-radius:4px;box-shadow:0 30px 60px -20px rgba(0,0,0,.4)}
+.fenetre h2{font-size:2rem;margin-bottom:6px}
+.fenetre p{margin:12px 0}
+.fenetre .mini-couvs{justify-content:center;margin:22px 0 8px}
+.fenetre .fermer{position:absolute;top:10px;right:14px;background:none;border:0;font-size:1.7rem;color:#999;cursor:pointer;line-height:1}
+.fenetre .fermer:hover{color:var(--ink)}
+.fenetre .jours{font-size:.88rem;color:var(--red);font-weight:600}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* ---------- Tablette / téléphone ---------- */
+@media(max-width:900px){
+  .panneau{padding:44px 26px}
+  .heros,.auteur{grid-template-columns:1fr}
+  .auteur{padding:44px 26px}
+  .heros .couv-ronde{order:-1}.couv-ronde img{width:190px}
+  .livres{grid-template-columns:1fr 1fr}
+  .encadre{flex-direction:column;align-items:flex-start;padding:34px 26px}
+  .bandeau{padding:36px 26px}
+  .cols{grid-template-columns:1fr 1fr}
+  .rond{margin:0 auto}
+  .menu{gap:22px}
+}
+@media(max-width:560px){
+  .wrap{padding:0 18px}
+  section{padding:50px 0}
+  .cols{grid-template-columns:1fr}
+  .livres{gap:22px 14px}
+  .livre .img{height:230px}
+  .livre h3{font-size:1.15rem}
+  .livre p{font-size:.85rem}
+  .top .cote.g{display:none}
+  .logo img{height:48px}
+  .menu{gap:16px;font-size:.92rem}
+  .feuilles{gap:12px}
+  .feuille{font-size:1.05rem;border-radius:10px;gap:10px}
+  .ico{width:26px;height:26px}
+  .btn{padding:14px 20px}
+}
