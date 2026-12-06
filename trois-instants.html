@@ -8,8 +8,6 @@
 <meta name="keywords" content="Un instant ou Trois, microhistoires, Roy Van Mil, Roy VAN MIL, royvanmil, Roy auteur, Roy écrivain, écrivain Gers">
 <meta name="author" content="Roy Van Mil">
 <link rel="canonical" href="https://royvanmil.fr/trois-instants.html">
-
-<!-- Open Graph (partage Facebook / Instagram) -->
 <meta property="og:type" content="book">
 <meta property="og:title" content="Un instant, ou Trois… — Microhistoires de Roy Van Mil">
 <meta property="og:description" content="13 microhistoires entre rires, larmes et surprises. Le second livre de Roy Van Mil.">
@@ -17,221 +15,59 @@
 <meta property="og:url" content="https://royvanmil.fr/trois-instants.html">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
-
-<!-- Données structurées : livre -->
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Book",
-  "name": "Un instant, ou Trois…",
-  "genre": "Recueil de microhistoires",
-  "inLanguage": "fr",
-  "url": "https://royvanmil.fr/trois-instants.html",
-  "image": "https://royvanmil.fr/img/00.1-premier-couverture.png",
-  "author": {
-    "@type": "Person",
-    "name": "Roy Van Mil",
-    "url": "https://royvanmil.fr/"
-  }
-}
+{"@context":"https://schema.org","@type":"Book","name":"Un instant, ou Trois…","genre":"Recueil de microhistoires","inLanguage":"fr","url":"https://royvanmil.fr/trois-instants.html","image":"https://royvanmil.fr/img/00.1-premier-couverture.png","author":{"@type":"Person","name":"Roy Van Mil","url":"https://royvanmil.fr/"}}
 </script>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
-<style>
-  :root{
-    /* Palette claire (même que l'index) : noms gardés pour ne rien casser */
-    --noir:#f3f7f9;--bois-fonce:#e3edf1;--bois:#d9e4ea;
-    --laiton:#2e6e73;--laiton-clair:#1c4f53;
-    --creme:#14212e;--creme-doux:#2b3c4d;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    font-family:'EB Garamond',Georgia,serif;
-    background:radial-gradient(ellipse at 15% 0%, rgba(120,170,205,.14) 0%, transparent 45%), radial-gradient(ellipse at 90% 10%, rgba(110,170,160,.10) 0%, transparent 40%), var(--noir);
-    color:var(--creme);min-height:100vh;
-  }
-  body::before{content:"";position:fixed;inset:0;
-    background:none;
-    pointer-events:none;z-index:0;}
-  .wrap{position:relative;z-index:2;max-width:1000px;margin:0 auto;padding:1.5rem 1.2rem 4rem}
-
-  .retour{display:inline-flex;align-items:center;gap:.4rem;color:var(--laiton-clair);
-    text-decoration:none;font-family:'Cormorant Garamond',serif;letter-spacing:.08em;
-    text-transform:uppercase;font-size:.85rem;margin-bottom:2rem;opacity:.85;transition:opacity .2s;}
-  .retour:hover{opacity:1}
-
-  /* ---- sélecteur de langue ---- */
-  .langues{
-    position:absolute;top:1.1rem;right:1.2rem;z-index:6;
-    display:flex;gap:.35rem;font-family:'Cormorant Garamond',serif;
-  }
-  .langues button{
-    background:#fff;color:var(--creme-doux);
-    border:1px solid var(--bois);border-radius:999px;
-    padding:.32rem .62rem;font-family:inherit;font-size:.92rem;font-weight:600;
-    letter-spacing:.08em;cursor:pointer;transition:all .2s;
-  }
-  .langues button:hover{color:var(--laiton-clair);border-color:var(--laiton)}
-  .langues button.actif{
-    background:var(--laiton);
-    color:#fff;border-color:var(--laiton);
-  }
-  .mention-fr{
-    display:none;margin-top:1.2rem;padding:.6rem .9rem;
-    border:1px solid var(--bois);border-radius:10px;
-    background:#fff;
-    font-style:italic;color:var(--laiton-clair);font-size:1rem;
-  }
-  @media (max-width:480px){
-    .langues{top:.7rem;right:.7rem}
-    .langues button{padding:.28rem .5rem;font-size:.82rem}
-  }
-
-  .livre-page{display:grid;grid-template-columns:minmax(220px,320px) 1fr;
-    gap:clamp(1.5rem,5vw,3.5rem);align-items:start;}
-  .couverture{width:100%;border-radius:4px;
-    box-shadow:0 24px 50px -14px rgba(25,45,65,.35), 0 0 0 1px rgba(25,45,65,.06);}
-
-  /* mention "Second livre" en blanc gras */
-  .rang{
-    display:inline-block;font-family:'Cormorant Garamond',serif;font-weight:700;
-    color:var(--laiton);font-size:1rem;letter-spacing:.14em;text-transform:uppercase;
-    margin-bottom:.7rem;
-  }
-  .infos h1{font-family:'Cormorant Garamond',serif;font-weight:700;
-    font-size:clamp(2rem,5vw,3rem);line-height:1.05;color:var(--creme);margin-bottom:.4rem;}
-  .auteur{font-style:italic;color:var(--laiton-clair);font-size:1.15rem;margin-bottom:1.6rem;}
-  .filet{height:1px;background:linear-gradient(90deg,var(--laiton),transparent);margin:1.4rem 0}
-  .infos p{font-weight:500;font-size:1.08rem;line-height:1.7;color:var(--creme-doux);margin-bottom:1rem}
-  .intro-cite{font-style:italic;color:var(--creme);font-size:1.12rem;line-height:1.7;}
-
-  /* liste des histoires */
-  .histoires{
-    columns:2;column-gap:2rem;list-style:none;
-    margin:1.4rem 0;counter-reset:h;
-  }
-  .histoires li{
-    break-inside:avoid;padding:.35rem 0 .35rem 2rem;position:relative;
-    font-size:1.02rem;color:var(--creme);counter-increment:h;
-  }
-  .histoires li::before{
-    content:counter(h,decimal-leading-zero);
-    position:absolute;left:0;top:.35rem;
-    font-family:'Cormorant Garamond',serif;color:var(--laiton);
-    font-size:.95rem;font-weight:600;
-  }
-  .histoires li.bonus{counter-increment:none;font-style:italic;color:var(--creme-doux);}
-  .histoires li.bonus::before{content:"◆";font-size:.7rem;top:.5rem;}
-
-  /* bloc extraits */
-  .extraits{margin-top:2rem}
-  .extraits-titre{font-family:'Cormorant Garamond',serif;color:var(--laiton-clair);
-    font-size:1.2rem;font-style:italic;margin-bottom:.9rem;}
-
-  .boutons{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1rem}
-  .btn{display:inline-flex;align-items:center;gap:.6rem;padding:.9rem 1.6rem;border-radius:6px;
-    font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.15rem;letter-spacing:.03em;
-    text-decoration:none;cursor:pointer;border:none;transition:transform .2s, box-shadow .2s;}
-  .btn-lire{
-    background:transparent;color:var(--laiton-clair);
-    border:1px solid var(--laiton);
-  }
-  .btn-lire:hover{
-    transform:translateY(-2px);
-    border-color:var(--laiton);
-    background:rgba(46,110,115,.08);
-  }
-
-  .boutons-achat{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2rem;align-items:center}
-  /* Bouton Acheter : blanc, contour rouge vif, gros et lisible */
-  .btn-acheter{
-    color:#d40000;background:#fff;
-    font-size:1.45rem;font-weight:700;letter-spacing:.05em;
-    padding:1.2rem 2.5rem;border-radius:9px;
-    border:3px solid #d40000;box-sizing:border-box;
-    box-shadow:0 8px 22px -6px rgba(25,45,65,.25);
-    font-family:'Cormorant Garamond',serif;text-decoration:none;
-    display:inline-flex;align-items:center;transition:transform .2s, box-shadow .2s;
-  }
-  .btn-acheter:hover{transform:translateY(-3px);box-shadow:0 14px 30px -6px rgba(212,0,0,.5)}
-  /* liseré jaune "snake" */
-  .btn-acheter-wrap{position:relative;display:inline-flex}
-  .btn-acheter-wrap::before{
-    content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
-    offset-path:inset(0 round 9px);offset-distance:0%;
-    width:26px;height:26px;margin:-13px;border-radius:50%;
-    background:radial-gradient(circle,#fff2b0 0%,#ffd24d 45%,transparent 72%);
-    animation:snake 3s linear infinite;
-  }
-  @keyframes snake{to{offset-distance:100%}}
-  @media (prefers-reduced-motion:reduce){
-    .btn-acheter-wrap::before{animation:none;opacity:0}
-  }
-
-  .galerie-titre{font-family:'Cormorant Garamond',serif;font-weight:600;
-    font-size:clamp(1.6rem,4vw,2.2rem);color:var(--laiton-clair);text-align:center;margin:4rem 0 .5rem;}
-  .galerie-soustitre{text-align:center;font-style:italic;color:var(--creme-doux);margin-bottom:2rem;}
-
-  .galerie{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.4rem;}
-  .vignette{position:relative;cursor:pointer;border-radius:6px;overflow:hidden;
-    box-shadow:0 12px 30px -12px rgba(25,45,65,.28), 0 0 0 1px rgba(25,45,65,.06);
-    background:#fff;transition:transform .25s, box-shadow .25s;}
-  .vignette img{display:block;width:100%;height:auto}
-  .vignette:hover{transform:translateY(-5px);box-shadow:0 18px 38px -12px rgba(25,45,65,.38)}
-  .vignette .loupe{position:absolute;bottom:.7rem;right:.7rem;background:rgba(34,54,74,.85);
-    color:#fff;width:2.2rem;height:2.2rem;border-radius:50%;
-    display:flex;align-items:center;justify-content:center;font-size:1.05rem;opacity:0;transition:opacity .25s;}
-  .vignette:hover .loupe{opacity:1}
-  .vignette-legende{text-align:center;font-size:.9rem;color:var(--creme-doux);margin-top:.5rem;font-style:italic;}
-
-  .lightbox{position:fixed;inset:0;z-index:100;background:rgba(20,34,48,.94);
-    display:none;align-items:center;justify-content:center;padding:2rem;cursor:zoom-out;}
-  .lightbox.actif{display:flex}
-  .lightbox img{max-width:96vw;max-height:92vh;border-radius:4px;box-shadow:0 0 60px rgba(0,0,0,.5);}
-  .lightbox-fermer{position:absolute;top:1.2rem;right:1.6rem;color:#fff;font-size:2.4rem;
-    line-height:1;background:none;border:none;cursor:pointer;font-family:'Cormorant Garamond',serif;}
-
-  @media (max-width:640px){
-    .livre-page{grid-template-columns:1fr;justify-items:center;text-align:center}
-    .couverture{max-width:260px}
-    .histoires{columns:1;text-align:left;display:inline-block}
-    .boutons,.boutons-achat{justify-content:center}
-    .filet{width:60%;margin-left:auto;margin-right:auto}
-  }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
 </head>
-<body>
+<body data-page="livre" data-compte="un-instant-trois">
+
+<header id="entete"></header>
+
+<main>
+
+<!-- HÉROS -->
+<section style="padding-top:30px">
   <div class="wrap">
-    <div class="langues" role="group" aria-label="Choix de la langue">
-      <button data-lang="fr" onclick="setLang('fr')">FR</button>
-      <button data-lang="en" onclick="setLang('en')">EN</button>
-      <button data-lang="nl" onclick="setLang('nl')">NL</button>
+    <div class="panneau heros">
+      <div>
+        <div class="kicker" data-i18n="rang">Second livre de microhistoires</div>
+        <h1>Un instant,<br><em>ou Trois…</em></h1>
+        <p class="chapo" data-i18n="intro">13 microhistoires entre rires, larmes et surprises.</p>
+        <div class="puces">
+          <span class="puce" data-i18n="puce1">13 histoires + les coulisses</span>
+          <span class="puce" data-i18n="puce2">Broché · Relié · Kindle</span>
+          <span class="puce" data-i18n="puce3">Livre en français</span>
+        </div>
+        <div class="btns">
+          <a class="btn rouge" href="https://www.amazon.fr/dp/B0HJNHL521" target="_blank" rel="noopener" onclick="compte('clic-amazon-trois')" data-i18n="commander">Commander sur Amazon →</a>
+          <a class="btn" href="histoire-les-vieux.html" data-i18n="lireExtrait">Lire un extrait</a>
+        </div>
+      </div>
+      <div class="couv-ronde">
+        <img src="img/00.1-premier-couverture.png" alt="Couverture Un instant, ou Trois…">
+      </div>
     </div>
-    <a class="retour" href="index.html" data-i18n="retour">← Retour à la bibliothèque</a>
+  </div>
+</section>
 
-    <div class="livre-page">
-      <img class="couverture" src="img/00.1-premier-couverture.png" alt="Un instant, ou Trois…">
-
-      <div class="infos">
-        <span class="rang" data-i18n="rang">Second livre de Microhistoires…</span>
-        <h1>Un instant, ou Trois…</h1>
-        <div class="auteur">Roy VAN MIL</div>
-
-        <p class="intro-cite" data-i18n="intro">13 microhistoires entre rires, larmes et surprises.</p>
-
-        <div class="filet"></div>
-
-        <p data-i18n="p1">Vous allez rire, être surpris… mais aussi être touché, attristé… voire pleurer.</p>
-
+<!-- LE LIVRE + SOMMAIRE -->
+<section>
+  <div class="wrap">
+    <div class="deux-cols">
+      <div class="texte-livre">
+        <div class="kicker" data-i18n="kLivre">Le livre</div>
+        <p class="citation" data-i18n="p1">Vous allez rire, être surpris… mais aussi être touché, attristé… voire pleurer.</p>
         <p data-i18n="p2">Vous y croiserez un serial killer, un homme handicapé et des 2CV, des fantômes, des robots, des chiens, des enfants timides et des vieux… Des souvenirs, des émotions, des instants étranges ou bouleversants. Des instants que vous n'oublierez pas de sitôt.</p>
-
-        <div class="filet"></div>
-
-        <ol class="histoires">
-          <li>Les vieux</li>
+        <p class="mention" data-i18n="mention"></p>
+      </div>
+      <div>
+        <div class="kicker" data-i18n="kSommaire">Les histoires</div>
+        <ol class="sommaire">
+          <li><a href="histoire-les-vieux.html">Les vieux</a></li>
           <li>La dernière suggestion</li>
           <li>La mise à jour</li>
           <li>Gaspar et les signes</li>
@@ -244,229 +80,118 @@
           <li>Lucie</li>
           <li>Mon enfant trop timide</li>
           <li>La réussite handicapé</li>
-          <li class="bonus" data-i18n="coulisses">Les coulisses</li>
+          <li class="bonus"><a href="histoire-les-coulisses.html" data-i18n="coulisses">Les coulisses</a></li>
         </ol>
-
-        <div class="extraits">
-          <p class="extraits-titre" data-i18n="extraits-titre">Voici deux extraits à lire dès maintenant :</p>
-          <div class="boutons">
-            <a class="btn btn-lire" href="histoire-les-vieux.html">✒️ Les Vieux</a>
-            <a class="btn btn-lire" href="histoire-les-coulisses.html">✒️ Les coulisses</a>
-          </div>
-        </div>
-
-        <div class="boutons-achat">
-          <span class="btn-acheter-wrap"><a class="btn-acheter" href="https://www.amazon.fr/dp/B0HJNHL521" target="_blank" rel="noopener noreferrer" onclick="compte('clic-amazon-trois')" data-i18n="btn-amazon">ACHETER ce LIVRE</a></span>
-        </div>
-
-<!-- Gros bouton Avis des lecteurs -->
-  <div style="text-align:center;margin:2rem auto 1rem;">
-    <a href="temoignages.html" class="gros-avis" aria-label="Lire les avis des lecteurs">
-      ⭐ Les AVIS des Lecteurs
-      <span class="gros-avis-note" id="gros-avis-note"></span>
-    </a>
-  </div>
-  <style>
-    .gros-avis{display:inline-flex;align-items:center;gap:.7rem;padding:1.25rem 2.8rem;border-radius:14px;text-decoration:none;font-family:'Cormorant Garamond','EB Garamond',Georgia,serif;font-weight:700;font-size:1.7rem;letter-spacing:.03em;color:#2b1d10;background:linear-gradient(180deg,#f2b544 0%,#dfa02a 100%);border:1px solid #f0c86f;box-shadow:0 12px 30px rgba(242,181,68,.38),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .2s,box-shadow .2s;}
-    .gros-avis:hover{transform:scale(1.05);box-shadow:0 16px 38px rgba(242,181,68,.48),inset 0 1px 0 rgba(255,255,255,.4);}
-    .gros-avis-note{font-size:1.15rem;font-weight:600;opacity:.85;}
-    .gros-avis-note:empty{display:none;}
-    @media(max-width:600px){.gros-avis{font-size:1.3rem;padding:1rem 1.9rem;}}
-  </style>
-  <script>
-    fetch("https://compteurs.royvanmil86.workers.dev/avis-publics").then(function(r){return r.json();}).then(function(avis){if(!avis||avis.length===0)return;var moy=(avis.reduce(function(t,e){return t+(e.note||0);},0)/avis.length).toFixed(1);var el=document.getElementById("gros-avis-note");if(el)el.textContent="— "+moy+"/5";}).catch(function(){});
-  </script>
-
-        <p class="mention-fr" data-i18n="mention-fr"></p>
       </div>
     </div>
+  </div>
+</section>
 
-    <h2 class="galerie-titre" data-i18n="gal-titre">Quelques illustrations</h2>
-    <p class="galerie-soustitre" data-i18n="gal-sous">Des dessins au crayon, entre douceur et étrangeté. Cliquez pour agrandir.</p>
-
-    <div class="galerie">
-      <figure style="margin:0">
-        <div class="vignette" onclick="ouvrir('img/00.1-premier-couverture.png')">
-          <img src="img/00.1-premier-couverture.png" alt="La couverture" loading="lazy"><span class="loupe">⤢</span>
-        </div>
-        <figcaption class="vignette-legende" data-i18n="leg-couv">La couverture</figcaption>
-      </figure>
-      <figure style="margin:0">
-        <div class="vignette" onclick="ouvrir('img/99.1-quatrieme-couverture.png')">
-          <img src="img/99.1-quatrieme-couverture.png" alt="Quatrième de couverture" loading="lazy"><span class="loupe">⤢</span>
-        </div>
-        <figcaption class="vignette-legende" data-i18n="leg-quatre">Quatrième de couverture</figcaption>
-      </figure>
-      <figure style="margin:0">
-        <div class="vignette" onclick="ouvrir('img/02.png')">
-          <img src="img/02.png" alt="La dernière suggestion" loading="lazy"><span class="loupe">⤢</span>
-        </div>
-        <figcaption class="vignette-legende">La dernière suggestion</figcaption>
-      </figure>
-      <figure style="margin:0">
-        <div class="vignette" onclick="ouvrir('img/03.png')">
-          <img src="img/03.png" alt="La mise à jour" loading="lazy"><span class="loupe">⤢</span>
-        </div>
-        <figcaption class="vignette-legende">La mise à jour</figcaption>
-      </figure>
-      <figure style="margin:0">
-        <div class="vignette" onclick="ouvrir('img/04.png')">
-          <img src="img/04.png" alt="Gaspar et les signes" loading="lazy"><span class="loupe">⤢</span>
-        </div>
-        <figcaption class="vignette-legende">Gaspar et les signes</figcaption>
-      </figure>
-      <figure style="margin:0">
-        <div class="vignette" onclick="ouvrir('img/05.png')">
-          <img src="img/05.png" alt="Portée par le bonheur" loading="lazy"><span class="loupe">⤢</span>
-        </div>
-        <figcaption class="vignette-legende">Portée par le bonheur</figcaption>
-      </figure>
-      <figure style="margin:0">
-        <div class="vignette" onclick="ouvrir('img/06.png')">
-          <img src="img/06.png" alt="Tu m'écoutes, Pascal ?" loading="lazy"><span class="loupe">⤢</span>
-        </div>
-        <figcaption class="vignette-legende">Tu m'écoutes, Pascal ?</figcaption>
-      </figure>
-      <figure style="margin:0">
-        <div class="vignette" onclick="ouvrir('img/07.png')">
-          <img src="img/07.png" alt="Connecté" loading="lazy"><span class="loupe">⤢</span>
-        </div>
-        <figcaption class="vignette-legende">Connecté</figcaption>
-      </figure>
-      <figure style="margin:0">
-        <div class="vignette" onclick="ouvrir('img/08.png')">
-          <img src="img/08.png" alt="Le Royaume enchanté des chiens" loading="lazy"><span class="loupe">⤢</span>
-        </div>
-        <figcaption class="vignette-legende">Le Royaume enchanté des chiens</figcaption>
-      </figure>
-      <figure style="margin:0">
-        <div class="vignette" onclick="ouvrir('img/09.png')">
-          <img src="img/09.png" alt="Tristan et Micha" loading="lazy"><span class="loupe">⤢</span>
-        </div>
-        <figcaption class="vignette-legende">Tristan et Micha</figcaption>
-      </figure>
-      <figure style="margin:0">
-        <div class="vignette" onclick="ouvrir('img/13.png')">
-          <img src="img/13.png" alt="La réussite handicapé" loading="lazy"><span class="loupe">⤢</span>
-        </div>
-        <figcaption class="vignette-legende">La réussite handicapé</figcaption>
-      </figure>
-      <figure style="margin:0">
-        <div class="vignette" onclick="ouvrir('img/14.3.png')">
-          <img src="img/14.3.png" alt="Les coulisses" loading="lazy"><span class="loupe">⤢</span>
-        </div>
-        <figcaption class="vignette-legende" data-i18n="leg-coulisses">Les coulisses</figcaption>
-      </figure>
+<!-- EXTRAITS -->
+<section class="serre">
+  <div class="wrap">
+    <h2 class="titre" data-i18n="tExtraits">Deux extraits <em>à lire</em></h2>
+    <div class="extraits">
+      <a class="extrait" href="histoire-les-vieux.html">
+        <div class="kicker" data-i18n="kHistoire">Histoire n° 1</div>
+        <h3>Les vieux</h3>
+        <span class="lien" data-i18n="lire">Lire l'histoire →</span>
+      </a>
+      <a class="extrait" href="histoire-les-coulisses.html">
+        <div class="kicker" data-i18n="kBonus">Bonus</div>
+        <h3 data-i18n="coulisses">Les coulisses</h3>
+        <span class="lien" data-i18n="lire">Lire l'histoire →</span>
+      </a>
+      <a class="extrait" href="temoignages.html">
+        <div class="kicker" data-i18n="kAvis">Lecteurs</div>
+        <h3 data-i18n="tAvis">Les avis</h3>
+        <span class="lien"><span id="noteMoy"></span><span data-i18n="voirAvis">Voir les avis →</span></span>
+      </a>
     </div>
   </div>
+</section>
 
-  <div class="lightbox" id="lightbox" onclick="fermer()">
-    <button class="lightbox-fermer" onclick="fermer()" aria-label="Fermer">✕</button>
-    <img id="lightbox-img" src="" alt="">
+<!-- ILLUSTRATIONS -->
+<section>
+  <div class="wrap">
+    <h2 class="titre" data-i18n="tGalerie">Quelques <em>illustrations</em></h2>
+    <div class="galerie" id="galerie"></div>
   </div>
+</section>
 
-  <script>
-    /* ---- traductions (les titres des histoires restent en français) ---- */
-    var I18N = {
-      fr:{
-        retour:"← Retour à la bibliothèque",
-        rang:"Second livre de Microhistoires…",
-        intro:"13 microhistoires entre rires, larmes et surprises.",
-        p1:"Vous allez rire, être surpris… mais aussi être touché, attristé… voire pleurer.",
-        p2:"Vous y croiserez un serial killer, un homme handicapé et des 2CV, des fantômes, des robots, des chiens, des enfants timides et des vieux… Des souvenirs, des émotions, des instants étranges ou bouleversants. Des instants que vous n'oublierez pas de sitôt.",
-        coulisses:"Les coulisses",
-        "extraits-titre":"Voici deux extraits à lire dès maintenant :",
-        "btn-amazon":"ACHETER ce LIVRE",
-        "mention-fr":"",
-        "gal-titre":"Quelques illustrations",
-        "gal-sous":"Des dessins au crayon, entre douceur et étrangeté. Cliquez pour agrandir.",
-        "leg-couv":"La couverture",
-        "leg-quatre":"Quatrième de couverture",
-        "leg-coulisses":"Les coulisses"
-      },
-      en:{
-        retour:"← Back to the library",
-        rang:"Second book of Microstories…",
-        intro:"13 short stories between laughter, tears and surprises.",
-        p1:"You will laugh, be surprised… but also be moved, saddened… even cry.",
-        p2:"You'll meet a serial killer, a disabled man and old 2CVs, ghosts, robots, dogs, shy children and old folks… Memories, emotions, strange or overwhelming moments. Moments you won't forget any time soon.",
-        coulisses:"Behind the scenes",
-        "extraits-titre":"Here are two excerpts to read right now:",
-        "btn-amazon":"BUY this BOOK",
-        "mention-fr":"This book is available in French only.",
-        "gal-titre":"A few illustrations",
-        "gal-sous":"Pencil drawings, between gentleness and strangeness. Click to enlarge.",
-        "leg-couv":"The cover",
-        "leg-quatre":"Back cover",
-        "leg-coulisses":"Behind the scenes"
-      },
-      nl:{
-        retour:"← Terug naar de bibliotheek",
-        rang:"Tweede boek met microverhalen…",
-        intro:"13 microverhalen tussen lachen, tranen en verrassingen.",
-        p1:"U zult lachen, verrast zijn… maar ook geraakt worden, bedroefd… en zelfs huilen.",
-        p2:"U ontmoet een seriemoordenaar, een man met een handicap en oude 2CV's, geesten, robots, honden, verlegen kinderen en ouderen… Herinneringen, emoties, vreemde of aangrijpende momenten. Momenten die u niet snel zult vergeten.",
-        coulisses:"Achter de schermen",
-        "extraits-titre":"Hier zijn twee fragmenten om nu meteen te lezen:",
-        "btn-amazon":"KOOP dit BOEK",
-        "mention-fr":"Dit boek is alleen in het Frans verkrijgbaar.",
-        "gal-titre":"Enkele illustraties",
-        "gal-sous":"Potloodtekeningen, tussen zachtheid en vreemdheid. Klik om te vergroten.",
-        "leg-couv":"De cover",
-        "leg-quatre":"Achterkant",
-        "leg-coulisses":"Achter de schermen"
-      }
-    };
+<!-- BANDEAU -->
+<section class="serre" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="bandeau">
+      <div>
+        <div class="kicker" data-i18n="bKicker">Disponible sur Amazon</div>
+        <h2>Un instant, <em>ou Trois…</em></h2>
+      </div>
+      <div class="btns">
+        <a class="btn blanc" href="https://www.amazon.fr/dp/B0HJNHL521" target="_blank" rel="noopener" onclick="compte('clic-amazon-trois')" data-i18n="commander">Commander sur Amazon →</a>
+      </div>
+    </div>
+  </div>
+</section>
 
-    function setLang(lang){
-      var dict = I18N[lang] || I18N.fr;
-      document.querySelectorAll('[data-i18n]').forEach(function(el){
-        var key = el.getAttribute('data-i18n');
-        if(dict[key] !== undefined) el.textContent = dict[key];
-      });
-      document.documentElement.lang = lang;
-      document.querySelectorAll('.langues button').forEach(function(b){
-        b.classList.toggle('actif', b.getAttribute('data-lang') === lang);
-      });
-      var m = document.querySelector('.mention-fr');
-      if(m){ m.style.display = (lang === 'fr') ? 'none' : 'block'; }
-      try{ localStorage.setItem('rvm-lang', lang); localStorage.setItem('royvanmil-lang', lang); }catch(e){}
-    }
-    (function(){
-      var saved = 'fr';
-      try{
-        saved = localStorage.getItem('royvanmil-lang') || localStorage.getItem('rvm-lang');
-        if(!saved){
-          var l = (navigator.language || 'fr').toLowerCase();
-          saved = l.indexOf('nl') === 0 ? 'nl' : (l.indexOf('en') === 0 ? 'en' : 'fr');
-        }
-      }catch(e){ saved = 'fr'; }
-      setLang(saved);
-    })();
-  </script>
+</main>
 
-  <script>
-    function ouvrir(src){
-      var lb=document.getElementById('lightbox');
-      document.getElementById('lightbox-img').src=src;
-      lb.classList.add('actif');document.body.style.overflow='hidden';
-    }
-    function fermer(){
-      document.getElementById('lightbox').classList.remove('actif');
-      document.body.style.overflow='';
-    }
-    document.addEventListener('keydown',function(e){if(e.key==='Escape')fermer();});
+<footer id="pied"></footer>
 
-    var API = "https://compteurs.royvanmil86.workers.dev";
-    function compte(cle){
-      var url = API + "/compte?c=" + cle;
-      try { if (navigator.sendBeacon && navigator.sendBeacon(url)) return; } catch(e){}
-      try { fetch(url, {mode:"cors", keepalive:true}); } catch(e){}
-    }
-    compte("un-instant-trois");
-  </script>
+<script>
+var IMAGES = [
+  ["img/00.1-premier-couverture.png","leg-couv","La couverture"],
+  ["img/99.1-quatrieme-couverture.png","leg-quatre","Quatrième de couverture"],
+  ["img/02.png","","La dernière suggestion"],
+  ["img/03.png","","La mise à jour"],
+  ["img/04.png","","Gaspar et les signes"],
+  ["img/05.png","","Portée par le bonheur"],
+  ["img/06.png","","Tu m'écoutes, Pascal ?"],
+  ["img/07.png","","Connecté"],
+  ["img/08.png","","Le Royaume enchanté des chiens"],
+  ["img/09.png","","Tristan et Micha"],
+  ["img/13.png","","La réussite handicapé"],
+  ["img/14.3.png","coulisses","Les coulisses"]
+];
+document.getElementById("galerie").innerHTML = IMAGES.map(function(i){
+  return '<figure data-agrandir="'+i[0]+'" data-alt="'+i[2]+'"><div class="cadre"><img src="'+i[0]+'" alt="'+i[2]+'" loading="lazy"></div>'+
+         '<figcaption'+(i[1]?' data-i18n="'+i[1]+'"':'')+'>'+i[2]+'</figcaption></figure>';
+}).join("");
 
-  <script src="avis-bouton.js" defer></script>
-<script src="/app-retour.js" defer></script>
+window.TEXTES = {
+  fr:{ rang:"Second livre de microhistoires", intro:"13 microhistoires entre rires, larmes et surprises.",
+       puce1:"13 histoires + les coulisses", puce2:"Broché · Relié · Kindle", puce3:"Livre en français",
+       commander:"Commander sur Amazon →", lireExtrait:"Lire un extrait", kLivre:"Le livre", kSommaire:"Les histoires",
+       p1:"Vous allez rire, être surpris… mais aussi être touché, attristé… voire pleurer.",
+       p2:"Vous y croiserez un serial killer, un homme handicapé et des 2CV, des fantômes, des robots, des chiens, des enfants timides et des vieux… Des souvenirs, des émotions, des instants étranges ou bouleversants. Des instants que vous n'oublierez pas de sitôt.",
+       mention:"", coulisses:"Les coulisses", tExtraits:"Deux extraits <em>à lire</em>", kHistoire:"Histoire n° 1", kBonus:"Bonus",
+       lire:"Lire l'histoire →", kAvis:"Lecteurs", tAvis:"Les avis", voirAvis:"Voir les avis →",
+       tGalerie:"Quelques <em>illustrations</em>", "leg-couv":"La couverture", "leg-quatre":"Quatrième de couverture", bKicker:"Disponible sur Amazon" },
+  en:{ rang:"Second book of short stories", intro:"13 short stories full of laughter, tears and surprises.",
+       puce1:"13 stories + behind the scenes", puce2:"Paperback · Hardcover · Kindle", puce3:"Book in French",
+       commander:"Order on Amazon →", lireExtrait:"Read an excerpt", kLivre:"The book", kSommaire:"The stories",
+       p1:"You will laugh, be surprised… but also be moved, saddened… even cry.",
+       p2:"You'll meet a serial killer, a disabled man and old 2CVs, ghosts, robots, dogs, shy children and old folks… Memories, emotions, strange or overwhelming moments. Moments you won't forget any time soon.",
+       mention:"This book is available in French only.", coulisses:"Behind the scenes", tExtraits:"Two excerpts <em>to read</em>", kHistoire:"Story no. 1", kBonus:"Bonus",
+       lire:"Read the story →", kAvis:"Readers", tAvis:"Reviews", voirAvis:"See the reviews →",
+       tGalerie:"A few <em>illustrations</em>", "leg-couv":"The cover", "leg-quatre":"Back cover", bKicker:"Available on Amazon" },
+  nl:{ rang:"Tweede boek met korte verhalen", intro:"13 korte verhalen tussen lachen, tranen en verrassingen.",
+       puce1:"13 verhalen + achter de schermen", puce2:"Paperback · Gebonden · Kindle", puce3:"Boek in het Frans",
+       commander:"Bestellen op Amazon →", lireExtrait:"Lees een fragment", kLivre:"Het boek", kSommaire:"De verhalen",
+       p1:"Je zult lachen, verrast zijn… maar ook geraakt worden, bedroefd… en zelfs huilen.",
+       p2:"Je ontmoet een seriemoordenaar, een man met een handicap en oude 2CV's, geesten, robots, honden, verlegen kinderen en ouderen… Herinneringen, emoties, vreemde of aangrijpende momenten. Momenten die je niet snel zult vergeten.",
+       mention:"Dit boek is alleen in het Frans verkrijgbaar.", coulisses:"Achter de schermen", tExtraits:"Twee fragmenten <em>om te lezen</em>", kHistoire:"Verhaal nr. 1", kBonus:"Bonus",
+       lire:"Lees het verhaal →", kAvis:"Lezers", tAvis:"Recensies", voirAvis:"Bekijk de recensies →",
+       tGalerie:"Enkele <em>illustraties</em>", "leg-couv":"De cover", "leg-quatre":"Achterkant", bKicker:"Verkrijgbaar op Amazon" }
+};
+</script>
+<script src="js/site.js"></script>
+<script>
+fetch("https://compteurs.royvanmil86.workers.dev/avis-publics").then(function(r){return r.json();}).then(function(a){
+  if(!a||!a.length) return;
+  var m=(a.reduce(function(t,e){return t+(e.note||0);},0)/a.length).toFixed(1);
+  document.getElementById("noteMoy").textContent="★ "+m+"/5 — ";
+}).catch(function(){});
+</script>
 </body>
 </html>

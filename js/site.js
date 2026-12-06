@@ -75,7 +75,7 @@
         '</div>' +
         '<nav class="menu" aria-label="Navigation principale">' +
           menu.map(function (m) {
-            var actif = m[0] === page;
+            var actif = m[0] === page || (page === "livre" && m[0] === "accueil");
             return '<a href="' + m[1] + '"' + (actif ? ' class="actif" aria-current="page"' : '') + ' data-i18n="' + m[2] + '"></a>';
           }).join("") +
         '</nav>' +
@@ -171,6 +171,26 @@
         evt.userChoice.then(function (r) { evt = null; if (r.outcome === "accepted") b.style.display = "none"; });
       }
     });
+  })();
+
+  /* ---------- Agrandir une image : data-agrandir="chemin" ---------- */
+  (function () {
+    var cibles = document.querySelectorAll("[data-agrandir]");
+    if (!cibles.length) return;
+    var box = document.createElement("div");
+    box.className = "agrandi"; box.setAttribute("role", "dialog"); box.setAttribute("aria-modal", "true");
+    box.innerHTML = '<button type="button" aria-label="Fermer">×</button><img alt="">';
+    document.body.appendChild(box);
+    var img = box.querySelector("img");
+    function fermer() { box.classList.remove("ouvert"); document.body.style.overflow = ""; }
+    cibles.forEach(function (c) {
+      c.setAttribute("tabindex", "0");
+      function ouvrir() { img.src = c.getAttribute("data-agrandir"); img.alt = c.getAttribute("data-alt") || ""; box.classList.add("ouvert"); document.body.style.overflow = "hidden"; }
+      c.addEventListener("click", ouvrir);
+      c.addEventListener("keydown", function (e) { if (e.key === "Enter") ouvrir(); });
+    });
+    box.addEventListener("click", fermer);
+    document.addEventListener("keydown", function (e) { if (e.key === "Escape") fermer(); });
   })();
 
   /* ---------- Scripts communs : bouton avis + retour appli ---------- */
