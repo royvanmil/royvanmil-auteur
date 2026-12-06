@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Votre nouveau site — T.A.A. Eauze</title>
+<link rel="icon" href="images/logo-taa.gif">
+<meta name="theme-color" content="#16223a">
+<link rel="stylesheet" href="style.css?v=202611211218">
+<style>
+.offre{border-left:6px solid var(--rouge)}
+.offre p{font-size:1.05rem}
+.offre .prix{display:inline-block;margin-top:.6rem;background:var(--fond);border-radius:14px;padding:.5rem .9rem;font-weight:700}
+.progres{height:8px;background:var(--ligne);border-radius:99px;overflow:hidden;margin:1.4rem 0 1rem}
+.progres div{height:100%;width:0;background:var(--rouge);transition:width .3s}
+.etape{display:none}
+.etape.active{display:block}
+.etape .num{color:var(--gris);font-size:.85rem;font-weight:600;margin-bottom:.3rem}
+.etape h2{font-size:1.3rem;margin-bottom:1rem}
+.choix{display:grid;gap:.7rem}
+.choix button,.choix label{
+  display:flex;align-items:center;gap:.7rem;width:100%;text-align:left;
+  padding:1rem 1.1rem;border-radius:16px;border:2px solid var(--ligne);background:var(--blanc);
+  font:inherit;font-weight:600;color:var(--encre);cursor:pointer;transition:border-color .15s,background .15s;
+}
+.choix button:hover,.choix label:hover{border-color:var(--rouge)}
+.choix label.coche{border-color:var(--rouge);background:#fdf1f1}
+.choix input[type=checkbox]{width:22px;height:22px;accent-color:var(--rouge)}
+.choix small{display:block;font-weight:400;color:var(--gris)}
+.champ{width:100%;padding:.9rem 1rem;border-radius:14px;border:2px solid var(--ligne);font:inherit;margin-top:.6rem}
+.champ:focus{outline:none;border-color:var(--rouge)}
+.recap{background:var(--fond);border-radius:16px;padding:1rem 1.2rem;margin:.4rem 0 1rem}
+.recap li{margin:.35rem 0}
+.nav{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.2rem}
+.nav .bouton{flex:1;min-width:150px}
+.retour{background:none;border:0;color:var(--gris);font:inherit;cursor:pointer;margin-top:1rem;text-decoration:underline}
+.fin{text-align:center;font-size:1.15rem}
+@media print{.entete,.menu,.voile,.pied,.nav,.retour,.progres,.offre{display:none!important}}
+</style>
+</head>
+<body>
+<main>
+<h1 class="titre-page">Votre nouveau site web</h1>
+
+<div class="bulle offre">
+  <h2><span class="ico">🎯</span> La proposition de Roy</h2>
+  <p>Roy aime faire des sites web.</p>
+  <p>Il se propose de faire <b>GRATUITEMENT</b> le site du club et ses mises à jour
+     (dans la limite d'<b>un changement majeur par mois</b>).</p>
+  <p>La mise en page complète du site au début est <b>incluse</b>.</p>
+  <p>Le club paie seulement le <b>nom de domaine</b> (l'adresse du site).</p>
+</div>
+
+<div class="progres"><div id="barre"></div></div>
+
+<!-- 1 -->
+<div class="bulle etape active" data-n="1">
+  <div class="num">Question 1</div>
+  <h2>Voulez-vous ce nouveau site web ?</h2>
+  <div class="choix">
+    <button onclick="rep('site','Oui');aller(2)">👍 Oui</button>
+    <button onclick="rep('site','Non');aller('non')">Non</button>
+  </div>
+</div>
+
+<!-- Fin si non -->
+<div class="bulle etape fin" data-n="non">
+  <p>👌 <b>Pas de problème !</b></p>
+  <p class="gris">Merci d'avoir pris le temps de regarder.</p>
+  <button class="retour" onclick="aller(1)">← Revenir</button>
+</div>
+
+<!-- 2 -->
+<div class="bulle etape" data-n="2">
+  <div class="num">Question 2</div>
+  <h2>Voulez-vous que Roy s'occupe de TOUT ?</h2>
+  <div class="choix">
+    <button onclick="rep('achat','Roy');aller(3)">✅ Oui, Roy s'occupe de tout
+      <small>&nbsp;Nom de domaine inclus pour 5 ans. Facture Pro2Tec au club, avec TVA : 50 € TTC.</small></button>
+    <button onclick="rep('achat','Club');aller(3)">🛒 Non, le club achète lui-même le nom de domaine
+      <small>&nbsp;Une page explique comment faire, étape par étape.</small></button>
+  </div>
+  <button class="retour" onclick="aller(1)">← Retour</button>
+</div>
+
+<!-- 3 -->
+<div class="bulle etape" data-n="3">
+  <div class="num">Question 3</div>
+  <h2>Quel nom de domaine ?</h2>
+  <div class="choix">
+    <button onclick="rep('domaine','taa32.fr');aller(4)">taa32.fr <small>&nbsp;conseillé — disponible</small></button>
+    <button onclick="rep('domaine','taa32.com');aller(4)">taa32.com</button>
+    <button onclick="rep('domaine','taa-eauze.fr');aller(4)">taa-eauze.fr</button>
+    <button onclick="rep('domaine','tir-eauze.fr');aller(4)">tir-eauze.fr</button>
+  </div>
+  <input class="champ" id="autreDomaine" placeholder="Autre nom (ex. club-tir-eauze.fr)">
+  <div class="nav"><button class="bouton" onclick="autreDom()">Valider cet autre nom</button></div>
+  <button class="retour" onclick="aller(2)">← Retour</button>
+</div>
+
+<!-- 4 -->
+<div class="bulle etape" data-n="4">
+  <div class="num">Récapitulatif</div>
+  <h2>On est d'accord ?</h2>
+  <ul class="recap" id="recap4"></ul>
+  <div id="lienAchat" style="display:none">
+    <a class="bouton rouge" href="acheter-domaine.html" target="_blank">🛒 Comment acheter le nom de domaine</a>
+  </div>
+  <div class="nav"><button class="bouton rouge" onclick="aller(5)">👍 Oui, c'est OK</button></div>
+  <button class="retour" onclick="aller(3)">← Retour</button>
+</div>
+
+<!-- 5 -->
+<div class="bulle etape" data-n="5">
+  <div class="num">Question 4</div>
+  <h2>Le site et son apparence vous plaisent ?</h2>
+  <div class="choix">
+    <button onclick="rep('avis','Oui');rep('changer','');aller(7)">😀 Oui</button>
+    <button onclick="rep('avis','Oui, avec des changements');aller(6)">🙂 Oui, avec des changements</button>
+    <button onclick="rep('avis','Non, proposer d\'autres couleurs');cocher('Couleurs');aller(6)">🎨 Non, proposer d'autres couleurs</button>
+    <button onclick="rep('avis','Non, il faut tout changer');aller(6)">🔄 Non, il faut tout changer</button>
+  </div>
+  <p class="petit gris" style="margin-top:.9rem"><a href="index.html" target="_blank">Revoir le site</a> (s'ouvre dans un autre onglet)</p>
+  <button class="retour" onclick="aller(4)">← Retour</button>
+</div>
+
+<!-- 6 -->
+<div class="bulle etape" data-n="6">
+  <div class="num">Question 5</div>
+  <h2>Il faudrait changer… <small class="gris" style="font-weight:400;font-size:.9rem">(plusieurs choix possibles)</small></h2>
+  <div class="choix" id="cases">
+    <label><input type="checkbox" value="Noms des pages"> Noms des pages</label>
+    <label><input type="checkbox" value="Informations"> Informations</label>
+    <label><input type="checkbox" value="Horaires"> Horaires</label>
+    <label><input type="checkbox" value="Photos"> Photos</label>
+    <label><input type="checkbox" value="Couleurs"> Couleurs</label>
+    <label><input type="checkbox" value="Pages à ajouter ou à enlever"> Pages à ajouter ou à enlever</label>
+  </div>
+  <textarea class="champ" id="autreChange" rows="3" placeholder="Autre chose ? (court)"></textarea>
+  <div class="nav"><button class="bouton rouge" onclick="valider6()">Suivant →</button></div>
+  <button class="retour" onclick="aller(5)">← Retour</button>
+</div>
+
+<!-- 7 -->
+<div class="bulle etape" data-n="7">
+  <div class="num">Récapitulatif final</div>
+  <h2>Vos réponses</h2>
+  <ul class="recap" id="recap7"></ul>
+  <input class="champ" id="contact" placeholder="Votre nom et téléphone ou mail">
+  <div class="nav">
+    <button class="bouton rouge" onclick="envoyer()">✉️ Envoyer à Roy</button>
+    <button class="bouton" onclick="window.print()">🖨️ Imprimer</button>
+  </div>
+  <p class="petit gris" style="margin-top:.8rem">« Envoyer » ouvre votre messagerie avec un mail déjà rempli. Il suffit d'appuyer sur Envoyer.</p>
+  <button class="retour" onclick="aller(5)">← Retour</button>
+</div>
+
+</main>
+
+<script>
+var R = {};
+var ordre = {1:10, 2:25, 3:40, 4:55, 5:70, 6:85, 7:100, non:100};
+
+function rep(k, v){ R[k] = v; }
+
+function aller(n){
+  document.querySelectorAll('.etape').forEach(function(e){ e.classList.toggle('active', e.dataset.n == n); });
+  document.getElementById('barre').style.width = (ordre[n] || 0) + '%';
+  if (n == 4) remplir4();
+  if (n == 7) remplir7();
+  window.scrollTo({top: document.querySelector('.progres').offsetTop - 90, behavior: 'smooth'});
+}
+
+function autreDom(){
+  var v = document.getElementById('autreDomaine').value.trim();
+  if (!v) { document.getElementById('autreDomaine').focus(); return; }
+  rep('domaine', v); aller(4);
+}
+
+function lignes4(){
+  var l = ['Le club est d\'accord pour le nouveau site.',
+           'Nom de domaine : <b>' + R.domaine + '</b>'];
+  if (R.achat === 'Roy') {
+    l.push('Roy achète le nom de domaine pour <b>5 ans</b>.');
+    l.push('Roy envoie une facture Pro2Tec au club : <b>50 € TTC</b>.');
+  } else {
+    l.push('Le club achète lui-même le nom de domaine.');
+  }
+  l.push('Roy fait le site et le gère <b>gratuitement</b>.');
+  l.push('Au début : vous dites ce qu\'il faut changer.');
+  l.push('Ensuite : un petit mail avec les changements à faire, c\'est tout.');
+  return l;
+}
+
+function remplir4(){
+  document.getElementById('recap4').innerHTML = lignes4().map(function(x){ return '<li>' + x + '</li>'; }).join('');
+  document.getElementById('lienAchat').style.display = R.achat === 'Club' ? 'block' : 'none';
+}
+
+function cocher(v){
+  document.querySelectorAll('#cases input').forEach(function(c){ if (c.value === v) { c.checked = true; maj(c); } });
+}
+function maj(c){ c.parentNode.classList.toggle('coche', c.checked); }
+document.querySelectorAll('#cases input').forEach(function(c){ c.onchange = function(){ maj(c); }; });
+
+function valider6(){
+  var t = [];
+  document.querySelectorAll('#cases input:checked').forEach(function(c){ t.push(c.value); });
+  var a = document.getElementById('autreChange').value.trim();
+  if (a) t.push(a);
+  rep('changer', t.join(', '));
+  aller(7);
+}
+
+function lignes7(){
+  var l = lignes4();
+  l.push('Le site plaît : <b>' + R.avis + '</b>');
+  if (R.changer) l.push('À changer : <b>' + R.changer + '</b>');
+  return l;
+}
+function remplir7(){
+  document.getElementById('recap7').innerHTML = lignes7().map(function(x){ return '<li>' + x + '</li>'; }).join('');
+}
+
+function envoyer(){
+  var c = document.getElementById('contact').value.trim();
+  if (!c) { document.getElementById('contact').focus(); return; }
+  var txt = 'Bonjour Roy,\n\nVoici nos réponses pour le nouveau site du T.A.A. :\n\n' +
+    lignes7().map(function(x){ return '- ' + x.replace(/<[^>]+>/g, ''); }).join('\n') +
+    '\n\nContact : ' + c + '\n';
+  location.href = 'mailto:pro2tec@zohomail.com?subject=' + encodeURIComponent('Site T.A.A. — nos réponses') +
+    '&body=' + encodeURIComponent(txt);
+}
+
+document.getElementById('barre').style.width = '10%';
+</script>
+<script src="taa.js?v=202611210032"></script>
+</body>
+</html>
