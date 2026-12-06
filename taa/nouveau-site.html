@@ -11,32 +11,57 @@
 <style>
 .offre{border-left:6px solid var(--rouge)}
 .offre p{font-size:1.05rem}
-.offre .prix{display:inline-block;margin-top:.6rem;background:var(--fond);border-radius:14px;padding:.5rem .9rem;font-weight:700}
-.progres{height:8px;background:var(--ligne);border-radius:99px;overflow:hidden;margin:1.4rem 0 1rem}
+.progres{height:10px;background:var(--ligne);border-radius:99px;overflow:hidden;margin:1.4rem 0 1rem}
 .progres div{height:100%;width:0;background:var(--rouge);transition:width .3s}
-.etape{display:none}
+.etape{display:none;text-align:center}
 .etape.active{display:block}
-.etape .num{color:var(--gris);font-size:.85rem;font-weight:600;margin-bottom:.3rem}
-.etape h2{font-size:1.3rem;margin-bottom:1rem}
-.choix{display:grid;gap:.7rem}
-.choix button,.choix label{
-  display:flex;align-items:center;gap:.7rem;width:100%;text-align:left;
-  padding:1rem 1.1rem;border-radius:16px;border:2px solid var(--ligne);background:var(--blanc);
-  font:inherit;font-weight:600;color:var(--encre);cursor:pointer;transition:border-color .15s,background .15s;
+.etape .num{color:var(--gris);font-size:.9rem;font-weight:700;margin-bottom:.3rem;text-transform:uppercase;letter-spacing:.05em}
+.etape h2{font-size:clamp(1.3rem,4vw,1.7rem);margin-bottom:1.2rem;justify-content:center}
+
+/* Gros carrés */
+.carres{display:grid;grid-template-columns:repeat(2,minmax(0,220px));gap:1rem;justify-content:center}
+.carres.quatre{grid-template-columns:repeat(2,minmax(0,220px))}
+@media(min-width:900px){.carres.quatre{grid-template-columns:repeat(4,minmax(0,200px))}}
+.carre{
+  aspect-ratio:1/1;border:0;border-radius:26px;cursor:pointer;color:#fff;font:inherit;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;padding:.8rem;
+  box-shadow:0 8px 22px rgba(22,34,58,.18);transition:transform .12s;
 }
-.choix button:hover,.choix label:hover{border-color:var(--rouge)}
-.choix label.coche{border-color:var(--rouge);background:#fdf1f1}
-.choix input[type=checkbox]{width:22px;height:22px;accent-color:var(--rouge)}
-.choix small{display:block;font-weight:400;color:var(--gris)}
-.champ{width:100%;padding:.9rem 1rem;border-radius:14px;border:2px solid var(--ligne);font:inherit;margin-top:.6rem}
+.carre:hover{transform:scale(1.04)}
+.carre:active{transform:scale(.97)}
+.carre .e{font-size:clamp(3.2rem,12vw,5rem);line-height:1}
+.carre b{font-size:clamp(1rem,3.5vw,1.3rem);line-height:1.2}
+.carre small{font-size:.85rem;opacity:.92;line-height:1.25}
+.vert{background:#2e9d4b}
+.vert-clair{background:#7cbf3a}
+.orange{background:#ef8a17}
+.rouge-c{background:var(--rouge)}
+.bleu-c{background:var(--bleu)}
+
+/* Noms de domaine */
+.tuiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.8rem}
+.tuile{padding:1.2rem;border-radius:20px;border:3px solid var(--ligne);background:var(--blanc);font:inherit;font-weight:800;font-size:1.25rem;color:var(--encre);cursor:pointer}
+.tuile:hover{border-color:var(--rouge)}
+.tuile small{display:block;font-weight:600;font-size:.85rem;color:#2e9d4b}
+
+/* Cases à cocher en carrés */
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:.8rem}
+.case{
+  aspect-ratio:1/1;border-radius:22px;border:3px solid var(--ligne);background:var(--blanc);cursor:pointer;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.4rem;font-weight:700;position:relative;
+}
+.case input{position:absolute;opacity:0}
+.case .e{font-size:2.8rem}
+.case.coche{border-color:#2e9d4b;background:#eaf7ee}
+.case.coche::after{content:"✔";position:absolute;top:8px;right:12px;color:#2e9d4b;font-size:1.4rem}
+
+.champ{width:100%;padding:.9rem 1rem;border-radius:14px;border:2px solid var(--ligne);font:inherit;margin-top:1rem}
 .champ:focus{outline:none;border-color:var(--rouge)}
-.recap{background:var(--fond);border-radius:16px;padding:1rem 1.2rem;margin:.4rem 0 1rem}
+.recap{background:var(--fond);border-radius:16px;padding:1rem 1.2rem 1rem 2rem;margin:.4rem 0 1.2rem;text-align:left}
 .recap li{margin:.35rem 0}
-.nav{display:flex;gap:.7rem;flex-wrap:wrap;margin-top:1.2rem}
-.nav .bouton{flex:1;min-width:150px}
-.retour{background:none;border:0;color:var(--gris);font:inherit;cursor:pointer;margin-top:1rem;text-decoration:underline}
-.fin{text-align:center;font-size:1.15rem}
-@media print{.entete,.menu,.voile,.pied,.nav,.retour,.progres,.offre{display:none!important}}
+.bas{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:1rem}
+.retour{background:none;border:0;color:var(--gris);font:inherit;cursor:pointer;margin-top:1.2rem;text-decoration:underline}
+@media print{.entete,.menu,.voile,.pied,.bas,.retour,.progres,.offre{display:none!important}}
 </style>
 </head>
 <body>
@@ -58,15 +83,16 @@
 <div class="bulle etape active" data-n="1">
   <div class="num">Question 1</div>
   <h2>Voulez-vous ce nouveau site web ?</h2>
-  <div class="choix">
-    <button onclick="rep('site','Oui');aller(2)">👍 Oui</button>
-    <button onclick="rep('site','Non');aller('non')">Non</button>
+  <div class="carres">
+    <button class="carre vert" onclick="rep('site','Oui');aller(2)"><span class="e">👍</span><b>OUI</b></button>
+    <button class="carre rouge-c" onclick="rep('site','Non');aller('non')"><span class="e">👎</span><b>NON</b></button>
   </div>
 </div>
 
 <!-- Fin si non -->
-<div class="bulle etape fin" data-n="non">
-  <p>👌 <b>Pas de problème !</b></p>
+<div class="bulle etape" data-n="non">
+  <div style="font-size:5rem">👌</div>
+  <h2>Pas de problème !</h2>
   <p class="gris">Merci d'avoir pris le temps de regarder.</p>
   <button class="retour" onclick="aller(1)">← Revenir</button>
 </div>
@@ -74,12 +100,12 @@
 <!-- 2 -->
 <div class="bulle etape" data-n="2">
   <div class="num">Question 2</div>
-  <h2>Voulez-vous que Roy s'occupe de TOUT ?</h2>
-  <div class="choix">
-    <button onclick="rep('achat','Roy');aller(3)">✅ Oui, Roy s'occupe de tout
-      <small>&nbsp;Nom de domaine inclus pour 5 ans. Facture Pro2Tec au club, avec TVA : 50 € TTC.</small></button>
-    <button onclick="rep('achat','Club');aller(3)">🛒 Non, le club achète lui-même le nom de domaine
-      <small>&nbsp;Une page explique comment faire, étape par étape.</small></button>
+  <h2>Roy s'occupe de TOUT ?</h2>
+  <div class="carres">
+    <button class="carre vert" onclick="rep('achat','Roy');aller(3)"><span class="e">👍</span><b>OUI</b>
+      <small>Nom de domaine 5 ans inclus<br>Facture Pro2Tec : 50 € TTC</small></button>
+    <button class="carre rouge-c" onclick="rep('achat','Club');aller(3)"><span class="e">👎</span><b>NON</b>
+      <small>Le club achète lui-même<br>le nom de domaine</small></button>
   </div>
   <button class="retour" onclick="aller(1)">← Retour</button>
 </div>
@@ -87,15 +113,15 @@
 <!-- 3 -->
 <div class="bulle etape" data-n="3">
   <div class="num">Question 3</div>
-  <h2>Quel nom de domaine ?</h2>
-  <div class="choix">
-    <button onclick="rep('domaine','taa32.fr');aller(4)">taa32.fr <small>&nbsp;conseillé — disponible</small></button>
-    <button onclick="rep('domaine','taa32.com');aller(4)">taa32.com</button>
-    <button onclick="rep('domaine','taa-eauze.fr');aller(4)">taa-eauze.fr</button>
-    <button onclick="rep('domaine','tir-eauze.fr');aller(4)">tir-eauze.fr</button>
+  <h2>🌐 Quel nom de domaine ?</h2>
+  <div class="tuiles">
+    <button class="tuile" onclick="rep('domaine','taa32.fr');aller(4)">taa32.fr<small>⭐ conseillé</small></button>
+    <button class="tuile" onclick="rep('domaine','taa32.com');aller(4)">taa32.com</button>
+    <button class="tuile" onclick="rep('domaine','taa-eauze.fr');aller(4)">taa-eauze.fr</button>
+    <button class="tuile" onclick="rep('domaine','tir-eauze.fr');aller(4)">tir-eauze.fr</button>
   </div>
-  <input class="champ" id="autreDomaine" placeholder="Autre nom (ex. club-tir-eauze.fr)">
-  <div class="nav"><button class="bouton" onclick="autreDom()">Valider cet autre nom</button></div>
+  <input class="champ" id="autreDomaine" placeholder="✏️ Autre nom (ex. club-tir-eauze.fr)">
+  <div class="bas"><button class="bouton" onclick="autreDom()">Valider cet autre nom</button></div>
   <button class="retour" onclick="aller(2)">← Retour</button>
 </div>
 
@@ -104,53 +130,56 @@
   <div class="num">Récapitulatif</div>
   <h2>On est d'accord ?</h2>
   <ul class="recap" id="recap4"></ul>
-  <div id="lienAchat" style="display:none">
-    <a class="bouton rouge" href="acheter-domaine.html" target="_blank">🛒 Comment acheter le nom de domaine</a>
+  <div id="lienAchat" style="display:none;margin-bottom:1rem">
+    <a class="bouton rouge inline" href="acheter-domaine.html" target="_blank">🛒 Comment acheter le nom de domaine</a>
   </div>
-  <div class="nav"><button class="bouton rouge" onclick="aller(5)">👍 Oui, c'est OK</button></div>
+  <div class="carres" style="grid-template-columns:minmax(0,220px)">
+    <button class="carre vert" onclick="aller(5)"><span class="e">👍</span><b>C'EST OK</b></button>
+  </div>
   <button class="retour" onclick="aller(3)">← Retour</button>
 </div>
 
 <!-- 5 -->
 <div class="bulle etape" data-n="5">
   <div class="num">Question 4</div>
-  <h2>Le site et son apparence vous plaisent ?</h2>
-  <div class="choix">
-    <button onclick="rep('avis','Oui');rep('changer','');aller(7)">😀 Oui</button>
-    <button onclick="rep('avis','Oui, avec des changements');aller(6)">🙂 Oui, avec des changements</button>
-    <button onclick="rep('avis','Non, proposer d\'autres couleurs');cocher('Couleurs');aller(6)">🎨 Non, proposer d'autres couleurs</button>
-    <button onclick="rep('avis','Non, il faut tout changer');aller(6)">🔄 Non, il faut tout changer</button>
+  <h2>Le site vous plaît ?</h2>
+  <div class="carres quatre">
+    <button class="carre vert" onclick="rep('avis','Oui');rep('changer','');aller(7)"><span class="e">😀</span><b>OUI</b></button>
+    <button class="carre vert-clair" onclick="rep('avis','Oui, avec des changements');aller(6)"><span class="e">🙂</span><b>OUI</b><small>avec des changements</small></button>
+    <button class="carre orange" onclick="rep('avis','Non, proposer d\'autres couleurs');cocher('Couleurs');aller(6)"><span class="e">🎨</span><b>NON</b><small>autres couleurs</small></button>
+    <button class="carre rouge-c" onclick="rep('avis','Non, il faut tout changer');aller(6)"><span class="e">🔄</span><b>NON</b><small>tout changer</small></button>
   </div>
-  <p class="petit gris" style="margin-top:.9rem"><a href="index.html" target="_blank">Revoir le site</a> (s'ouvre dans un autre onglet)</p>
+  <p class="petit gris" style="margin-top:1rem"><a href="index.html" target="_blank">👀 Revoir le site</a></p>
   <button class="retour" onclick="aller(4)">← Retour</button>
 </div>
 
 <!-- 6 -->
 <div class="bulle etape" data-n="6">
   <div class="num">Question 5</div>
-  <h2>Il faudrait changer… <small class="gris" style="font-weight:400;font-size:.9rem">(plusieurs choix possibles)</small></h2>
-  <div class="choix" id="cases">
-    <label><input type="checkbox" value="Noms des pages"> Noms des pages</label>
-    <label><input type="checkbox" value="Informations"> Informations</label>
-    <label><input type="checkbox" value="Horaires"> Horaires</label>
-    <label><input type="checkbox" value="Photos"> Photos</label>
-    <label><input type="checkbox" value="Couleurs"> Couleurs</label>
-    <label><input type="checkbox" value="Pages à ajouter ou à enlever"> Pages à ajouter ou à enlever</label>
+  <h2>Il faudrait changer…</h2>
+  <p class="gris" style="margin:-.8rem 0 1rem">Touchez un ou plusieurs carrés</p>
+  <div class="cases" id="cases">
+    <label class="case"><input type="checkbox" value="Noms des pages"><span class="e">📄</span>Noms des pages</label>
+    <label class="case"><input type="checkbox" value="Informations"><span class="e">ℹ️</span>Informations</label>
+    <label class="case"><input type="checkbox" value="Horaires"><span class="e">🕘</span>Horaires</label>
+    <label class="case"><input type="checkbox" value="Photos"><span class="e">📷</span>Photos</label>
+    <label class="case"><input type="checkbox" value="Couleurs"><span class="e">🎨</span>Couleurs</label>
+    <label class="case"><input type="checkbox" value="Pages à ajouter ou à enlever"><span class="e">➕</span>Pages</label>
   </div>
-  <textarea class="champ" id="autreChange" rows="3" placeholder="Autre chose ? (court)"></textarea>
-  <div class="nav"><button class="bouton rouge" onclick="valider6()">Suivant →</button></div>
+  <textarea class="champ" id="autreChange" rows="2" placeholder="✏️ Autre chose ? (court)"></textarea>
+  <div class="bas"><button class="bouton rouge" style="min-width:220px" onclick="valider6()">Suivant ➜</button></div>
   <button class="retour" onclick="aller(5)">← Retour</button>
 </div>
 
 <!-- 7 -->
 <div class="bulle etape" data-n="7">
   <div class="num">Récapitulatif final</div>
-  <h2>Vos réponses</h2>
+  <h2>✅ Vos réponses</h2>
   <ul class="recap" id="recap7"></ul>
   <input class="champ" id="contact" placeholder="Votre nom et téléphone ou mail">
-  <div class="nav">
-    <button class="bouton rouge" onclick="envoyer()">✉️ Envoyer à Roy</button>
-    <button class="bouton" onclick="window.print()">🖨️ Imprimer</button>
+  <div class="bas">
+    <button class="bouton rouge" style="min-width:220px" onclick="envoyer()">✉️ Envoyer à Roy</button>
+    <button class="bouton" style="min-width:160px" onclick="window.print()">🖨️ Imprimer</button>
   </div>
   <p class="petit gris" style="margin-top:.8rem">« Envoyer » ouvre votre messagerie avec un mail déjà rempli. Il suffit d'appuyer sur Envoyer.</p>
   <button class="retour" onclick="aller(5)">← Retour</button>
@@ -198,10 +227,10 @@ function remplir4(){
   document.getElementById('lienAchat').style.display = R.achat === 'Club' ? 'block' : 'none';
 }
 
+function maj(c){ c.parentNode.classList.toggle('coche', c.checked); }
 function cocher(v){
   document.querySelectorAll('#cases input').forEach(function(c){ if (c.value === v) { c.checked = true; maj(c); } });
 }
-function maj(c){ c.parentNode.classList.toggle('coche', c.checked); }
 document.querySelectorAll('#cases input').forEach(function(c){ c.onchange = function(){ maj(c); }; });
 
 function valider6(){
