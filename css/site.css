@@ -93,8 +93,8 @@ section.serre{padding-top:10px}
 /* ---------- Encadré fin (concours, info) ---------- */
 .encadre{display:flex;justify-content:space-between;align-items:center;gap:30px;border:1px solid var(--line);border-left:3px solid var(--gold);border-radius:14px;padding:44px 48px}
 .encadre h2{font-size:2rem;margin-bottom:8px}
-.mini-couvs{display:flex}
-.mini-couvs img{width:70px;margin-left:-18px;border-radius:2px;box-shadow:0 10px 20px -10px rgba(0,0,0,.5)}
+.mini-couvs{display:flex;gap:16px}
+.mini-couvs img{width:66px;border-radius:2px;box-shadow:0 10px 20px -10px rgba(0,0,0,.5)}
 
 /* ---------- Auteur ---------- */
 .auteur{display:grid;grid-template-columns:240px 1fr;gap:56px;align-items:center;padding:60px 56px}
