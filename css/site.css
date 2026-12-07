@@ -100,7 +100,7 @@ section.serre{padding-top:10px}
 .auteur{display:grid;grid-template-columns:240px 1fr;gap:56px;align-items:center;padding:60px 56px}
 .rond{position:relative;width:220px;height:220px}
 .rond::before{content:"";position:absolute;inset:-14px;border:1px dashed #cbbf9f;border-radius:50%}
-.rond img{width:100%;height:100%;object-fit:cover;object-position:top;border-radius:50%;border:3px solid var(--gold);filter:grayscale(1)}
+.rond img{width:100%;height:100%;object-fit:cover;object-position:center;border-radius:50%;border:3px solid var(--gold)}
 .auteur h2{font-size:clamp(2rem,4vw,2.8rem);margin-bottom:18px}
 .auteur p{margin-bottom:14px}
 
