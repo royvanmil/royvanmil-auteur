@@ -1,5 +1,5 @@
 // Service worker de l'appli Roy Van Mil — ne touche que /app/
-const V = 'rvm-app-202611201806';
+const V = 'rvm-app-202612072130';
 const FICHIERS = ['/app/', '/app/index.html', '/app/manifest.webmanifest',
   '/app/img/logo.png', '/app/img/icon-192.png', '/app/img/icon-512.png',
   '/app/img/maison.jpg', '/app/img/deux.jpg', '/app/img/trois.jpg', '/app/img/quatre.jpg', '/app/img/cloche.jpg'];
