@@ -8,8 +8,6 @@
 <meta name="keywords" content="La Cloche des Morts, Roy Van Mil, Roy VAN MIL, royvanmil, Roy auteur, Roy écrivain, écrivain Gers, roman gothique">
 <meta name="author" content="Roy Van Mil">
 <link rel="canonical" href="https://royvanmil.fr/la-cloche-des-morts.html">
-
-<!-- Open Graph (partage Facebook / Instagram) -->
 <meta property="og:type" content="book">
 <meta property="og:title" content="La Cloche des Morts — Roman gothique de Roy Van Mil">
 <meta property="og:description" content="An 720 : un village sous la brume où l'on rejoint la mort quand vient l'appel. Un enfant qui ne parle qu'avec ses figurines de bois, et une cloche qui sonne pour la délivrance. Un roman gothique de Roy Van Mil.">
@@ -17,284 +15,114 @@
 <meta property="og:url" content="https://royvanmil.fr/la-cloche-des-morts.html">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
-
-<!-- Données structurées : livre -->
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Book",
-  "name": "La Cloche des Morts",
-  "genre": "Roman gothique",
-  "inLanguage": "fr",
-  "url": "https://royvanmil.fr/la-cloche-des-morts.html",
-  "image": "https://royvanmil.fr/img/couv-cloche.png",
-  "author": {
-    "@type": "Person",
-    "name": "Roy Van Mil",
-    "url": "https://royvanmil.fr/"
-  }
-}
+{"@context":"https://schema.org","@type":"Book","name":"La Cloche des Morts","genre":"Roman gothique","inLanguage":"fr","url":"https://royvanmil.fr/la-cloche-des-morts.html","image":"https://royvanmil.fr/img/couv-cloche.png","author":{"@type":"Person","name":"Roy Van Mil","url":"https://royvanmil.fr/"}}
 </script>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
 <style>
-  :root{
-    /* Palette claire "brume" (même famille que l'index) */
-    --noir:#e9eef1;--bois-fonce:#dde5ea;
-    --laiton:#2e6e7380;--laiton-clair:#1c4f53;
-    --creme:#14212e;--creme-doux:#2b3c4d;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  body{
-    font-family:'EB Garamond',Georgia,serif;
-    background:radial-gradient(ellipse at 50% 15%, #fbfdfe 0%, var(--noir) 70%), var(--noir);
-    color:var(--creme);min-height:100vh;overflow-x:hidden;
-  }
-  /* brume lente en fond */
-  body::before{
-    content:"";position:fixed;inset:-20%;z-index:0;pointer-events:none;
-    background:
-      radial-gradient(ellipse 60% 40% at 30% 30%, rgba(150,166,180,.22), transparent 60%),
-      radial-gradient(ellipse 50% 35% at 70% 60%, rgba(160,176,188,.20), transparent 60%);
-    animation:brume 26s ease-in-out infinite alternate;
-  }
-  @keyframes brume{
-    0%{transform:translate(0,0) scale(1)}
-    100%{transform:translate(3%,-2%) scale(1.08)}
-  }
-
-  .wrap{position:relative;z-index:2;max-width:900px;margin:0 auto;
-    padding:1.5rem 1.2rem 5rem;text-align:center;}
-  .retour{display:inline-flex;align-items:center;gap:.4rem;color:var(--laiton-clair);
-    text-decoration:none;font-family:'Cormorant Garamond',serif;letter-spacing:.08em;
-    text-transform:uppercase;font-size:.85rem;opacity:.7;transition:opacity .2s;
-    position:absolute;left:1.2rem;top:1.5rem;}
-  .retour:hover{opacity:1}
-
-  /* ---- sélecteur de langue ---- */
-  .langues{
-    position:absolute;top:1.5rem;right:1.2rem;z-index:60;
-    display:flex;gap:.35rem;font-family:'Cormorant Garamond',serif;
-  }
-  .langues button{
-    background:#fff;color:var(--creme-doux);
-    border:1px solid #d3dde3;border-radius:999px;
-    padding:.32rem .62rem;font-family:inherit;font-size:.92rem;font-weight:600;
-    letter-spacing:.08em;cursor:pointer;transition:all .2s;
-  }
-  .langues button:hover{color:var(--laiton-clair);border-color:var(--laiton-clair)}
-  .langues button.actif{
-    background:var(--laiton-clair);
-    color:#fff;border-color:var(--laiton-clair);
-  }
-  .mention-fr{
-    display:none;margin:1.6rem auto 0;max-width:520px;padding:.6rem .9rem;
-    border:1px solid #d3dde3;border-radius:10px;
-    background:#fff;
-    font-style:italic;color:var(--laiton-clair);font-size:1rem;
-  }
-  @media (max-width:480px){
-    .langues{top:.8rem;right:.7rem}
-    .langues button{padding:.28rem .5rem;font-size:.82rem}
-  }
-
-  .couverture{
-    width:min(300px,72vw);margin:3.5rem auto 2.2rem;border-radius:4px;
-    box-shadow:0 30px 60px -18px rgba(25,45,65,.45), 0 0 0 1px rgba(25,45,65,.06);
-    filter:saturate(.92);
-  }
-  h1{
-    font-family:'Cormorant Garamond',serif;font-weight:700;
-    font-size:clamp(2.4rem,7vw,4rem);line-height:1;
-    color:var(--creme);letter-spacing:.02em;
-    text-shadow:0 2px 18px rgba(255,255,255,.7);margin-bottom:.5rem;
-  }
-  .auteur{font-style:italic;color:var(--laiton-clair);font-size:1.2rem;margin-bottom:2.4rem;}
-
-  .teaser{font-weight:500;
-    max-width:760px;margin:0 auto;
-    font-size:1.18rem;line-height:1.85;color:var(--creme-doux);
-    font-style:italic;
-  }
-  .teaser .accent{color:var(--laiton-clair);font-style:normal}
-  .teaser p{margin-bottom:1.1rem}
-  .teaser p:last-child{margin-bottom:0}
-
-  .cloche{
-    font-size:2.2rem;margin:2.8rem 0 1rem;color:var(--laiton-clair);
-    animation:balancer 4s ease-in-out infinite;transform-origin:top center;display:inline-block;
-  }
-  @keyframes balancer{
-    0%,100%{transform:rotate(-8deg)}
-    50%{transform:rotate(8deg)}
-  }
-  .bientot{
-    font-family:'Cormorant Garamond',serif;letter-spacing:.35em;
-    text-transform:uppercase;font-size:1.1rem;color:var(--creme);
-    padding-left:.35em;
-  }
-  .sous-bientot{font-size:.95rem;color:var(--creme-doux);margin-top:.6rem;font-style:italic}
-
-  @media (prefers-reduced-motion:reduce){
-    body::before,.cloche{animation:none}
-  }
-
-  /* ---- brouillard d'intro (se dissipe en ~10s) ---- */
-  .intro-brume{
-    position:fixed;inset:0;z-index:50;pointer-events:none;
-    background:
-      radial-gradient(ellipse 70% 55% at 20% 25%, rgba(210,205,195,.9), transparent 55%),
-      radial-gradient(ellipse 65% 50% at 80% 35%, rgba(200,195,185,.85), transparent 55%),
-      radial-gradient(ellipse 75% 60% at 50% 75%, rgba(215,210,200,.9), transparent 55%),
-      radial-gradient(ellipse 60% 45% at 65% 15%, rgba(205,200,190,.8), transparent 55%),
-      linear-gradient(180deg, rgba(208,203,193,.95), rgba(198,193,183,.9));
-    animation:dissiper 2.5s ease-in forwards;
-  }
-  .intro-brume::after{
-    content:"";position:absolute;inset:-10%;
-    background:
-      radial-gradient(ellipse 40% 30% at 35% 60%, rgba(220,215,205,.7), transparent 60%),
-      radial-gradient(ellipse 45% 35% at 70% 45%, rgba(210,205,195,.65), transparent 60%);
-    animation:derive 2.5s ease-in-out forwards;
-  }
-  @keyframes dissiper{
-    0%{opacity:1}
-    55%{opacity:.9}
-    100%{opacity:0;visibility:hidden}
-  }
-  @keyframes derive{
-    0%{transform:translate(0,0) scale(1)}
-    100%{transform:translate(-8%,-6%) scale(1.3)}
-  }
-  @media (prefers-reduced-motion:reduce){
-    .intro-brume{animation:dissiper 1s ease-in forwards}
-  }
+/* Un peu de brume sur la couverture, qui se dissipe à l'arrivée */
+.brume{position:relative}
+.brume::after{content:"";position:absolute;inset:-30px;background:radial-gradient(ellipse at 50% 60%,rgba(244,243,240,.95) 0%,rgba(244,243,240,.75) 45%,rgba(244,243,240,0) 75%);animation:dissipe 5s ease-out forwards;pointer-events:none}
+@keyframes dissipe{to{opacity:0}}
+.teaser p{font-size:1.08rem;margin-bottom:18px;max-width:700px}
+.teaser .citation{font-size:1.6rem}
+.teaser .accent{color:var(--red)}
+.attente{text-align:center;padding:50px 20px}
+.attente .ico{width:40px;height:40px;margin:0 auto 14px}
+.attente h2{font-size:clamp(2rem,4vw,2.8rem);margin-bottom:8px}
 </style>
 </head>
-<body>
-  <div class="intro-brume"></div>
+<body data-page="livre" data-compte="livre3-cloche">
+
+<header id="entete"></header>
+
+<main>
+
+<section style="padding-top:30px">
   <div class="wrap">
-    <div class="langues" role="group" aria-label="Choix de la langue">
-      <button data-lang="fr" onclick="setLang('fr')">FR</button>
-      <button data-lang="en" onclick="setLang('en')">EN</button>
-      <button data-lang="nl" onclick="setLang('nl')">NL</button>
+    <div class="panneau heros">
+      <div>
+        <div class="kicker" data-i18n="kicker">Roman gothique</div>
+        <h1>La Cloche<br><em>des Morts</em></h1>
+        <p class="chapo" data-i18n="chapo">An 720. Un village sous la brume, un enfant silencieux, et une cloche qui sonne pour la délivrance.</p>
+        <div class="puces">
+          <span class="puce" data-i18n="puce1">Roman</span>
+          <span class="puce" data-i18n="puce2">En préparation</span>
+          <span class="puce" data-i18n="puce3">Livre en français</span>
+        </div>
+        <div class="btns">
+          <a class="btn rouge" href="#resume" data-i18n="decouvrir">Découvrir l'histoire</a>
+          <a class="btn" href="contact.html" data-i18n="prevenir">Être prévenu de la sortie</a>
+        </div>
+      </div>
+      <div class="couv-ronde brume">
+        <img src="img/couv-cloche.png" alt="Couverture La Cloche des Morts">
+      </div>
     </div>
-    <a class="retour" href="index.html" data-i18n="retour">← Retour à la bibliothèque</a>
+  </div>
+</section>
 
-    <img class="couverture" src="img/couv-cloche.png" alt="La Cloche des Morts">
+<section id="resume">
+  <div class="wrap etroit teaser">
+    <div class="kicker" data-i18n="kResume">L'histoire</div>
+    <p class="citation" data-i18n="t1">An <span class="accent">720</span>. Un petit village presque disparu dans le brouillard. Tout y semble paisible, tout y semble normal. Sauf la mort — et la façon dont on la rejoint.</p>
+    <p data-i18n="t2">Car ici, ce n'est pas la mort qui vient chercher les gens : ce sont les gens qui la rejoignent, d'eux-mêmes, lorsque vient leur appel.</p>
+    <p data-i18n="t3">Mais quand l'appel ne vient pas, il ne reste qu'une chose : vivre. Vivre dans la souffrance, enfermé, oublié — jusqu'à ce que la tour sonne, enfin, pour la délivrance.</p>
+    <p data-i18n="t4">Entre brume et silence, un enfant qui ne parle qu'avec ses figurines de bois devient le seul témoin de ce que le village préfère ne pas voir. Un roman gothique où le deuil, l'amour et le mystère s'entremêlent, et où la cloche des morts pourrait bien sonner à l'heure la plus inattendue.</p>
+    <p class="mention" data-i18n="mention"></p>
+  </div>
+</section>
 
-    <h1>La Cloche des Morts</h1>
-    <div class="auteur">Roy VAN MIL</div>
-
-    <div class="teaser">
-      <p data-i18n-html="t1">An <span class="accent">720</span>. Un petit village presque disparu dans le brouillard. Tout y semble paisible, tout y semble normal. Sauf la mort — et la façon dont on la rejoint.</p>
-      <p data-i18n="t2">Car ici, ce n'est pas la mort qui vient chercher les gens : ce sont les gens qui la rejoignent, d'eux-mêmes, lorsque vient leur appel.</p>
-      <p data-i18n="t3">Mais quand l'appel ne vient pas, il ne reste qu'une chose : vivre. Vivre dans la souffrance, enfermé, oublié — jusqu'à ce que la tour sonne, enfin, pour la délivrance.</p>
-      <p data-i18n="t4">Entre brume et silence, un enfant qui ne parle qu'avec ses figurines de bois devient le seul témoin de ce que le village préfère ne pas voir. Un roman gothique où le deuil, l'amour et le mystère s'entremêlent, et où la cloche des morts pourrait bien sonner à l'heure la plus inattendue.</p>
+<section class="serre">
+  <div class="wrap">
+    <div class="panneau attente">
+      <svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.5 2h-15z"/><path d="M10 21a2 2 0 0 0 4 0"/><path d="M12 3v2"/></svg>
+      <div class="kicker" data-i18n="bientot">Bientôt</div>
+      <h2 data-i18n="sousBientot">Un roman <em>en préparation</em></h2>
+      <p style="margin-bottom:22px" data-i18n="attente">En attendant, mes microhistoires vous attendent.</p>
+      <div class="btns" style="justify-content:center">
+        <a class="btn" href="trois-instants.html">Un instant, ou Trois…</a>
+        <a class="btn" href="un-instant.html">Un instant, ou Deux…</a>
+      </div>
     </div>
-
-    <div class="cloche">🔔</div>
-    <div class="bientot" data-i18n="bientot">Bientôt</div>
-    <div class="sous-bientot" data-i18n="sous-bientot">Un roman gothique en préparation.</div>
-
-<!-- Gros bouton Avis des lecteurs -->
-  <div style="text-align:center;margin:2rem auto 1rem;">
-    <a href="temoignages.html" class="gros-avis" aria-label="Lire les avis des lecteurs">
-      ⭐ Les AVIS des Lecteurs
-      <span class="gros-avis-note" id="gros-avis-note"></span>
-    </a>
   </div>
-  <style>
-    .gros-avis{display:inline-flex;align-items:center;gap:.7rem;padding:1.25rem 2.8rem;border-radius:14px;text-decoration:none;font-family:'Cormorant Garamond','EB Garamond',Georgia,serif;font-weight:700;font-size:1.7rem;letter-spacing:.03em;color:#2b1d10;background:linear-gradient(180deg,#f2b544 0%,#dfa02a 100%);border:1px solid #f0c86f;box-shadow:0 12px 30px rgba(242,181,68,.38),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .2s,box-shadow .2s;}
-    .gros-avis:hover{transform:scale(1.05);box-shadow:0 16px 38px rgba(242,181,68,.48),inset 0 1px 0 rgba(255,255,255,.4);}
-    .gros-avis-note{font-size:1.15rem;font-weight:600;opacity:.85;}
-    .gros-avis-note:empty{display:none;}
-    @media(max-width:600px){.gros-avis{font-size:1.3rem;padding:1rem 1.9rem;}}
-  </style>
-  <script>
-    fetch("https://compteurs.royvanmil86.workers.dev/avis-publics").then(function(r){return r.json();}).then(function(avis){if(!avis||avis.length===0)return;var moy=(avis.reduce(function(t,e){return t+(e.note||0);},0)/avis.length).toFixed(1);var el=document.getElementById("gros-avis-note");if(el)el.textContent="— "+moy+"/5";}).catch(function(){});
-  </script>
+</section>
 
-    <p class="mention-fr" data-i18n="mention-fr"></p>
-  </div>
+</main>
 
-  <script>
-    /* ---- traductions ---- */
-    var I18N = {
-      fr:{
-        retour:"← Retour à la bibliothèque",
-        t1:'An <span class="accent">720</span>. Un petit village presque disparu dans le brouillard. Tout y semble paisible, tout y semble normal. Sauf la mort — et la façon dont on la rejoint.',
-        t2:"Car ici, ce n'est pas la mort qui vient chercher les gens : ce sont les gens qui la rejoignent, d'eux-mêmes, lorsque vient leur appel.",
-        t3:"Mais quand l'appel ne vient pas, il ne reste qu'une chose : vivre. Vivre dans la souffrance, enfermé, oublié — jusqu'à ce que la tour sonne, enfin, pour la délivrance.",
-        t4:"Entre brume et silence, un enfant qui ne parle qu'avec ses figurines de bois devient le seul témoin de ce que le village préfère ne pas voir. Un roman gothique où le deuil, l'amour et le mystère s'entremêlent, et où la cloche des morts pourrait bien sonner à l'heure la plus inattendue.",
-        bientot:"Bientôt",
-        "sous-bientot":"Un roman gothique en préparation.",
-        "mention-fr":""
-      },
-      en:{
-        retour:"← Back to the library",
-        t1:'The year <span class="accent">720</span>. A small village almost lost in the fog. Everything seems peaceful, everything seems normal. Except death — and the way one goes to meet it.',
-        t2:"For here, it is not death that comes for people: it is people who go to it, of their own accord, when their call comes.",
-        t3:"But when the call does not come, only one thing remains: to live. To live in suffering, shut away, forgotten — until the tower rings, at last, for deliverance.",
-        t4:"Between mist and silence, a child who speaks only through his wooden figurines becomes the sole witness to what the village would rather not see. A gothic novel where grief, love and mystery intertwine, and where the bell of the dead may well ring at the most unexpected hour.",
-        bientot:"Coming soon",
-        "sous-bientot":"A gothic novel in preparation.",
-        "mention-fr":"This book will be available in French only."
-      },
-      nl:{
-        retour:"← Terug naar de bibliotheek",
-        t1:'Het jaar <span class="accent">720</span>. Een klein dorp bijna verdwenen in de mist. Alles lijkt er vredig, alles lijkt er normaal. Behalve de dood — en de manier waarop men die tegemoet gaat.',
-        t2:"Want hier is het niet de dood die de mensen komt halen: het zijn de mensen die er zelf naartoe gaan, wanneer hun oproep komt.",
-        t3:"Maar wanneer de oproep niet komt, blijft er maar één ding over: leven. Leven in lijden, opgesloten, vergeten — totdat de toren eindelijk luidt, voor de verlossing.",
-        t4:"Tussen mist en stilte wordt een kind dat alleen met zijn houten figuurtjes spreekt de enige getuige van wat het dorp liever niet ziet. Een gotische roman waarin rouw, liefde en mysterie zich verweven, en waarin de klok van de doden zou kunnen luiden op het meest onverwachte uur.",
-        bientot:"Binnenkort",
-        "sous-bientot":"Een gotische roman in voorbereiding.",
-        "mention-fr":"Dit boek zal alleen in het Frans verkrijgbaar zijn."
-      }
-    };
+<footer id="pied"></footer>
 
-    function setLang(lang){
-      var dict = I18N[lang] || I18N.fr;
-      document.querySelectorAll('[data-i18n]').forEach(function(el){
-        var key = el.getAttribute('data-i18n');
-        if(dict[key] !== undefined) el.textContent = dict[key];
-      });
-      document.querySelectorAll('[data-i18n-html]').forEach(function(el){
-        var key = el.getAttribute('data-i18n-html');
-        if(dict[key] !== undefined) el.innerHTML = dict[key];
-      });
-      document.documentElement.lang = lang;
-      document.querySelectorAll('.langues button').forEach(function(b){
-        b.classList.toggle('actif', b.getAttribute('data-lang') === lang);
-      });
-      var m = document.querySelector('.mention-fr');
-      if(m){ m.style.display = (lang === 'fr') ? 'none' : 'block'; }
-      try{ localStorage.setItem('rvm-lang', lang); localStorage.setItem('royvanmil-lang', lang); }catch(e){}
-    }
-    (function(){
-      var saved = 'fr';
-      try{
-        saved = localStorage.getItem('royvanmil-lang') || localStorage.getItem('rvm-lang');
-        if(!saved){
-          var l = (navigator.language || 'fr').toLowerCase();
-          saved = l.indexOf('nl') === 0 ? 'nl' : (l.indexOf('en') === 0 ? 'en' : 'fr');
-        }
-      }catch(e){ saved = 'fr'; }
-      setLang(saved);
-    })();
-  </script>
-
-  <script>
-    var API = "https://compteurs.royvanmil86.workers.dev";
-    function compte(cle){
-      try{ fetch(API + "/compte?c=" + cle, {mode:"cors", keepalive:true}); }catch(e){}
-    }
-    compte("livre3-cloche");
-  </script>
-
-  <script src="avis-bouton.js" defer></script>
-<script src="/app-retour.js" defer></script>
+<script>
+window.TEXTES = {
+  fr:{ kicker:"Roman gothique", chapo:"An 720. Un village sous la brume, un enfant silencieux, et une cloche qui sonne pour la délivrance.",
+       puce1:"Roman", puce2:"En préparation", puce3:"Livre en français", decouvrir:"Découvrir l'histoire", prevenir:"Être prévenu de la sortie",
+       kResume:"L'histoire",
+       t1:'An <span class="accent">720</span>. Un petit village presque disparu dans le brouillard. Tout y semble paisible, tout y semble normal. Sauf la mort — et la façon dont on la rejoint.',
+       t2:"Car ici, ce n'est pas la mort qui vient chercher les gens : ce sont les gens qui la rejoignent, d'eux-mêmes, lorsque vient leur appel.",
+       t3:"Mais quand l'appel ne vient pas, il ne reste qu'une chose : vivre. Vivre dans la souffrance, enfermé, oublié — jusqu'à ce que la tour sonne, enfin, pour la délivrance.",
+       t4:"Entre brume et silence, un enfant qui ne parle qu'avec ses figurines de bois devient le seul témoin de ce que le village préfère ne pas voir. Un roman gothique où le deuil, l'amour et le mystère s'entremêlent, et où la cloche des morts pourrait bien sonner à l'heure la plus inattendue.",
+       mention:"", bientot:"Bientôt", sousBientot:"Un roman <em>en préparation</em>", attente:"En attendant, mes microhistoires vous attendent." },
+  en:{ kicker:"Gothic novel", chapo:"The year 720. A village in the mist, a silent child, and a bell that tolls for deliverance.",
+       puce1:"Novel", puce2:"In progress", puce3:"Book in French", decouvrir:"Discover the story", prevenir:"Be told when it's out",
+       kResume:"The story",
+       t1:'The year <span class="accent">720</span>. A small village almost lost in the fog. Everything seems peaceful, everything seems normal. Except death — and the way one goes to meet it.',
+       t2:"For here, it is not death that comes for people: it is people who go to it, of their own accord, when their call comes.",
+       t3:"But when the call does not come, only one thing remains: to live. To live in suffering, shut away, forgotten — until the tower rings, at last, for deliverance.",
+       t4:"Between mist and silence, a child who speaks only through his wooden figurines becomes the sole witness to what the village would rather not see. A gothic novel where grief, love and mystery intertwine, and where the bell of the dead may well ring at the most unexpected hour.",
+       mention:"This book will be available in French only.", bientot:"Coming soon", sousBientot:"A novel <em>in progress</em>", attente:"Meanwhile, my short stories are waiting for you." },
+  nl:{ kicker:"Gotische roman", chapo:"Het jaar 720. Een dorp in de mist, een stil kind, en een klok die luidt voor de verlossing.",
+       puce1:"Roman", puce2:"In voorbereiding", puce3:"Boek in het Frans", decouvrir:"Ontdek het verhaal", prevenir:"Laat me weten wanneer het uitkomt",
+       kResume:"Het verhaal",
+       t1:'Het jaar <span class="accent">720</span>. Een klein dorp bijna verdwenen in de mist. Alles lijkt er vredig, alles lijkt er normaal. Behalve de dood — en de manier waarop men die tegemoet gaat.',
+       t2:"Want hier is het niet de dood die de mensen komt halen: het zijn de mensen die er zelf naartoe gaan, wanneer hun oproep komt.",
+       t3:"Maar wanneer de oproep niet komt, blijft er maar één ding over: leven. Leven in lijden, opgesloten, vergeten — totdat de toren eindelijk luidt, voor de verlossing.",
+       t4:"Tussen mist en stilte wordt een kind dat alleen met zijn houten figuurtjes spreekt de enige getuige van wat het dorp liever niet ziet. Een gotische roman waarin rouw, liefde en mysterie zich verweven, en waarin de klok van de doden zou kunnen luiden op het meest onverwachte uur.",
+       mention:"Dit boek zal alleen in het Frans verkrijgbaar zijn.", bientot:"Binnenkort", sousBientot:"Een roman <em>in voorbereiding</em>", attente:"Ondertussen wachten mijn korte verhalen op je." }
+};
+</script>
+<script src="js/site.js"></script>
 </body>
 </html>

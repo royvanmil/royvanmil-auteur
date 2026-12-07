@@ -8,8 +8,6 @@
 <meta name="keywords" content="Un instant ou Deux, microhistoires, Le bouton rouge, Ma Tante, Roy Van Mil, Roy VAN MIL, royvanmil, Roy auteur, Roy écrivain, écrivain Gers">
 <meta name="author" content="Roy Van Mil">
 <link rel="canonical" href="https://royvanmil.fr/un-instant.html">
-
-<!-- Open Graph (partage Facebook / Instagram) -->
 <meta property="og:type" content="book">
 <meta property="og:title" content="Un instant, ou Deux… — Microhistoires de Roy Van Mil">
 <meta property="og:description" content="16 microhistoires pour sourire, réfléchir et se souvenir de l'essentiel. Un recueil de Roy Van Mil.">
@@ -17,435 +15,183 @@
 <meta property="og:url" content="https://royvanmil.fr/un-instant.html">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
-
-<!-- Données structurées : livre -->
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Book",
-  "name": "Un instant, ou Deux…",
-  "genre": "Recueil de microhistoires",
-  "inLanguage": "fr",
-  "url": "https://royvanmil.fr/un-instant.html",
-  "image": "https://royvanmil.fr/img/couv-un-instant.png",
-  "author": {
-    "@type": "Person",
-    "name": "Roy Van Mil",
-    "url": "https://royvanmil.fr/"
-  }
-}
+{"@context":"https://schema.org","@type":"Book","name":"Un instant, ou Deux…","genre":"Recueil de microhistoires","inLanguage":"fr","url":"https://royvanmil.fr/un-instant.html","image":"https://royvanmil.fr/img/couv-un-instant.png","author":{"@type":"Person","name":"Roy Van Mil","url":"https://royvanmil.fr/"}}
 </script>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
-<style>
-  :root{
-    /* Palette claire (même que l'index) : noms gardés pour ne rien casser */
-    --noir:#f3f7f9;--bois-fonce:#e3edf1;--bois:#d9e4ea;
-    --laiton:#2e6e73;--laiton-clair:#1c4f53;
-    --creme:#14212e;--creme-doux:#2b3c4d;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    font-family:'EB Garamond',Georgia,serif;
-    background:radial-gradient(ellipse at 15% 0%, rgba(120,170,205,.14) 0%, transparent 45%), radial-gradient(ellipse at 90% 10%, rgba(110,170,160,.10) 0%, transparent 40%), var(--noir);
-    color:var(--creme);min-height:100vh;
-  }
-  body::before{content:"";position:fixed;inset:0;
-    background:none;
-    pointer-events:none;z-index:0;}
-  .wrap{position:relative;z-index:2;max-width:1000px;margin:0 auto;padding:1.5rem 1.2rem 4rem}
-
-  .retour{display:inline-flex;align-items:center;gap:.4rem;color:var(--laiton-clair);
-    text-decoration:none;font-family:'Cormorant Garamond',serif;letter-spacing:.08em;
-    text-transform:uppercase;font-size:.85rem;margin-bottom:2rem;opacity:.85;transition:opacity .2s;}
-  .retour:hover{opacity:1}
-
-  /* ---- sélecteur de langue ---- */
-  .langues{
-    position:absolute;top:1.1rem;right:1.2rem;z-index:6;
-    display:flex;gap:.35rem;font-family:'Cormorant Garamond',serif;
-  }
-  .langues button{
-    background:#fff;color:var(--creme-doux);
-    border:1px solid var(--bois);border-radius:999px;
-    padding:.32rem .62rem;font-family:inherit;font-size:.92rem;font-weight:600;
-    letter-spacing:.08em;cursor:pointer;transition:all .2s;
-  }
-  .langues button:hover{color:var(--laiton-clair);border-color:var(--laiton)}
-  .langues button.actif{
-    background:var(--laiton);
-    color:#fff;border-color:var(--laiton);
-  }
-  .mention-fr{
-    display:none;margin-top:1.2rem;padding:.6rem .9rem;
-    border:1px solid var(--bois);border-radius:10px;
-    background:#fff;
-    font-style:italic;color:var(--laiton-clair);font-size:1rem;
-  }
-  @media (max-width:480px){
-    .langues{top:.7rem;right:.7rem}
-    .langues button{padding:.28rem .5rem;font-size:.82rem}
-  }
-
-  .livre-page{display:grid;grid-template-columns:minmax(220px,320px) 1fr;
-    gap:clamp(1.5rem,5vw,3.5rem);align-items:start;}
-  .couverture{width:100%;border-radius:4px;
-    box-shadow:0 24px 50px -14px rgba(25,45,65,.35), 0 0 0 1px rgba(25,45,65,.06);}
-
-  .infos h1{font-family:'Cormorant Garamond',serif;font-weight:700;
-    font-size:clamp(2rem,5vw,3rem);line-height:1.05;color:var(--creme);margin-bottom:.4rem;}
-  .auteur{font-style:italic;color:var(--laiton-clair);font-size:1.15rem;margin-bottom:1.6rem;}
-  .filet{height:1px;background:linear-gradient(90deg,var(--laiton),transparent);margin:1.4rem 0}
-  .infos p{font-weight:500;font-size:1.08rem;line-height:1.7;color:var(--creme-doux);margin-bottom:1rem}
-  .intro-cite{font-style:italic;color:var(--creme);font-size:1.12rem;line-height:1.7;}
-
-  /* liste des 16 histoires */
-  .histoires{
-    columns:2;column-gap:2rem;list-style:none;
-    margin:1.4rem 0;counter-reset:h;
-  }
-  .histoires li{
-    break-inside:avoid;padding:.35rem 0 .35rem 2rem;position:relative;
-    font-size:1.02rem;color:var(--creme);counter-increment:h;
-  }
-  .histoires li::before{
-    content:counter(h,decimal-leading-zero);
-    position:absolute;left:0;top:.35rem;
-    font-family:'Cormorant Garamond',serif;color:var(--laiton);
-    font-size:.95rem;font-weight:600;
-  }
-
-  .boutons{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2rem}
-  .btn{display:inline-flex;align-items:center;gap:.6rem;padding:.9rem 1.6rem;border-radius:6px;
-    font-family:'Cormorant Garamond',serif;font-weight:600;font-size:1.15rem;letter-spacing:.03em;
-    text-decoration:none;cursor:pointer;border:none;transition:transform .2s, box-shadow .2s;}
-  .btn-attente{
-    background:linear-gradient(180deg,#f2b544 0%, #dfa02a 100%);
-    color:#2b1d10;border:1px solid #f0c86f;
-    box-shadow:0 10px 26px rgba(242,181,68,.24), inset 0 1px 0 rgba(255,255,255,.28);
-    cursor:pointer;opacity:1;
-  }
-  .btn-attente:hover{
-    transform:translateY(-2px);
-    box-shadow:0 14px 30px rgba(242,181,68,.30), inset 0 1px 0 rgba(255,255,255,.32);
-  }
-  /* Bouton Acheter : blanc, contour rouge vif, gros et lisible */
-  .btn-acheter{
-    color:#d40000;background:#fff;
-    font-size:1.45rem;font-weight:700;letter-spacing:.05em;
-    padding:1.2rem 2.5rem;border-radius:9px;
-    border:3px solid #d40000;box-sizing:border-box;
-    box-shadow:0 8px 22px -6px rgba(25,45,65,.25);
-  }
-  .btn-acheter:hover{transform:translateY(-3px);box-shadow:0 14px 30px -6px rgba(212,0,0,.5)}
-  /* liseré jaune "snake" : une lueur qui longe le contour en 3s, en continu */
-  .btn-acheter-wrap{position:relative;display:inline-flex}
-  .btn-acheter-wrap::before{
-    content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
-    offset-path:inset(0 round 9px);offset-distance:0%;
-    width:26px;height:26px;margin:-13px;border-radius:50%;
-    background:radial-gradient(circle,#fff2b0 0%,#ffd24d 45%,transparent 72%);
-    animation:snake 3s linear infinite;
-  }
-  @keyframes snake{to{offset-distance:100%}}
-  @media (prefers-reduced-motion:reduce){
-    .btn-acheter-wrap::before{animation:none;opacity:0}
-  }
-  .btn-lire{
-    background:transparent;color:var(--laiton-clair);
-    border:1px solid var(--laiton);
-  }
-  .btn-lire:hover{
-    transform:translateY(-2px);
-    border-color:var(--laiton);
-    background:rgba(46,110,115,.08);
-  }
-
-  .galerie-titre{font-family:'Cormorant Garamond',serif;font-weight:600;
-    font-size:clamp(1.6rem,4vw,2.2rem);color:var(--laiton-clair);text-align:center;margin:4rem 0 .5rem;}
-  .galerie-soustitre{text-align:center;font-style:italic;color:var(--creme-doux);margin-bottom:2rem;}
-  .galerie{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:1.4rem;}
-  .vignette{position:relative;cursor:pointer;border-radius:6px;overflow:hidden;
-    box-shadow:0 12px 30px -12px rgba(25,45,65,.28), 0 0 0 1px rgba(25,45,65,.06);
-    background:#fff;transition:transform .25s, box-shadow .25s;}
-  .vignette img{display:block;width:100%;height:auto}
-  .vignette:hover{transform:translateY(-5px);box-shadow:0 18px 38px -12px rgba(25,45,65,.38)}
-  .vignette .loupe{position:absolute;bottom:.7rem;right:.7rem;background:rgba(34,54,74,.85);
-    color:#fff;width:2.2rem;height:2.2rem;border-radius:50%;
-    display:flex;align-items:center;justify-content:center;font-size:1.05rem;opacity:0;transition:opacity .25s;}
-  .vignette:hover .loupe{opacity:1}
-  .vignette-legende{text-align:center;font-size:.9rem;color:var(--creme-doux);margin-top:.5rem;font-style:italic;}
-
-  .lightbox{position:fixed;inset:0;z-index:100;background:rgba(20,34,48,.94);
-    display:none;align-items:center;justify-content:center;padding:2rem;cursor:zoom-out;}
-  .lightbox.actif{display:flex}
-  .lightbox img{max-width:96vw;max-height:92vh;border-radius:4px;box-shadow:0 0 60px rgba(0,0,0,.5);}
-  .lightbox-fermer{position:absolute;top:1.2rem;right:1.6rem;color:#fff;font-size:2.4rem;
-    line-height:1;background:none;border:none;cursor:pointer;font-family:'Cormorant Garamond',serif;}
-
-  @media (max-width:640px){
-    .livre-page{grid-template-columns:1fr;justify-items:center;text-align:center}
-    .couverture{max-width:260px}
-    .histoires{columns:1;text-align:left;display:inline-block}
-    .boutons{justify-content:center}
-    .filet{width:60%;margin-left:auto;margin-right:auto}
-  }
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
+<style>.sommaire .ecoute{margin-left:auto;font-family:Inter,sans-serif;font-size:.78rem;font-weight:600;color:var(--red);border:0;white-space:nowrap}.sommaire .ecoute:hover{text-decoration:underline}</style>
 </head>
-<body>
+<body data-page="livre" data-compte="livre">
+
+<header id="entete"></header>
+
+<main>
+
+<!-- HÉROS -->
+<section style="padding-top:30px">
   <div class="wrap">
-    <div class="langues" role="group" aria-label="Choix de la langue">
-      <button data-lang="fr" onclick="setLang('fr')">FR</button>
-      <button data-lang="en" onclick="setLang('en')">EN</button>
-      <button data-lang="nl" onclick="setLang('nl')">NL</button>
+    <div class="panneau heros">
+      <div>
+        <div class="kicker" data-i18n="rang">Premier livre de microhistoires</div>
+        <h1>Un instant,<br><em>ou Deux…</em></h1>
+        <p class="chapo" data-i18n="intro">16 microhistoires pour sourire, réfléchir… et se souvenir de l'essentiel.</p>
+        <div class="puces">
+          <span class="puce" data-i18n="puce1">16 histoires</span>
+          <span class="puce" data-i18n="puce2">8 à écouter gratuitement</span>
+          <span class="puce" data-i18n="puce3">Livre en français</span>
+        </div>
+        <div class="btns">
+          <a class="btn rouge" href="https://amzn.eu/d/0fEAc7cG" target="_blank" rel="noopener" onclick="compte('clic-amazon')" data-i18n="commander">Commander sur Amazon →</a>
+          <a class="btn" href="extraits-un-instant.html" data-i18n="lireExtrait">Lire quelques extraits</a>
+        </div>
+      </div>
+      <div class="couv-ronde">
+        <img src="img/couv-un-instant.png" alt="Couverture Un instant, ou Deux…">
+      </div>
     </div>
-    <a class="retour" href="index.html" data-i18n="retour">← Retour à la bibliothèque</a>
+  </div>
+</section>
 
-    <div class="livre-page">
-      <img class="couverture" src="img/couv-un-instant.png" alt="Un instant, ou Deux…">
-
-      <div class="infos">
-        <h1>Un instant, ou Deux…</h1>
-        <div class="auteur">Roy VAN MIL</div>
-
-        <p class="intro-cite" data-i18n="intro">16 microhistoires pour sourire, réfléchir… et se souvenir de l'essentiel.</p>
-
-        <div class="filet"></div>
-
-        <p data-i18n="p1">Un grand-père qui bondit dans un salon. Une simple poignée de main qui fait du bien. Un château qui se réveille pour un banquet invisible. Des machines qui jugent, des voisins qu'on croyait perdus, des présences qu'on ne devrait plus revoir.</p>
-
-        <p data-i18n="p2">Un petit livre à emporter partout, à lire par fragments, et à laisser vivre dans sa propre imagination.</p>
-
-        <div class="filet"></div>
-
-        <ol class="histoires">
-          <li>Le bouton rouge</li>
-          <li>Les Deux</li>
-          <li>La main qui fait du bien</li>
-          <li>Les Dormeurs</li>
+<!-- LE LIVRE + SOMMAIRE -->
+<section>
+  <div class="wrap">
+    <div class="deux-cols">
+      <div class="texte-livre">
+        <div class="kicker" data-i18n="kLivre">Le livre</div>
+        <p class="citation" data-i18n="p1">Un grand-père qui bondit dans un salon. Une simple poignée de main qui fait du bien. Un château qui se réveille pour un banquet invisible.</p>
+        <p data-i18n="p2">Des machines qui jugent, des voisins qu'on croyait perdus, des présences qu'on ne devrait plus revoir. Un petit livre à emporter partout, à lire par fragments, et à laisser vivre dans sa propre imagination.</p>
+        <p class="mention" data-i18n="mention"></p>
+      </div>
+      <div>
+        <div class="kicker" data-i18n="kSommaire">Les histoires</div>
+        <ol class="sommaire">
+          <li>Le bouton rouge<a class="ecoute" href="Piste-Audio.html" data-i18n="ecouter">♪ Écouter</a></li>
+          <li>Les Deux<a class="ecoute" href="Piste-Audio.html" data-i18n="ecouter">♪ Écouter</a></li>
+          <li>La main qui fait du bien<a class="ecoute" href="Piste-Audio.html" data-i18n="ecouter">♪ Écouter</a></li>
+          <li>Les Dormeurs<a class="ecoute" href="Piste-Audio.html" data-i18n="ecouter">♪ Écouter</a></li>
           <li>Je sais déjà</li>
           <li>L'Autre Monde</li>
           <li>La Révolution numérique</li>
           <li>Présences passées</li>
-          <li>La Bouteille d'Armagnac</li>
-          <li>Le Banquet invisible</li>
+          <li>La Bouteille d'Armagnac<a class="ecoute" href="Piste-Audio.html" data-i18n="ecouter">♪ Écouter</a></li>
+          <li>Le Banquet invisible<a class="ecoute" href="Piste-Audio.html" data-i18n="ecouter">♪ Écouter</a></li>
           <li>Le Casque</li>
           <li>La Valise</li>
-          <li>La vidéo savait</li>
+          <li>La vidéo savait<a class="ecoute" href="Piste-Audio.html" data-i18n="ecouter">♪ Écouter</a></li>
           <li>Le vieux four</li>
-          <li>Ma Tante</li>
+          <li>Ma Tante<a class="ecoute" href="Piste-Audio.html" data-i18n="ecouter">♪ Écouter</a></li>
           <li>La Décision finale</li>
         </ol>
-
-        <div class="boutons">
-          <a class="btn btn-lire" href="extraits-un-instant.html" data-i18n="btn-lire">✒️ Lire quelques extraits</a>
-          <span class="btn-acheter-wrap"><a class="btn btn-acheter" href="https://amzn.eu/d/0fEAc7cG" target="_blank" rel="noopener noreferrer" onclick="compte('clic-amazon')" data-i18n="btn-amazon">ACHETER ce LIVRE</a></span>
-        </div>
-
-<!-- Gros bouton Avis des lecteurs -->
-  <div style="text-align:center;margin:2rem auto 1rem;">
-    <a href="temoignages.html" class="gros-avis" aria-label="Lire les avis des lecteurs">
-      ⭐ Les AVIS des Lecteurs
-      <span class="gros-avis-note" id="gros-avis-note"></span>
-    </a>
-  </div>
-  <style>
-    .gros-avis{display:inline-flex;align-items:center;gap:.7rem;padding:1.25rem 2.8rem;border-radius:14px;text-decoration:none;font-family:'Cormorant Garamond','EB Garamond',Georgia,serif;font-weight:700;font-size:1.7rem;letter-spacing:.03em;color:#2b1d10;background:linear-gradient(180deg,#f2b544 0%,#dfa02a 100%);border:1px solid #f0c86f;box-shadow:0 12px 30px rgba(242,181,68,.38),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .2s,box-shadow .2s;}
-    .gros-avis:hover{transform:scale(1.05);box-shadow:0 16px 38px rgba(242,181,68,.48),inset 0 1px 0 rgba(255,255,255,.4);}
-    .gros-avis-note{font-size:1.15rem;font-weight:600;opacity:.85;}
-    .gros-avis-note:empty{display:none;}
-    @media(max-width:600px){.gros-avis{font-size:1.3rem;padding:1rem 1.9rem;}}
-  </style>
-  <script>
-    fetch("https://compteurs.royvanmil86.workers.dev/avis-publics").then(function(r){return r.json();}).then(function(avis){if(!avis||avis.length===0)return;var moy=(avis.reduce(function(t,e){return t+(e.note||0);},0)/avis.length).toFixed(1);var el=document.getElementById("gros-avis-note");if(el)el.textContent="— "+moy+"/5";}).catch(function(){});
-  </script>
-
-
-        <p class="mention-fr" data-i18n="mention-fr"></p>
       </div>
     </div>
+  </div>
+</section>
 
-    <h2 class="galerie-titre" data-i18n="gal-titre">Quelques illustrations</h2>
-    <p class="galerie-soustitre" data-i18n="gal-sous">Des dessins au crayon, entre douceur et étrangeté. Cliquez pour agrandir.</p>
-
-    <div class="galerie">
-      <figure style="margin:0">
-        <div class="vignette" onclick="ouvrir('img/couv-un-instant.png')">
-          <img src="img/couv-un-instant.png" alt="La couverture" loading="lazy"><span class="loupe">⤢</span>
-        </div>
-        <figcaption class="vignette-legende" data-i18n="leg-couv">La couverture</figcaption>
-      </figure>
-      <figure style="margin:0">
-        <div class="vignette" onclick="ouvrir('img/liste_un_instant.png')">
-          <img src="img/liste_un_instant.png" alt="Les 16 microhistoires" loading="lazy"><span class="loupe">⤢</span>
-        </div>
-        <figcaption class="vignette-legende" data-i18n="leg-liste">Les 16 microhistoires</figcaption>
-      </figure>
-      <figure style="margin:0">
-        <div class="vignette" onclick="ouvrir('img/piemiere_page_un_instant.png')">
-          <img src="img/piemiere_page_un_instant.png" alt="À propos de ce livre" loading="lazy"><span class="loupe">⤢</span>
-        </div>
-        <figcaption class="vignette-legende" data-i18n="leg-apropos">À propos de ce livre</figcaption>
-      </figure>
-      <figure style="margin:0">
-        <div class="vignette" onclick="ouvrir('img/ui-main.png')">
-          <img src="img/ui-main.png" alt="La main qui fait du bien" loading="lazy"><span class="loupe">⤢</span>
-        </div>
-        <figcaption class="vignette-legende" data-i18n="leg-main">La main qui fait du bien</figcaption>
-      </figure>
-      <figure style="margin:0">
-        <div class="vignette" onclick="ouvrir('img/ui-banquet.png')">
-          <img src="img/ui-banquet.png" alt="Le Banquet invisible" loading="lazy"><span class="loupe">⤢</span>
-        </div>
-        <figcaption class="vignette-legende" data-i18n="leg-banquet">Le Banquet invisible</figcaption>
-      </figure>
-      <figure style="margin:0">
-        <div class="vignette" onclick="ouvrir('img/ui-casque.png')">
-          <img src="img/ui-casque.png" alt="Le Casque" loading="lazy"><span class="loupe">⤢</span>
-        </div>
-        <figcaption class="vignette-legende" data-i18n="leg-casque">Le Casque</figcaption>
-      </figure>
-      <figure style="margin:0">
-        <div class="vignette" onclick="ouvrir('img/ui-video.png')">
-          <img src="img/ui-video.png" alt="La vidéo savait" loading="lazy"><span class="loupe">⤢</span>
-        </div>
-        <figcaption class="vignette-legende" data-i18n="leg-video">La vidéo savait</figcaption>
-      </figure>
-      <figure style="margin:0">
-        <div class="vignette" onclick="ouvrir('img/ui-presences.png')">
-          <img src="img/ui-presences.png" alt="Présences passées" loading="lazy"><span class="loupe">⤢</span>
-        </div>
-        <figcaption class="vignette-legende" data-i18n="leg-presences">Présences passées</figcaption>
-      </figure>
-      <figure style="margin:0">
-        <div class="vignette" onclick="ouvrir('img/ui-revolution.png')">
-          <img src="img/ui-revolution.png" alt="La Révolution numérique" loading="lazy"><span class="loupe">⤢</span>
-        </div>
-        <figcaption class="vignette-legende" data-i18n="leg-revolution">La Révolution numérique</figcaption>
-      </figure>
+<!-- EXTRAITS -->
+<section class="serre">
+  <div class="wrap">
+    <h2 class="titre" data-i18n="tExtraits">Lire <em>et écouter</em></h2>
+    <div class="extraits">
+      <a class="extrait" href="extraits-un-instant.html">
+        <div class="kicker" data-i18n="kExtraits">Extraits</div>
+        <h3 data-i18n="tLire">Quelques pages</h3>
+        <span class="lien" data-i18n="lire">Lire les extraits →</span>
+      </a>
+      <a class="extrait" href="Piste-Audio.html">
+        <div class="kicker" data-i18n="kAudio">Gratuit</div>
+        <h3 data-i18n="tAudio">À écouter</h3>
+        <span class="lien" data-i18n="ecouterH">Écouter les histoires →</span>
+      </a>
+      <a class="extrait" href="temoignages.html">
+        <div class="kicker" data-i18n="kAvis">Lecteurs</div>
+        <h3 data-i18n="tAvis">Les avis</h3>
+        <span class="lien"><span id="noteMoy"></span><span data-i18n="voirAvis">Voir les avis →</span></span>
+      </a>
     </div>
   </div>
+</section>
 
-  <div class="lightbox" id="lightbox" onclick="fermer()">
-    <button class="lightbox-fermer" onclick="fermer()" aria-label="Fermer">✕</button>
-    <img id="lightbox-img" src="" alt="">
+<!-- ILLUSTRATIONS -->
+<section>
+  <div class="wrap">
+    <h2 class="titre" data-i18n="tGalerie">Quelques <em>illustrations</em></h2>
+    <div class="galerie" id="galerie"></div>
   </div>
+</section>
 
-  <script>
-    /* ---- traductions (les 16 titres restent en français) ---- */
-    var I18N = {
-      fr:{
-        retour:"← Retour à la bibliothèque",
-        intro:"16 microhistoires pour sourire, réfléchir… et se souvenir de l'essentiel.",
-        p1:"Un grand-père qui bondit dans un salon. Une simple poignée de main qui fait du bien. Un château qui se réveille pour un banquet invisible. Des machines qui jugent, des voisins qu'on croyait perdus, des présences qu'on ne devrait plus revoir.",
-        p2:"Un petit livre à emporter partout, à lire par fragments, et à laisser vivre dans sa propre imagination.",
-        "btn-lire":"✒️ Lire quelques extraits",
-        "btn-amazon":"ACHETER ce LIVRE",
-        "mention-fr":"",
-        "gal-titre":"Quelques illustrations",
-        "gal-sous":"Des dessins au crayon, entre douceur et étrangeté. Cliquez pour agrandir.",
-        "leg-couv":"La couverture",
-        "leg-liste":"Les 16 microhistoires",
-        "leg-apropos":"À propos de ce livre",
-        "leg-main":"La main qui fait du bien",
-        "leg-banquet":"Le Banquet invisible",
-        "leg-casque":"Le Casque",
-        "leg-video":"La vidéo savait",
-        "leg-presences":"Présences passées",
-        "leg-revolution":"La Révolution numérique"
-      },
-      en:{
-        retour:"← Back to the library",
-        intro:"16 short stories to smile, reflect… and remember what matters.",
-        p1:"A grandfather leaping across a living room. A simple handshake that does good. A castle waking up for an invisible banquet. Machines that judge, neighbours thought lost, presences we should no longer see.",
-        p2:"A little book to carry everywhere, to read in fragments, and to let live in your own imagination.",
-        "btn-lire":"✒️ Read a few excerpts",
-        "btn-amazon":"BUY this BOOK",
-        "mention-fr":"This book is available in French only.",
-        "gal-titre":"A few illustrations",
-        "gal-sous":"Pencil drawings, between gentleness and strangeness. Click to enlarge.",
-        "leg-couv":"The cover",
-        "leg-liste":"The 16 short stories",
-        "leg-apropos":"About this book",
-        "leg-main":"The hand that does good",
-        "leg-banquet":"The Invisible Banquet",
-        "leg-casque":"The Helmet",
-        "leg-video":"The video knew",
-        "leg-presences":"Past Presences",
-        "leg-revolution":"The Digital Revolution"
-      },
-      nl:{
-        retour:"← Terug naar de bibliotheek",
-        intro:"16 microverhalen om te glimlachen, na te denken… en het wezenlijke te onthouden.",
-        p1:"Een grootvader die door een woonkamer springt. Een simpele handdruk die deugd doet. Een kasteel dat ontwaakt voor een onzichtbaar banket. Machines die oordelen, buren die verloren leken, aanwezigheden die we niet meer zouden mogen zien.",
-        p2:"Een klein boek om overal mee naartoe te nemen, in stukjes te lezen en te laten leven in je eigen verbeelding.",
-        "btn-lire":"✒️ Lees enkele fragmenten",
-        "btn-amazon":"KOOP dit BOEK",
-        "mention-fr":"Dit boek is alleen in het Frans verkrijgbaar.",
-        "gal-titre":"Enkele illustraties",
-        "gal-sous":"Potloodtekeningen, tussen zachtheid en vreemdheid. Klik om te vergroten.",
-        "leg-couv":"De cover",
-        "leg-liste":"De 16 microverhalen",
-        "leg-apropos":"Over dit boek",
-        "leg-main":"De hand die deugd doet",
-        "leg-banquet":"Het Onzichtbare Banket",
-        "leg-casque":"De Helm",
-        "leg-video":"De video wist het",
-        "leg-presences":"Aanwezigheden uit het verleden",
-        "leg-revolution":"De Digitale Revolutie"
-      }
-    };
+<!-- BANDEAU -->
+<section class="serre" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="bandeau">
+      <div>
+        <div class="kicker" data-i18n="bKicker">Disponible sur Amazon</div>
+        <h2>Un instant, <em>ou Deux…</em></h2>
+      </div>
+      <div class="btns">
+        <a class="btn blanc" href="https://amzn.eu/d/0fEAc7cG" target="_blank" rel="noopener" onclick="compte('clic-amazon')" data-i18n="commander">Commander sur Amazon →</a>
+      </div>
+    </div>
+  </div>
+</section>
 
-    function setLang(lang){
-      var dict = I18N[lang] || I18N.fr;
-      document.querySelectorAll('[data-i18n]').forEach(function(el){
-        var key = el.getAttribute('data-i18n');
-        if(dict[key] !== undefined) el.textContent = dict[key];
-      });
-      document.documentElement.lang = lang;
-      document.querySelectorAll('.langues button').forEach(function(b){
-        b.classList.toggle('actif', b.getAttribute('data-lang') === lang);
-      });
-      var m = document.querySelector('.mention-fr');
-      if(m){ m.style.display = (lang === 'fr') ? 'none' : 'block'; }
-      try{ localStorage.setItem('rvm-lang', lang); localStorage.setItem('royvanmil-lang', lang); }catch(e){}
-    }
-    (function(){
-      var saved = 'fr';
-      try{
-        saved = localStorage.getItem('royvanmil-lang') || localStorage.getItem('rvm-lang');
-        if(!saved){
-          var l = (navigator.language || 'fr').toLowerCase();
-          saved = l.indexOf('nl') === 0 ? 'nl' : (l.indexOf('en') === 0 ? 'en' : 'fr');
-        }
-      }catch(e){ saved = 'fr'; }
-      setLang(saved);
-    })();
-  </script>
+</main>
 
-  <script>
-    function ouvrir(src){
-      var lb=document.getElementById('lightbox');
-      document.getElementById('lightbox-img').src=src;
-      lb.classList.add('actif');document.body.style.overflow='hidden';
-    }
-    function fermer(){
-      document.getElementById('lightbox').classList.remove('actif');
-      document.body.style.overflow='';
-    }
-    document.addEventListener('keydown',function(e){if(e.key==='Escape')fermer();});
+<footer id="pied"></footer>
 
-    var API = "https://compteurs.royvanmil86.workers.dev";
-    function compte(cle){
-      try{ fetch(API + "/compte?c=" + cle, {mode:"cors", keepalive:true}); }catch(e){}
-    }
-    compte("livre");
-  </script>
+<script>
+var IMAGES = [
+  ["img/couv-un-instant.png","leg-couv","La couverture"],
+  ["img/liste_un_instant.png","leg-liste","Les 16 microhistoires"],
+  ["img/piemiere_page_un_instant.png","leg-apropos","À propos de ce livre"],
+  ["img/ui-main.png","","La main qui fait du bien"],
+  ["img/ui-banquet.png","","Le Banquet invisible"],
+  ["img/ui-casque.png","","Le Casque"],
+  ["img/ui-video.png","","La vidéo savait"],
+  ["img/ui-presences.png","","Présences passées"],
+  ["img/ui-revolution.png","","La Révolution numérique"]
+];
+document.getElementById("galerie").innerHTML = IMAGES.map(function(i){
+  return '<figure data-agrandir="'+i[0]+'" data-alt="'+i[2]+'"><div class="cadre"><img src="'+i[0]+'" alt="'+i[2]+'" loading="lazy"></div>'+
+         '<figcaption'+(i[1]?' data-i18n="'+i[1]+'"':'')+'>'+i[2]+'</figcaption></figure>';
+}).join("");
 
-  <script src="avis-bouton.js" defer></script>
-<script src="/app-retour.js" defer></script>
+window.TEXTES = {
+  fr:{ rang:"Premier livre de microhistoires", intro:"16 microhistoires pour sourire, réfléchir… et se souvenir de l'essentiel.",
+       puce1:"16 histoires", puce2:"8 à écouter gratuitement", puce3:"Livre en français",
+       commander:"Commander sur Amazon →", lireExtrait:"Lire quelques extraits", kLivre:"Le livre", kSommaire:"Les histoires",
+       p1:"Un grand-père qui bondit dans un salon. Une simple poignée de main qui fait du bien. Un château qui se réveille pour un banquet invisible.",
+       p2:"Des machines qui jugent, des voisins qu'on croyait perdus, des présences qu'on ne devrait plus revoir. Un petit livre à emporter partout, à lire par fragments, et à laisser vivre dans sa propre imagination.",
+       mention:"", ecouter:"♪ Écouter", tExtraits:"Lire <em>et écouter</em>", kExtraits:"Extraits", tLire:"Quelques pages", lire:"Lire les extraits →",
+       kAudio:"Gratuit", tAudio:"À écouter", ecouterH:"Écouter les histoires →", kAvis:"Lecteurs", tAvis:"Les avis", voirAvis:"Voir les avis →",
+       tGalerie:"Quelques <em>illustrations</em>", "leg-couv":"La couverture", "leg-liste":"Les 16 microhistoires", "leg-apropos":"À propos de ce livre", bKicker:"Disponible sur Amazon" },
+  en:{ rang:"First book of short stories", intro:"16 short stories to smile, reflect… and remember what matters.",
+       puce1:"16 stories", puce2:"8 to listen to for free", puce3:"Book in French",
+       commander:"Order on Amazon →", lireExtrait:"Read a few excerpts", kLivre:"The book", kSommaire:"The stories",
+       p1:"A grandfather leaping across a living room. A simple handshake that does good. A castle waking up for an invisible banquet.",
+       p2:"Machines that judge, neighbours thought lost, presences we should no longer see. A little book to carry everywhere, to read in fragments, and to let live in your own imagination.",
+       mention:"This book is available in French only.", ecouter:"♪ Listen", tExtraits:"Read <em>and listen</em>", kExtraits:"Excerpts", tLire:"A few pages", lire:"Read the excerpts →",
+       kAudio:"Free", tAudio:"To listen to", ecouterH:"Listen to the stories →", kAvis:"Readers", tAvis:"Reviews", voirAvis:"See the reviews →",
+       tGalerie:"A few <em>illustrations</em>", "leg-couv":"The cover", "leg-liste":"The 16 short stories", "leg-apropos":"About this book", bKicker:"Available on Amazon" },
+  nl:{ rang:"Eerste boek met korte verhalen", intro:"16 korte verhalen om te glimlachen, na te denken… en het wezenlijke te onthouden.",
+       puce1:"16 verhalen", puce2:"8 gratis te beluisteren", puce3:"Boek in het Frans",
+       commander:"Bestellen op Amazon →", lireExtrait:"Lees enkele fragmenten", kLivre:"Het boek", kSommaire:"De verhalen",
+       p1:"Een grootvader die door een woonkamer springt. Een simpele handdruk die deugd doet. Een kasteel dat ontwaakt voor een onzichtbaar banket.",
+       p2:"Machines die oordelen, buren die verloren leken, aanwezigheden die we niet meer zouden mogen zien. Een klein boek om overal mee naartoe te nemen, in stukjes te lezen en te laten leven in je eigen verbeelding.",
+       mention:"Dit boek is alleen in het Frans verkrijgbaar. De Nederlandse versie « Een moment, of Twee… » staat op de Nederlandse website.", ecouter:"♪ Luisteren", tExtraits:"Lezen <em>en luisteren</em>", kExtraits:"Fragmenten", tLire:"Enkele pagina's", lire:"Lees de fragmenten →",
+       kAudio:"Gratis", tAudio:"Om te luisteren", ecouterH:"Luister naar de verhalen →", kAvis:"Lezers", tAvis:"Recensies", voirAvis:"Bekijk de recensies →",
+       tGalerie:"Enkele <em>illustraties</em>", "leg-couv":"De cover", "leg-liste":"De 16 korte verhalen", "leg-apropos":"Over dit boek", bKicker:"Verkrijgbaar op Amazon" }
+};
+</script>
+<script src="js/site.js"></script>
+<script>
+fetch("https://compteurs.royvanmil86.workers.dev/avis-publics").then(function(r){return r.json();}).then(function(a){
+  if(!a||!a.length) return;
+  var m=(a.reduce(function(t,e){return t+(e.note||0);},0)/a.length).toFixed(1);
+  document.getElementById("noteMoy").textContent="★ "+m+"/5 — ";
+}).catch(function(){});
+</script>
 </body>
 </html>

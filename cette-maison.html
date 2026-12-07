@@ -8,8 +8,6 @@
 <meta name="keywords" content="Cette maison elle vaut vraiment le prix, guide achat maison, vérifier maison avant achat, Roy Van Mil, Roy VAN MIL, royvanmil, Roy auteur, Roy écrivain, écrivain Gers">
 <meta name="author" content="Roy Van Mil">
 <link rel="canonical" href="https://royvanmil.fr/cette-maison.html">
-
-<!-- Open Graph (partage Facebook / Instagram) -->
 <meta property="og:type" content="book">
 <meta property="og:title" content="Cette maison, elle vaut vraiment le prix ? — Roy Van Mil">
 <meta property="og:description" content="Le guide pratique pour visiter et acheter une maison en toute confiance. Un œil d'expert pour vérifier les détails techniques avant de signer.">
@@ -17,531 +15,147 @@
 <meta property="og:url" content="https://royvanmil.fr/cette-maison.html">
 <meta property="og:locale" content="fr_FR">
 <meta name="twitter:card" content="summary_large_image">
-
-<!-- Données structurées : livre -->
 <script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "Book",
-  "name": "Cette maison, elle vaut vraiment le prix ?",
-  "genre": "Guide pratique",
-  "inLanguage": "fr",
-  "url": "https://royvanmil.fr/cette-maison.html",
-  "image": "https://royvanmil.fr/img/couv-cette-maison.jpg",
-  "author": {
-    "@type": "Person",
-    "name": "Roy Van Mil",
-    "url": "https://royvanmil.fr/"
-  }
-}
+{"@context":"https://schema.org","@type":"Book","name":"Cette maison, elle vaut vraiment le prix ?","genre":"Guide pratique","inLanguage":"fr","url":"https://royvanmil.fr/cette-maison.html","image":"https://royvanmil.fr/img/couv-cette-maison.jpg","author":{"@type":"Person","name":"Roy Van Mil","url":"https://royvanmil.fr/"}}
 </script>
-
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,500&family=EB+Garamond:ital,wght@0,400;0,500;1,400;1,500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/site.css">
 <style>
-  :root{
-    /* Palette claire (même que l'index) : noms gardés pour ne rien casser */
-    --noir:#f3f7f9;          /* fond de page */
-    --bois-fonce:#e3edf1;
-    --bois:#d9e4ea;
-    --laiton:#2e6e73;        /* accent pétrole */
-    --laiton-clair:#1c4f53;  /* accent pétrole foncé (textes) */
-    --creme:#14212e;         /* texte principal */
-    --creme-doux:#2b3c4d;    /* texte secondaire */
-    --amazon:#e0952a;
-  }
-  *{margin:0;padding:0;box-sizing:border-box}
-  html{scroll-behavior:smooth}
-  body{
-    font-family:'EB Garamond',Georgia,serif;
-    background:radial-gradient(ellipse at 15% 0%, rgba(120,170,205,.14) 0%, transparent 45%), radial-gradient(ellipse at 90% 10%, rgba(110,170,160,.10) 0%, transparent 40%), var(--noir);
-    color:var(--creme);
-    min-height:100vh;
-  }
-  body::before{
-    content:"";position:fixed;inset:0;
-    background:none;
-    pointer-events:none;z-index:0;
-  }
-  .wrap{position:relative;z-index:2;max-width:1000px;margin:0 auto;padding:1.5rem 1.2rem 4rem}
-
-  /* retour */
-  .retour{
-    display:inline-flex;align-items:center;gap:.4rem;
-    color:var(--laiton-clair);text-decoration:none;
-    font-family:'Cormorant Garamond',serif;letter-spacing:.08em;
-    text-transform:uppercase;font-size:.85rem;
-    margin-bottom:2rem;opacity:.85;transition:opacity .2s;
-  }
-  .retour:hover{opacity:1}
-
-  /* ---- sélecteur de langue ---- */
-  .langues{
-    position:absolute;top:1.1rem;right:1.2rem;z-index:6;
-    display:flex;gap:.35rem;
-    font-family:'Cormorant Garamond',serif;
-  }
-  .langues button{
-    background:#fff;
-    color:var(--creme-doux);
-    border:1px solid var(--bois);
-    border-radius:999px;
-    padding:.32rem .62rem;
-    font-family:inherit;font-size:.92rem;font-weight:600;
-    letter-spacing:.08em;cursor:pointer;
-    transition:all .2s;
-  }
-  .langues button:hover{color:var(--laiton-clair);border-color:var(--laiton)}
-  .langues button.actif{
-    background:var(--laiton);
-    color:#fff;border-color:var(--laiton);
-  }
-  .mention-fr{
-    display:none;margin-top:1.2rem;padding:.6rem .9rem;
-    border:1px solid var(--bois);border-radius:10px;
-    background:#fff;
-    font-style:italic;color:var(--laiton-clair);font-size:1rem;
-  }
-  @media (max-width:480px){
-    .langues{top:.7rem;right:.7rem}
-    .langues button{padding:.28rem .5rem;font-size:.82rem}
-  }
-
-  .livre-page{
-    display:grid;
-    grid-template-columns:minmax(220px,320px) 1fr;
-    gap:clamp(1.5rem,5vw,3.5rem);
-    align-items:start;
-  }
-  .couverture{
-    width:100%;border-radius:4px;
-    box-shadow:0 24px 50px -14px rgba(25,45,65,.35), 0 0 0 1px rgba(25,45,65,.06);
-  }
-
-  .infos h1{
-    font-family:'Cormorant Garamond',serif;
-    font-weight:700;
-    font-size:clamp(2rem,5vw,3rem);
-    line-height:1.05;
-    color:var(--creme);
-    margin-bottom:.4rem;
-  }
-  .auteur{
-    font-style:italic;color:var(--laiton-clair);
-    font-size:1.15rem;margin-bottom:1.6rem;
-  }
-  .filet{height:1px;background:linear-gradient(90deg,var(--laiton),transparent);margin:1.4rem 0}
-  .infos p{font-weight:500;font-size:1.08rem;line-height:1.7;color:var(--creme-doux);margin-bottom:1rem}
-
-  .liste-verif{list-style:none;margin:1.2rem 0}
-  .liste-verif li{
-    position:relative;padding-left:1.7rem;margin-bottom:.6rem;
-    font-size:1.05rem;color:var(--creme);
-  }
-  .liste-verif li::before{
-    content:"✓";position:absolute;left:0;color:var(--laiton);font-weight:700;
-  }
-
-  .boutons{display:flex;flex-wrap:wrap;gap:1rem;margin-top:2rem}
-  .btn{
-    display:inline-flex;align-items:center;gap:.6rem;
-    padding:.9rem 1.6rem;border-radius:6px;
-    font-family:'Cormorant Garamond',serif;font-weight:600;
-    font-size:1.15rem;letter-spacing:.03em;
-    text-decoration:none;cursor:pointer;border:none;
-    transition:transform .2s, box-shadow .2s;
-  }
-  .btn-amazon{
-    background:linear-gradient(180deg,#f0a838,var(--amazon));
-    color:#2a1c08;box-shadow:0 8px 20px -6px rgba(224,149,42,.6);
-  }
-  .btn-amazon:hover{transform:translateY(-3px);box-shadow:0 12px 26px -6px rgba(224,149,42,.75)}
-
-  /* Bouton Acheter : blanc, contour rouge vif, gros et lisible */
-  .btn-acheter{
-    color:#d40000;background:#fff;
-    font-size:1.45rem;font-weight:700;letter-spacing:.05em;
-    padding:1.2rem 2.5rem;border-radius:9px;
-    border:3px solid #d40000;box-sizing:border-box;
-    box-shadow:0 8px 22px -6px rgba(25,45,65,.25);
-  }
-  .btn-acheter:hover{transform:translateY(-3px);box-shadow:0 14px 30px -6px rgba(212,0,0,.5)}
-  /* liseré jaune "snake" : une lueur qui longe le contour en 3s, en continu */
-  .btn-acheter-wrap{position:relative;display:inline-flex}
-  .btn-acheter-wrap::before{
-    content:"";position:absolute;inset:0;z-index:2;pointer-events:none;
-    offset-path:inset(0 round 9px);offset-distance:0%;
-    width:26px;height:26px;margin:-13px;border-radius:50%;
-    background:radial-gradient(circle,#fff2b0 0%,#ffd24d 45%,transparent 72%);
-    animation:snake 3s linear infinite;
-  }
-  @keyframes snake{to{offset-distance:100%}}
-  @media (prefers-reduced-motion:reduce){
-    .btn-acheter-wrap::before{animation:none;opacity:0}
-  }
-
-  @media (max-width:640px){
-    .livre-page{grid-template-columns:1fr;justify-items:center;text-align:center}
-    .couverture{max-width:260px}
-    .liste-verif{text-align:left;display:inline-block}
-    .boutons{justify-content:center}
-    .filet{width:60%;margin-left:auto;margin-right:auto}
-  }
-
-  /* ---- galerie aperçu ---- */
-  .galerie-titre{
-    font-family:'Cormorant Garamond',serif;
-    font-weight:600;font-size:clamp(1.6rem,4vw,2.2rem);
-    color:var(--laiton-clair);text-align:center;
-    margin:4rem 0 .5rem;
-  }
-  .galerie-soustitre{
-    text-align:center;font-style:italic;color:var(--creme-doux);
-    margin-bottom:2rem;
-  }
-  .galerie{
-    display:grid;
-    grid-template-columns:repeat(auto-fit,minmax(240px,1fr));
-    gap:1.4rem;
-  }
-  .vignette{
-    position:relative;cursor:pointer;border-radius:6px;overflow:hidden;
-    box-shadow:0 12px 30px -12px rgba(25,45,65,.28), 0 0 0 1px rgba(25,45,65,.06);
-    background:#fff;
-    transition:transform .25s, box-shadow .25s;
-  }
-  .vignette img{display:block;width:100%;height:auto}
-  .vignette:hover{transform:translateY(-5px);box-shadow:0 18px 38px -12px rgba(25,45,65,.38)}
-  .vignette .loupe{
-    position:absolute;bottom:.7rem;right:.7rem;
-    background:rgba(34,54,74,.85);color:#fff;
-    width:2.2rem;height:2.2rem;border-radius:50%;
-    display:flex;align-items:center;justify-content:center;
-    font-size:1.05rem;opacity:0;transition:opacity .25s;
-  }
-  .vignette:hover .loupe{opacity:1}
-  .vignette-legende{
-    text-align:center;font-size:.9rem;color:var(--creme-doux);
-    margin-top:.5rem;font-style:italic;
-  }
-
-  /* ---- lightbox plein écran ---- */
-  .lightbox{
-    position:fixed;inset:0;z-index:100;
-    background:rgba(20,34,48,.94);
-    display:none;align-items:center;justify-content:center;
-    padding:2rem;cursor:zoom-out;
-  }
-  .lightbox.actif{display:flex}
-  .lightbox img{
-    max-width:96vw;max-height:92vh;
-    border-radius:4px;box-shadow:0 0 60px rgba(0,0,0,.5);
-  }
-  .lightbox-fermer{
-    position:absolute;top:1.2rem;right:1.6rem;
-    color:#fff;font-size:2.4rem;line-height:1;
-    background:none;border:none;cursor:pointer;
-    font-family:'Cormorant Garamond',serif;
-  }
-
-  /* ---- popup "Acheter ce livre" (après 5 s) ---- */
-  .pop-fond{
-    position:fixed;inset:0;z-index:90;
-    background:rgba(34,54,74,.35);
-    display:flex;align-items:center;justify-content:center;padding:1.2rem;
-    opacity:0;pointer-events:none;transition:opacity .35s;
-  }
-  .pop-fond.visible{opacity:1;pointer-events:auto}
-  .pop{
-    position:relative;background:#fff;border-radius:22px;
-    width:min(420px,100%);padding:2rem 1.8rem 1.8rem;text-align:center;
-    box-shadow:0 30px 70px -20px rgba(25,45,65,.45);
-    transform:translateY(14px);transition:transform .35s;
-  }
-  .pop-fond.visible .pop{transform:none}
-  .pop img{width:120px;margin:0 auto 1.1rem;border-radius:3px;box-shadow:0 14px 30px -10px rgba(25,45,65,.4)}
-  .pop h2{font-family:'Cormorant Garamond',serif;font-size:1.7rem;line-height:1.1;color:var(--creme);margin-bottom:.5rem}
-  .pop p{color:var(--creme-doux);font-size:1.05rem;line-height:1.5;margin-bottom:1.3rem}
-  .pop .btn-acheter{font-size:1.25rem;padding:1rem 2rem}
-  .pop-fermer{
-    position:absolute;top:.7rem;right:.9rem;
-    background:none;border:0;cursor:pointer;
-    font-size:1.7rem;line-height:1;color:var(--creme-doux);
-  }
-  .pop-fermer:hover{color:var(--creme)}
-  .pop-plus-tard{
-    display:block;margin:1rem auto 0;background:none;border:0;cursor:pointer;
-    font-family:inherit;font-size:.98rem;font-style:italic;color:var(--creme-doux);
-    text-decoration:underline;text-underline-offset:3px;
-  }
-  @media (prefers-reduced-motion:reduce){.pop-fond,.pop{transition:none}}
+.points{list-style:none;border-top:1px solid var(--line)}
+.points li{display:flex;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);font-family:"Playfair Display",Georgia,serif;font-size:1.15rem;color:var(--ink)}
+.points svg{flex:none;width:22px;height:22px;stroke:var(--red);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.atouts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.galerie .cadre{aspect-ratio:3/4}
 </style>
 </head>
-<body>
+<body data-page="livre" data-compte="livre1-maison">
+
+<header id="entete"></header>
+
+<main>
+
+<section style="padding-top:30px">
   <div class="wrap">
-    <div class="langues" role="group" aria-label="Choix de la langue">
-      <button data-lang="fr" onclick="setLang('fr')">FR</button>
-      <button data-lang="en" onclick="setLang('en')">EN</button>
-      <button data-lang="nl" onclick="setLang('nl')">NL</button>
-    </div>
-    <a class="retour" href="index.html" data-i18n="retour">← Retour à la bibliothèque</a>
-
-    <div class="livre-page">
-      <img class="couverture" src="img/couv-cette-maison.jpg" alt="Cette maison, elle vaut vraiment le prix ?">
-
-      <div class="infos">
-        <h1>Cette maison, elle vaut vraiment le prix ?</h1>
-        <div class="auteur">Roy VAN MIL</div>
-
-        <p data-i18n="p1">Le guide pratique pour visiter et acheter une maison en toute confiance. Un œil d'expert pour vous aider à vérifier les détails techniques avant de signer.</p>
-
-        <p data-i18n="p2">Vous vous projetez déjà dans votre futur logement, mais vous ne savez pas comment vérifier les installations essentielles ? Ce guide vous donne un vrai regard d'expert pendant votre visite — sans avoir besoin d'être du métier.</p>
-
-        <div class="filet"></div>
-
-        <p data-i18n="p3">Avec des illustrations simples, des fiches claires et des conseils de terrain, vous avancez pas à pas et contrôlez les points clés :</p>
-
-        <ul class="liste-verif">
-          <li data-i18n="li1">Électricité &amp; tableau électrique</li>
-          <li data-i18n="li2">Plomberie &amp; évacuations</li>
-          <li data-i18n="li3">Chauffage &amp; chauffe-eau</li>
-          <li data-i18n="li4">Climatisation &amp; VMC</li>
-          <li data-i18n="li5">Humidité, ventilation &amp; signaux d'alarme</li>
-        </ul>
-
-        <p data-i18n="p4">Checklists visuelles · Points clés · Conseils de base — 15 ans d'expérience sur le terrain à votre service.</p>
-
-        <div class="boutons">
-          <span class="btn-acheter-wrap"><a class="btn btn-acheter" href="https://amzn.eu/d/08jvr7MH" target="_blank" rel="noopener" onclick="compte('clic-amazon')" data-i18n="btn-amazon">ACHETER ce LIVRE</a></span>
+    <div class="panneau heros">
+      <div>
+        <div class="kicker" data-i18n="kicker">Livre technique</div>
+        <h1 style="font-size:clamp(2.2rem,4.6vw,3.7rem)">Cette maison, <em>elle vaut vraiment le prix&nbsp;?</em></h1>
+        <p class="chapo" data-i18n="p1">Le guide pratique pour visiter et acheter une maison en toute confiance. Un œil d'expert pour vous aider à vérifier les détails techniques avant de signer.</p>
+        <div class="puces">
+          <span class="puce" data-i18n="puce1">Fiches illustrées</span>
+          <span class="puce" data-i18n="puce2">15 ans de terrain</span>
+          <span class="puce" data-i18n="puce3">Livre en français</span>
         </div>
-
-<!-- Gros bouton Avis des lecteurs -->
-  <div style="text-align:center;margin:2rem auto 1rem;">
-    <a href="temoignages.html" class="gros-avis" aria-label="Lire les avis des lecteurs">
-      ⭐ Les AVIS des Lecteurs
-      <span class="gros-avis-note" id="gros-avis-note"></span>
-    </a>
-  </div>
-  <style>
-    .gros-avis{display:inline-flex;align-items:center;gap:.7rem;padding:1.25rem 2.8rem;border-radius:14px;text-decoration:none;font-family:'Cormorant Garamond','EB Garamond',Georgia,serif;font-weight:700;font-size:1.7rem;letter-spacing:.03em;color:#2b1d10;background:linear-gradient(180deg,#f2b544 0%,#dfa02a 100%);border:1px solid #f0c86f;box-shadow:0 12px 30px rgba(242,181,68,.38),inset 0 1px 0 rgba(255,255,255,.35);transition:transform .2s,box-shadow .2s;}
-    .gros-avis:hover{transform:scale(1.05);box-shadow:0 16px 38px rgba(242,181,68,.48),inset 0 1px 0 rgba(255,255,255,.4);}
-    .gros-avis-note{font-size:1.15rem;font-weight:600;opacity:.85;}
-    .gros-avis-note:empty{display:none;}
-    @media(max-width:600px){.gros-avis{font-size:1.3rem;padding:1rem 1.9rem;}}
-  </style>
-  <script>
-    fetch("https://compteurs.royvanmil86.workers.dev/avis-publics").then(function(r){return r.json();}).then(function(avis){if(!avis||avis.length===0)return;var moy=(avis.reduce(function(t,e){return t+(e.note||0);},0)/avis.length).toFixed(1);var el=document.getElementById("gros-avis-note");if(el)el.textContent="— "+moy+"/5";}).catch(function(){});
-  </script>
-
-
-        <p class="mention-fr" data-i18n="mention-fr"></p>
+        <div class="btns">
+          <a class="btn rouge" href="https://amzn.eu/d/08jvr7MH" target="_blank" rel="noopener" onclick="compte('clic-amazon')" data-i18n="commander">Commander sur Amazon →</a>
+          <a class="btn" href="#apercu" data-i18n="apercu">Voir l'intérieur</a>
+        </div>
+      </div>
+      <div class="couv-ronde">
+        <img src="img/couv-cette-maison.jpg" alt="Couverture Cette maison, elle vaut vraiment le prix ?">
       </div>
     </div>
+  </div>
+</section>
 
-    <h2 class="galerie-titre" data-i18n="gal-titre">Un aperçu de l'intérieur</h2>
-    <p class="galerie-soustitre" data-i18n="gal-sous">Des fiches illustrées, claires et pratiques. Cliquez pour agrandir.</p>
-
-    <div class="galerie">
-      <figure style="margin:0">
-        <div class="vignette" onclick="ouvrir('img/couv-cette-maison.jpg')">
-          <img src="img/couv-cette-maison.jpg" alt="Couverture avant" loading="lazy">
-          <span class="loupe">⤢</span>
+<section>
+  <div class="wrap">
+    <div class="deux-cols">
+      <div class="texte-livre">
+        <div class="kicker" data-i18n="kLivre">Le livre</div>
+        <p class="citation" data-i18n="p2court">Vous vous projetez déjà dans votre futur logement ?</p>
+        <p data-i18n="p2">Vous vous projetez déjà dans votre futur logement, mais vous ne savez pas comment vérifier les installations essentielles ? Ce guide vous donne un vrai regard d'expert pendant votre visite — sans avoir besoin d'être du métier.</p>
+        <p data-i18n="p3">Avec des illustrations simples, des fiches claires et des conseils de terrain, vous avancez pas à pas et contrôlez les points clés.</p>
+        <div class="atouts">
+          <span class="puce" data-i18n="a1">Checklists visuelles</span>
+          <span class="puce" data-i18n="a2">Points clés</span>
+          <span class="puce" data-i18n="a3">Conseils de base</span>
         </div>
-        <figcaption class="vignette-legende" data-i18n="leg-couv">La couverture</figcaption>
-      </figure>
-
-      <figure style="margin:0">
-        <div class="vignette" onclick="ouvrir('img/couv-cette-maison-arriere.jpg')">
-          <img src="img/couv-cette-maison-arriere.jpg" alt="Quatrième de couverture" loading="lazy">
-          <span class="loupe">⤢</span>
-        </div>
-        <figcaption class="vignette-legende" data-i18n="leg-quatre">La quatrième de couverture</figcaption>
-      </figure>
-
-      <figure style="margin:0">
-        <div class="vignette" onclick="ouvrir('img/cm-fiche-circuits.png')">
-          <img src="img/cm-fiche-circuits.png" alt="Fiche : les circuits électriques" loading="lazy">
-          <span class="loupe">⤢</span>
-        </div>
-        <figcaption class="vignette-legende" data-i18n="leg-circuits">Les circuits électriques</figcaption>
-      </figure>
-
-      <figure style="margin:0">
-        <div class="vignette" onclick="ouvrir('img/cm-fiche-ventilations.png')">
-          <img src="img/cm-fiche-ventilations.png" alt="Fiche : les ventilations et l'équilibre des pressions" loading="lazy">
-          <span class="loupe">⤢</span>
-        </div>
-        <figcaption class="vignette-legende" data-i18n="leg-vent">Ventilations &amp; pressions</figcaption>
-      </figure>
-
-      <figure style="margin:0">
-        <div class="vignette" onclick="ouvrir('img/cm-fiche-hygrometrie.png')">
-          <img src="img/cm-fiche-hygrometrie.png" alt="Fiche : l'hygrométrie dans une maison" loading="lazy">
-          <span class="loupe">⤢</span>
-        </div>
-        <figcaption class="vignette-legende" data-i18n="leg-hygro">L'hygrométrie</figcaption>
-      </figure>
+        <p class="mention" data-i18n="mention"></p>
+      </div>
+      <div>
+        <div class="kicker" data-i18n="kPoints">Ce que vous vérifiez</div>
+        <ul class="points">
+          <li><svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg><span data-i18n="li1">Électricité &amp; tableau électrique</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M12 3s6 7 6 11a6 6 0 0 1-12 0c0-4 6-11 6-11z"/></svg><span data-i18n="li2">Plomberie &amp; évacuations</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M12 22c4 0 6-3 6-6 0-4-3-6-4-9-1 2-2 3-3 3 0-2-1-5-3-7 0 4-2 6-2 10 0 5 3 9 6 9z"/></svg><span data-i18n="li3">Chauffage &amp; chauffe-eau</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M12 2v20M4 6l16 12M20 6 4 18"/></svg><span data-i18n="li4">Climatisation &amp; VMC</span></li>
+          <li><svg viewBox="0 0 24 24"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg><span data-i18n="li5">Humidité, ventilation &amp; signaux d'alarme</span></li>
+        </ul>
+      </div>
     </div>
   </div>
+</section>
 
-  <!-- Popup "Acheter ce livre" : s'ouvre 5 s après chaque chargement -->
-  <div class="pop-fond" id="pop-achat" role="dialog" aria-modal="true" aria-labelledby="pop-titre" aria-hidden="true">
-    <div class="pop">
-      <button class="pop-fermer" type="button" onclick="fermerPop()" aria-label="Fermer">×</button>
-      <img src="img/couv-cette-maison.jpg" alt="">
-      <h2 id="pop-titre" data-i18n="pop-titre">Vous visitez une maison bientôt ?</h2>
-      <p data-i18n="pop-texte">Emportez un œil d'expert avec vous : tout ce qu'il faut vérifier avant de signer.</p>
-      <a class="btn btn-acheter" href="https://amzn.eu/d/08jvr7MH" target="_blank" rel="noopener" onclick="compte('clic-amazon');fermerPop()" data-i18n="btn-amazon">ACHETER ce LIVRE</a>
-      <button class="pop-plus-tard" type="button" onclick="fermerPop()" data-i18n="pop-tard">Plus tard</button>
+<section id="apercu" class="serre">
+  <div class="wrap">
+    <h2 class="titre" data-i18n="tGalerie">Un aperçu <em>de l'intérieur</em></h2>
+    <div class="galerie" id="galerie"></div>
+  </div>
+</section>
+
+<section class="serre" style="padding-bottom:0">
+  <div class="wrap">
+    <div class="bandeau">
+      <div>
+        <div class="kicker" data-i18n="bKicker">Vous visitez une maison bientôt ?</div>
+        <h2 data-i18n="bTitre">Emportez un œil <em>d'expert</em></h2>
+      </div>
+      <div class="btns">
+        <a class="btn blanc" href="https://amzn.eu/d/08jvr7MH" target="_blank" rel="noopener" onclick="compte('clic-amazon')" data-i18n="commander">Commander sur Amazon →</a>
+      </div>
     </div>
   </div>
+</section>
 
-  <div class="lightbox" id="lightbox" onclick="fermer()">
-    <button class="lightbox-fermer" onclick="fermer()" aria-label="Fermer">✕</button>
-    <img id="lightbox-img" src="" alt="">
-  </div>
+</main>
 
-  <script>
-    /* ---- traductions ---- */
-    var I18N = {
-      fr:{
-        retour:"← Retour à la bibliothèque",
-        p1:"Le guide pratique pour visiter et acheter une maison en toute confiance. Un œil d'expert pour vous aider à vérifier les détails techniques avant de signer.",
-        p2:"Vous vous projetez déjà dans votre futur logement, mais vous ne savez pas comment vérifier les installations essentielles ? Ce guide vous donne un vrai regard d'expert pendant votre visite — sans avoir besoin d'être du métier.",
-        p3:"Avec des illustrations simples, des fiches claires et des conseils de terrain, vous avancez pas à pas et contrôlez les points clés :",
-        li1:"Électricité & tableau électrique",
-        li2:"Plomberie & évacuations",
-        li3:"Chauffage & chauffe-eau",
-        li4:"Climatisation & VMC",
-        li5:"Humidité, ventilation & signaux d'alarme",
-        p4:"Checklists visuelles · Points clés · Conseils de base — 15 ans d'expérience sur le terrain à votre service.",
-        "btn-amazon":"ACHETER ce LIVRE",
-        "mention-fr":"",
-        "pop-titre":"Vous visitez une maison bientôt ?",
-        "pop-texte":"Emportez un œil d'expert avec vous : tout ce qu'il faut vérifier avant de signer.",
-        "pop-tard":"Plus tard",
-        "gal-titre":"Un aperçu de l'intérieur",
-        "gal-sous":"Des fiches illustrées, claires et pratiques. Cliquez pour agrandir.",
-        "leg-couv":"La couverture",
-        "leg-quatre":"La quatrième de couverture",
-        "leg-circuits":"Les circuits électriques",
-        "leg-vent":"Ventilations & pressions",
-        "leg-hygro":"L'hygrométrie"
-      },
-      en:{
-        retour:"← Back to the library",
-        p1:"The practical guide to visiting and buying a house with confidence. An expert eye to help you check the technical details before you sign.",
-        p2:"You can already picture yourself in your future home, but you don't know how to check the essential systems? This guide gives you a real expert's eye during your visit — without needing to be a professional.",
-        p3:"With simple illustrations, clear fact sheets and field advice, you move forward step by step and check the key points:",
-        li1:"Electricity & fuse box",
-        li2:"Plumbing & drainage",
-        li3:"Heating & water heater",
-        li4:"Air conditioning & ventilation (VMC)",
-        li5:"Damp, ventilation & warning signs",
-        p4:"Visual checklists · Key points · Basic advice — 15 years of field experience at your service.",
-        "btn-amazon":"BUY this BOOK",
-        "mention-fr":"This book is available in French only.",
-        "pop-titre":"Visiting a house soon?",
-        "pop-texte":"Take an expert's eye with you: everything to check before you sign. (Book in French)",
-        "pop-tard":"Maybe later",
-        "gal-titre":"A look inside",
-        "gal-sous":"Illustrated, clear and practical fact sheets. Click to enlarge.",
-        "leg-couv":"The cover",
-        "leg-quatre":"The back cover",
-        "leg-circuits":"The electrical circuits",
-        "leg-vent":"Ventilation & pressures",
-        "leg-hygro":"Humidity"
-      },
-      nl:{
-        retour:"← Terug naar de bibliotheek",
-        p1:"De praktische gids om met vertrouwen een huis te bezichtigen en te kopen. Een deskundige blik om je te helpen de technische details te controleren voordat je tekent.",
-        p2:"Je ziet jezelf al in je toekomstige woning, maar weet je niet hoe je de essentiële installaties moet controleren? Deze gids geeft je een echte deskundige blik tijdens je bezichtiging — zonder dat je vakman hoeft te zijn.",
-        p3:"Met eenvoudige illustraties, heldere fiches en praktijkadvies ga je stap voor stap vooruit en controleer je de belangrijkste punten:",
-        li1:"Elektriciteit & meterkast",
-        li2:"Loodgieterij & afvoer",
-        li3:"Verwarming & boiler",
-        li4:"Airconditioning & ventilatie (VMC)",
-        li5:"Vocht, ventilatie & waarschuwingssignalen",
-        p4:"Visuele checklists · Kernpunten · Basisadvies — 15 jaar praktijkervaring tot je dienst.",
-        "btn-amazon":"KOOP dit BOEK",
-        "mention-fr":"Dit boek is alleen in het Frans verkrijgbaar.",
-        "pop-titre":"Binnenkort een huis bezichtigen?",
-        "pop-texte":"Neem een deskundige blik mee: alles wat je moet controleren voordat je tekent. (Boek in het Frans)",
-        "pop-tard":"Later",
-        "gal-titre":"Een kijkje binnenin",
-        "gal-sous":"Geïllustreerde, heldere en praktische fiches. Klik om te vergroten.",
-        "leg-couv":"De cover",
-        "leg-quatre":"De achterkant",
-        "leg-circuits":"De elektrische circuits",
-        "leg-vent":"Ventilatie & drukverschillen",
-        "leg-hygro":"Luchtvochtigheid"
-      }
-    };
+<footer id="pied"></footer>
 
-    function setLang(lang){
-      var dict = I18N[lang] || I18N.fr;
-      document.querySelectorAll('[data-i18n]').forEach(function(el){
-        var key = el.getAttribute('data-i18n');
-        if(dict[key] !== undefined) el.textContent = dict[key];
-      });
-      document.documentElement.lang = lang;
-      document.querySelectorAll('.langues button').forEach(function(b){
-        b.classList.toggle('actif', b.getAttribute('data-lang') === lang);
-      });
-      // afficher la mention seulement en EN et NL
-      var m = document.querySelector('.mention-fr');
-      if(m){ m.style.display = (lang === 'fr') ? 'none' : 'block'; }
-      try{ localStorage.setItem('rvm-lang', lang); localStorage.setItem('royvanmil-lang', lang); }catch(e){}
-    }
+<script>
+var IMAGES = [
+  ["img/couv-cette-maison.jpg","leg-couv","La couverture"],
+  ["img/couv-cette-maison-arriere.jpg","leg-quatre","La quatrième de couverture"],
+  ["img/cm-fiche-circuits.png","leg-circuits","Les circuits électriques"],
+  ["img/cm-fiche-ventilations.png","leg-vent","Ventilations & pressions"],
+  ["img/cm-fiche-hygrometrie.png","leg-hygro","L'hygrométrie"]
+];
+document.getElementById("galerie").innerHTML = IMAGES.map(function(i){
+  return '<figure data-agrandir="'+i[0]+'" data-alt="'+i[2]+'"><div class="cadre"><img src="'+i[0]+'" alt="'+i[2]+'" loading="lazy"></div><figcaption data-i18n="'+i[1]+'">'+i[2]+'</figcaption></figure>';
+}).join("");
 
-    (function(){
-      var saved = 'fr';
-      try{
-        saved = localStorage.getItem('royvanmil-lang') || localStorage.getItem('rvm-lang');
-        if(!saved){
-          var l = (navigator.language || 'fr').toLowerCase();
-          saved = l.indexOf('nl') === 0 ? 'nl' : (l.indexOf('en') === 0 ? 'en' : 'fr');
-        }
-      }catch(e){ saved = 'fr'; }
-      setLang(saved);
-    })();
-  </script>
-
-  <script>
-    function ouvrir(src){
-      var lb=document.getElementById('lightbox');
-      document.getElementById('lightbox-img').src=src;
-      lb.classList.add('actif');
-      document.body.style.overflow='hidden';
-    }
-    function fermer(){
-      document.getElementById('lightbox').classList.remove('actif');
-      document.body.style.overflow='';
-    }
-    document.addEventListener('keydown',function(e){if(e.key==='Escape'){fermer();fermerPop();}});
-
-    /* ---- popup "Acheter ce livre" ---- */
-    var pop = document.getElementById('pop-achat');
-    function ouvrirPop(){
-      // pas par-dessus la lightbox
-      if(document.getElementById('lightbox').classList.contains('actif')) return;
-      pop.classList.add('visible');pop.setAttribute('aria-hidden','false');
-      pop.querySelector('.btn-acheter').focus();
-    }
-    function fermerPop(){pop.classList.remove('visible');pop.setAttribute('aria-hidden','true');}
-    pop.addEventListener('click',function(e){if(e.target===pop)fermerPop();});
-    // s'ouvre 5 s après chaque chargement (F5 compris), dans la langue de la page
-    setTimeout(ouvrirPop,5000);
-
-    var API = "https://compteurs.royvanmil86.workers.dev";
-    function compte(cle){
-      try{ fetch(API + "/compte?c=" + cle, {mode:"cors", keepalive:true}); }catch(e){}
-    }
-    compte("livre1-maison");
-  </script>
-
-  <script src="avis-bouton.js" defer></script>
-<script src="/app-retour.js" defer></script>
+window.TEXTES = {
+  fr:{ kicker:"Livre technique", p1:"Le guide pratique pour visiter et acheter une maison en toute confiance. Un œil d'expert pour vous aider à vérifier les détails techniques avant de signer.",
+       puce1:"Fiches illustrées", puce2:"15 ans de terrain", puce3:"Livre en français", commander:"Commander sur Amazon →", apercu:"Voir l'intérieur",
+       kLivre:"Le livre", p2court:"Vous vous projetez déjà dans votre futur logement ?",
+       p2:"Vous vous projetez déjà dans votre futur logement, mais vous ne savez pas comment vérifier les installations essentielles ? Ce guide vous donne un vrai regard d'expert pendant votre visite — sans avoir besoin d'être du métier.",
+       p3:"Avec des illustrations simples, des fiches claires et des conseils de terrain, vous avancez pas à pas et contrôlez les points clés.",
+       a1:"Checklists visuelles", a2:"Points clés", a3:"Conseils de base", mention:"", kPoints:"Ce que vous vérifiez",
+       li1:"Électricité &amp; tableau électrique", li2:"Plomberie &amp; évacuations", li3:"Chauffage &amp; chauffe-eau", li4:"Climatisation &amp; VMC", li5:"Humidité, ventilation &amp; signaux d'alarme",
+       tGalerie:"Un aperçu <em>de l'intérieur</em>", "leg-couv":"La couverture", "leg-quatre":"La quatrième de couverture", "leg-circuits":"Les circuits électriques", "leg-vent":"Ventilations &amp; pressions", "leg-hygro":"L'hygrométrie",
+       bKicker:"Vous visitez une maison bientôt ?", bTitre:"Emportez un œil <em>d'expert</em>" },
+  en:{ kicker:"Practical book", p1:"The practical guide to visiting and buying a house with confidence. An expert eye to help you check the technical details before you sign.",
+       puce1:"Illustrated sheets", puce2:"15 years in the field", puce3:"Book in French", commander:"Order on Amazon →", apercu:"Look inside",
+       kLivre:"The book", p2court:"Already picturing yourself in your future home?",
+       p2:"You can already picture yourself in your future home, but you don't know how to check the essential systems? This guide gives you a real expert's eye during your visit — without needing to be a professional.",
+       p3:"With simple illustrations, clear fact sheets and field advice, you move forward step by step and check the key points.",
+       a1:"Visual checklists", a2:"Key points", a3:"Basic advice", mention:"This book is available in French only.", kPoints:"What you check",
+       li1:"Electricity &amp; fuse box", li2:"Plumbing &amp; drainage", li3:"Heating &amp; water heater", li4:"Air conditioning &amp; ventilation (VMC)", li5:"Damp, ventilation &amp; warning signs",
+       tGalerie:"A look <em>inside</em>", "leg-couv":"The cover", "leg-quatre":"The back cover", "leg-circuits":"The electrical circuits", "leg-vent":"Ventilation &amp; pressures", "leg-hygro":"Humidity",
+       bKicker:"Visiting a house soon?", bTitre:"Take an <em>expert's eye</em> with you" },
+  nl:{ kicker:"Praktisch boek", p1:"De praktische gids om met vertrouwen een huis te bezichtigen en te kopen. Een deskundige blik om je te helpen de technische details te controleren voordat je tekent.",
+       puce1:"Geïllustreerde fiches", puce2:"15 jaar praktijk", puce3:"Boek in het Frans", commander:"Bestellen op Amazon →", apercu:"Kijk binnenin",
+       kLivre:"Het boek", p2court:"Zie je jezelf al in je toekomstige woning?",
+       p2:"Je ziet jezelf al in je toekomstige woning, maar weet je niet hoe je de essentiële installaties moet controleren? Deze gids geeft je een echte deskundige blik tijdens je bezichtiging — zonder dat je vakman hoeft te zijn.",
+       p3:"Met eenvoudige illustraties, heldere fiches en praktijkadvies ga je stap voor stap vooruit en controleer je de belangrijkste punten.",
+       a1:"Visuele checklists", a2:"Kernpunten", a3:"Basisadvies", mention:"Dit boek is alleen in het Frans verkrijgbaar.", kPoints:"Wat je controleert",
+       li1:"Elektriciteit &amp; meterkast", li2:"Loodgieterij &amp; afvoer", li3:"Verwarming &amp; boiler", li4:"Airconditioning &amp; ventilatie (VMC)", li5:"Vocht, ventilatie &amp; waarschuwingssignalen",
+       tGalerie:"Een kijkje <em>binnenin</em>", "leg-couv":"De cover", "leg-quatre":"De achterkant", "leg-circuits":"De elektrische circuits", "leg-vent":"Ventilatie &amp; drukverschillen", "leg-hygro":"Luchtvochtigheid",
+       bKicker:"Binnenkort een huis bezichtigen?", bTitre:"Neem een <em>deskundige blik</em> mee" }
+};
+</script>
+<script src="js/site.js"></script>
 </body>
 </html>
