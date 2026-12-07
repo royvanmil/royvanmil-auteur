@@ -57,7 +57,10 @@ html.splash .ouverture{display:flex}
 .ouverture.fin{opacity:0}
 
 /* En-tête */
-.entete{padding:28px 0 6px;text-align:center}
+.entete{position:relative;padding:28px 0 6px;text-align:center}
+.retour{position:absolute;left:24px;top:30px;font-size:.88rem;font-weight:600;color:var(--ink);border-bottom:1px solid var(--line);padding-bottom:2px}
+.retour:hover{border-color:var(--ink)}
+@media(max-width:520px){.entete{padding-top:52px}.retour{left:16px;top:16px}}
 .entete img{width:min(62vw,260px);margin:0 auto}
 .entete p{font-family:"Playfair Display",serif;font-style:italic;color:var(--txt);margin-top:4px}
 .bande{display:none;background:var(--ink);color:#fff;padding:7px 16px;font-size:.8rem;text-align:center;letter-spacing:.03em}
@@ -188,6 +191,7 @@ details.audios .piste:last-child{border-bottom:0}
 <div class="bande">Bienvenue sur l'application</div>
 
 <header class="entete wrap">
+  <a class="retour" href="../index.html">← Retour au site</a>
   <img src="img/logo.png" alt="Roy Van Mil">
   <p>Des histoires à lire et à écouter</p>
 </header>
