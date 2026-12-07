@@ -130,6 +130,11 @@
       var v = tp[k] !== undefined ? tp[k] : t[k];
       if (v !== undefined) el.innerHTML = v;
     });
+    document.querySelectorAll("[data-i18n-ph]").forEach(function (el) {
+      var k = el.getAttribute("data-i18n-ph");
+      if (tp[k] !== undefined) el.placeholder = tp[k];
+    });
+    if (tp.titrePage) document.title = tp.titrePage;
     document.querySelectorAll("[data-lang]").forEach(function (b) {
       b.classList.toggle("on", b.getAttribute("data-lang") === lang);
     });
@@ -137,6 +142,13 @@
     try { document.dispatchEvent(new CustomEvent("langue", { detail: lang })); } catch (e) {}
   }
   window.choisirLangue = choisirLangue;
+  /* texte de la page dans la langue en cours */
+  window.texte = function (k) {
+    var l = document.documentElement.lang || "fr";
+    var tp = (window.TEXTES && (window.TEXTES[l] || window.TEXTES.fr)) || {};
+    if (tp[k] !== undefined) return tp[k];
+    return (window.TEXTES && window.TEXTES.fr && window.TEXTES.fr[k]) || "";
+  };
   document.querySelectorAll("[data-lang]").forEach(function (b) {
     b.addEventListener("click", function () { choisirLangue(b.getAttribute("data-lang")); });
   });
@@ -194,7 +206,7 @@
   })();
 
   /* ---------- Scripts communs : bouton avis + retour appli ---------- */
-  ["avis-bouton.js", "/app-retour.js"].forEach(function (src) {
+  (page === "avis" ? ["/app-retour.js"] : ["avis-bouton.js", "/app-retour.js"]).forEach(function (src) {
     var s = document.createElement("script"); s.src = src; s.defer = true; document.body.appendChild(s);
   });
 })();

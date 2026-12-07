@@ -170,6 +170,25 @@ section.serre{padding-top:10px}
 @media(max-width:900px){.deux-cols{grid-template-columns:1fr;gap:40px}.galerie{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:560px){.galerie{grid-template-columns:1fr 1fr;gap:14px}.citation{font-size:1.25rem}}
 
+/* ---------- Formulaires ---------- */
+.form{display:grid;gap:20px}
+.champ label,.champ .lab{display:block;font-size:.82rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);margin-bottom:8px}
+.champ input[type=text],.champ input[type=email],.champ input[type=tel],.champ textarea{width:100%;font:inherit;font-size:16px;color:var(--ink);padding:14px 16px;border:1px solid #dcd9d2;border-radius:0;background:#fff;transition:.2s}
+.champ textarea{min-height:170px;resize:vertical}
+.champ input:focus,.champ textarea:focus{outline:none;border-color:var(--ink)}
+.champ.err input,.champ.err textarea,.champ-err{border-color:var(--red)!important}
+.aide{font-size:.82rem;color:#8a8a8a;margin-top:6px}
+.message-form{font-size:.92rem;min-height:1.4em}
+.message-form.err{color:var(--red)}
+.message-form.ok{color:#2c6e49}
+.cases{display:flex;flex-wrap:wrap;gap:10px}
+.case{display:inline-flex;align-items:center;gap:8px;border:1px solid #dcd9d2;padding:9px 14px;cursor:pointer;font-size:.92rem;color:var(--ink);transition:.2s;background:#fff}
+.champ .case{text-transform:none;letter-spacing:0;font-weight:400;margin:0;font-size:.92rem;display:inline-flex}
+.case input{accent-color:var(--red)}
+.case.coche{border-color:var(--ink);background:var(--soft)}
+.carte-form{border:1px solid var(--line);border-radius:14px;padding:44px;background:#fff;box-shadow:0 1px 2px rgba(0,0,0,.04),0 10px 24px -14px rgba(0,0,0,.2)}
+@media(max-width:560px){.carte-form{padding:26px 20px}}
+
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 
 /* ---------- Tablette / téléphone ---------- */
