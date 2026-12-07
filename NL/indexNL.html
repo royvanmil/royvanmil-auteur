@@ -108,6 +108,14 @@
   .auteur a:hover img{transform:scale(1.04)}
   .auteur .knop{margin-top:1rem}
 
+  /* ---- rode bestelknop (zelfde stijl als de Franse site) ---- */
+  .btn-rood{display:inline-flex;align-items:center;gap:.5rem;text-decoration:none;
+    font-family:Inter,system-ui,sans-serif;font-weight:600;font-size:.95rem;letter-spacing:.01em;
+    background:#b3122e;color:#fff;border:1px solid #b3122e;border-radius:0;padding:15px 26px;line-height:1.3;
+    box-shadow:0 10px 24px -12px rgba(179,18,46,.7);transition:background .2s}
+  .btn-rood:hover{background:#951026;border-color:#951026}
+  .knoppen-uit{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:.6rem}
+  .knoppen-uit .knop{margin-top:0}
   footer{text-align:center;padding:1.5rem 0 3rem;color:var(--doux);font-size:.95rem}
   footer a{text-decoration:underline;text-underline-offset:3px}
 
@@ -125,6 +133,7 @@
   }
   @media (prefers-reduced-motion:reduce){*{transition:none!important}}
 </style>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@600&display=swap" rel="stylesheet">
 </head>
 <body>
 
@@ -159,7 +168,10 @@
       <h2 id="t-twee">Een moment, of Twee…</h2>
       <p>16 microverhalen om te lachen, te giechelen, verrast te worden… en soms ook te huilen.</p>
       <p>Nu als gebonden boek, in het Nederlands.</p>
-      <a class="knop" href="tweemoment.html">Ontdek het boek ›</a>
+      <div class="knoppen-uit">
+        <a class="btn-rood" href="https://www.amazon.nl/dp/B0HLHZ67FN" target="_blank" rel="noopener noreferrer" onclick="try{compte('nl-clic-amazon')}catch(e){}">Bestellen op Amazon →</a>
+        <a class="knop" href="tweemoment.html">Ontdek het boek ›</a>
+      </div>
     </div>
   </section>
 
