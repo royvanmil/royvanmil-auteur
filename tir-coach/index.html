@@ -69,6 +69,9 @@
     .slogan::before, .slogan::after { content: ""; height: 1px; width: min(90px, 12vw); background: linear-gradient(90deg, transparent, var(--or)); }
     .slogan::after { transform: scaleX(-1); }
     .gratuit { display: inline-block; color: var(--rouge); border: 2.5px solid var(--rouge); border-radius: 14px; padding: 4px 30px 6px; font-size: clamp(36px, 6vw, 54px); font-weight: 900; letter-spacing: .12em; background: rgba(21,25,31,.55); box-shadow: 0 0 34px -6px rgba(217,35,41,.55), inset 0 0 18px -8px rgba(217,35,41,.6); }
+    .horsligne { max-width: 620px; margin: 6px auto 22px; padding: 18px 22px; border: 2.5px solid var(--or); border-radius: 18px; background: rgba(21,25,31,.7); display: flex; flex-direction: column; gap: 4px; }
+    .horsligne b { color: var(--or); font-size: clamp(24px, 4.4vw, 40px); font-weight: 900; letter-spacing: .06em; line-height: 1.15; }
+    .horsligne span { color: #fff; font-size: clamp(15px, 2vw, 18px); margin-top: 8px; line-height: 1.45; }
     .pastilles { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin: 16px 0 30px; }
     .pastilles span { border: 1.5px solid var(--or); color: var(--or); border-radius: 12px; padding: 7px 20px; font-weight: 800; font-size: clamp(16px, 2.2vw, 21px); letter-spacing: .06em; background: rgba(21,25,31,.55); }
     .appel { color: #fff; font-weight: 800; font-size: clamp(16px, 2vw, 19px); margin: 20px 0 0; line-height: 1.5; }
@@ -208,8 +211,13 @@
         <img class="hero-logo" src="images/logo.svg" alt="Logo Tir Coach : une cible dorée avec sept impacts rouges">
         <h1>TIR COACH</h1>
         <p class="slogan">Le carnet de tir dans ta poche</p>
+        <div class="horsligne">
+          <b>100 % LOCAL</b>
+          <b>AUCUNE CONNEXION INTERNET</b>
+          <span>Un bloc-notes amélioré, avec photos. Rien ne sort de ton téléphone : aucun envoi, aucun compte, aucun serveur.</span>
+        </div>
         <div class="gratuit">GRATUIT</div>
-        <div class="pastilles"><span>SANS PUB</span><span>100 % LOCAL</span></div>
+        <div class="pastilles"><span>SANS PUB</span><span>SANS COMPTE</span><span>HORS LIGNE</span></div>
         <a id="testeurHaut" class="btn btn-or btn-grand" href="testeur.html">&#128101; Devenir testeur</a>
         <p class="appel">Version test en cours : application 100 % gratuite à suivre.</p>
 
@@ -243,8 +251,8 @@
     <section id="confidentialite" style="padding-top:10px">
       <div class="conteneur">
         <div class="local">
-          <div class="local-titre"><span aria-hidden="true">&#128274;</span><h2>100 % local,<br>vraiment</h2></div>
-          <p>Pas de compte, pas de pub, pas de suivi. Tes données et tes photos restent sur ton téléphone, dans le dossier <b>Documents/TirCoach</b>. Aucune de tes données n'est envoyée sur internet. L'appli peut seulement recevoir un petit message de Roy (nouvelle version, demande de testeurs…). <a href="confidentialite.html">Politique de confidentialité</a>.</p>
+          <div class="local-titre"><span aria-hidden="true">&#128274;</span><h2>100 % local,<br>aucune connexion</h2></div>
+          <p>Pas de compte, pas de pub, pas de suivi. Tes données et tes photos restent sur ton téléphone, dans le dossier <b>Documents/TirCoach</b>. L'appli ne se connecte à rien : elle n'a même pas l'autorisation Internet (Android l'affiche dans les autorisations). Aucun envoi, aucun upload, aucune extraction de données. Seul le Play Store la met à jour. <a href="confidentialite.html">Politique de confidentialité</a>.</p>
         </div>
       </div>
     </section>
