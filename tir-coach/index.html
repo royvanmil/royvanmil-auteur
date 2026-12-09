@@ -72,6 +72,8 @@
     .horsligne { max-width: 620px; margin: 6px auto 22px; padding: 18px 22px; border: 2.5px solid var(--or); border-radius: 18px; background: rgba(21,25,31,.7); display: flex; flex-direction: column; gap: 4px; }
     .horsligne b { color: var(--or); font-size: clamp(24px, 4.4vw, 40px); font-weight: 900; letter-spacing: .06em; line-height: 1.15; }
     .horsligne span { color: #fff; font-size: clamp(15px, 2vw, 18px); margin-top: 8px; line-height: 1.45; }
+    .horsligne small { color: var(--gris); font-size: 13px; margin-top: 10px; }
+    .horsligne .savoirplus { align-self: center; margin-top: 10px; color: var(--or); border: 1.5px solid var(--or); border-radius: 999px; padding: 4px 16px; font-size: 14px; font-weight: 700; text-decoration: none; }
     .pastilles { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; margin: 16px 0 30px; }
     .pastilles span { border: 1.5px solid var(--or); color: var(--or); border-radius: 12px; padding: 7px 20px; font-weight: 800; font-size: clamp(16px, 2.2vw, 21px); letter-spacing: .06em; background: rgba(21,25,31,.55); }
     .appel { color: #fff; font-weight: 800; font-size: clamp(16px, 2vw, 19px); margin: 20px 0 0; line-height: 1.5; }
@@ -214,7 +216,10 @@
         <div class="horsligne">
           <b>100 % LOCAL</b>
           <b>AUCUNE DONNÉE EXTRAITE</b>
-          <span>Un bloc-notes amélioré, avec photos. Rien ne sort de ton téléphone : ni données, ni photos, ni cookies, ni suivi. Internet sert seulement au Play Store, pour les mises à jour.</span>
+          <span>Un bloc-notes amélioré, avec photos.</span>
+          <span>Rien ne sort de ton téléphone :<br>ni données, ni photos, ni cookies, ni suivi.</span>
+          <small>Internet sert seulement au Play Store, pour les mises à jour.</small>
+          <a class="savoirplus" href="donnees.html">En savoir plus &rarr;</a>
         </div>
         <div class="gratuit">GRATUIT</div>
         <div class="pastilles"><span>SANS PUB</span><span>SANS COMPTE</span><span>SANS COOKIES</span></div>
@@ -252,7 +257,7 @@
       <div class="conteneur">
         <div class="local">
           <div class="local-titre"><span aria-hidden="true">&#128274;</span><h2>100 % local,<br>aucune donnée extraite</h2></div>
-          <p>Pas de compte, pas de pub, pas de suivi. Tes données et tes photos restent sur ton téléphone, dans le dossier <b>Documents/TirCoach</b>. Rien ne sort de ton téléphone : ni données, ni photos, ni cookies, ni suivi. Aucun envoi, aucun upload, aucune extraction. Internet sert seulement au Play Store, pour les mises à jour. <a href="confidentialite.html">Politique de confidentialité</a>.</p>
+          <p>Pas de compte, pas de pub, pas de suivi. Tes données et tes photos restent sur ton téléphone, dans le dossier <b>Documents/TirCoach</b>. Rien ne sort de ton téléphone : ni données, ni photos, ni cookies, ni suivi. Aucun envoi, aucun upload, aucune extraction. Internet sert seulement au Play Store, pour les mises à jour. <a href="donnees.html">En savoir plus</a> · <a href="confidentialite.html">Politique de confidentialité</a>.</p>
         </div>
       </div>
     </section>

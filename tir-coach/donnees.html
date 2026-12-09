@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Tir Coach — Aucune de vos données n'est récoltée</title>
+  <style>
+    body { margin: 0; background: #14171c; color: #f2f2f2; font-family: system-ui, -apple-system, Roboto, sans-serif; line-height: 1.55; }
+    .page { max-width: 1000px !important; margin: 0 auto; padding: 32px 20px 60px; }
+    h1 { text-align: center; font-size: clamp(28px, 5vw, 44px); margin: 0 0 6px; }
+    .intro { text-align: center; color: #A3AAB5; margin: 0 0 30px; font-size: 17px; }
+    .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+    .cote { border-radius: 20px; padding: 18px 16px 22px; text-align: center; }
+    .cote.autres { border: 2px solid rgba(217,35,41,.55); background: rgba(217,35,41,.06); }
+    .cote.tc { border: 2px solid rgba(232,168,44,.7); background: rgba(232,168,44,.06); }
+    .cote h2 { display: block !important; margin: 0 0 6px; font-size: 22px; }
+    .cote h2::after { display: none !important; }
+    .cote.autres h2 { color: #FF5A5F !important; }
+    .cote p { margin: 8px 0 0; font-size: 16px; }
+    .cote svg { width: 100%; max-width: 360px; height: auto; display: block; margin: 0 auto; }
+    .conclusion { margin: 34px auto 0; max-width: 700px; text-align: center; border: 2.5px solid #E8A82C; border-radius: 18px; padding: 20px; }
+    .conclusion b { display: block; color: #E8A82C; font-size: clamp(24px, 4vw, 34px); font-weight: 900; line-height: 1.2; }
+    .conclusion span { display: block; margin-top: 8px; font-size: 17px; }
+    .conclusion small { display: block; margin-top: 10px; color: #A3AAB5; font-size: 14px; }
+    .liens { text-align: center; margin-top: 26px; }
+    @media (max-width: 720px) { .duo { grid-template-columns: 1fr; } }
+  </style>
+  <link rel="icon" href="images/logo.svg">
+  <link rel="stylesheet" href="theme.css">
+</head>
+<body>
+  <nav class="tc-nav" aria-label="Navigation principale"><div class="tc-nav-in">
+    <a class="tc-marque" href="./"><img src="images/logo.svg" alt=""><span>TIR COACH</span></a>
+    <div class="tc-liens">
+      <a href="./#fonctions">Fonctionnalités</a>
+      <a href="confidentialite.html">Confidentialité</a>
+      <a href="testeur.html">Comment faire</a>
+      <a href="avis.html">Avis</a>
+    </div>
+    <a class="tc-btn" href="testeur.html">&#128101; Devenir testeur</a>
+  </div></nav>
+
+  <div class="page">
+    <h1>Où vont vos données ?</h1>
+    <p class="intro">La différence, en une image.</p>
+
+    <div class="duo">
+
+      <!-- ===== À GAUCHE : le téléphone de tous les jours ===== -->
+      <div class="cote autres">
+        <h2>Votre téléphone, tous les jours</h2>
+        <svg viewBox="0 0 360 430" role="img" aria-label="Le téléphone télécharge depuis internet, et envoie vos données vers internet">
+          <defs>
+            <marker id="pBleu" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" refX="5" refY="5" viewBox="0 0 10 10" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5AA9FF"/></marker>
+            <marker id="pRouge" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" refX="5" refY="5" viewBox="0 0 10 10" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#FF5A5F"/></marker>
+          </defs>
+          <!-- Globe internet -->
+          <g transform="translate(180,62)">
+            <circle r="46" fill="#1d3550" stroke="#5AA9FF" stroke-width="3"/>
+            <ellipse rx="20" ry="46" fill="none" stroke="#5AA9FF" stroke-width="2"/>
+            <line x1="-46" y1="0" x2="46" y2="0" stroke="#5AA9FF" stroke-width="2"/>
+            <path d="M-40,-22 Q0,-14 40,-22 M-40,22 Q0,14 40,22" fill="none" stroke="#5AA9FF" stroke-width="2"/>
+          </g>
+          <text x="180" y="128" text-anchor="middle" fill="#A3AAB5" font-size="14">Internet</text>
+          <!-- Flèche descente : téléchargement -->
+          <line x1="120" y1="112" x2="120" y2="200" stroke="#5AA9FF" stroke-width="5" marker-end="url(#pBleu)"/>
+          <text x="112" y="160" text-anchor="end" fill="#5AA9FF" font-size="14" font-weight="700">téléchargement</text>
+          <!-- Flèche montée : vos données -->
+          <line x1="240" y1="205" x2="240" y2="118" stroke="#FF5A5F" stroke-width="5" marker-end="url(#pRouge)"/>
+          <text x="248" y="150" fill="#FF5A5F" font-size="14" font-weight="700">vos données</text>
+          <text x="248" y="168" fill="#FF5A5F" font-size="12">contacts, position,</text>
+          <text x="248" y="183" fill="#FF5A5F" font-size="12">habitudes…</text>
+          <!-- Téléphone -->
+          <rect x="110" y="215" width="140" height="205" rx="20" fill="#0f1216" stroke="#cfd4da" stroke-width="3"/>
+          <rect x="122" y="233" width="116" height="170" rx="8" fill="#1f242c"/>
+          <g font-size="13" fill="#f2f2f2">
+            <rect x="130" y="243" width="100" height="32" rx="8" fill="#3b5998"/><text x="180" y="264" text-anchor="middle">&#128077; Réseaux</text>
+            <rect x="130" y="281" width="100" height="32" rx="8" fill="#6b3fa0"/><text x="180" y="302" text-anchor="middle">&#127918; Jeux</text>
+            <rect x="130" y="319" width="100" height="32" rx="8" fill="#2d6a4f"/><text x="180" y="340" text-anchor="middle">&#127760; Sites</text>
+            <rect x="130" y="357" width="100" height="32" rx="8" fill="#8a5a2b"/><text x="180" y="378" text-anchor="middle">&#127850; Cookies ✓</text>
+          </g>
+        </svg>
+        <p>Réseaux sociaux, jeux, sites où vous acceptez les cookies… Ils téléchargent, et ils envoient aussi vos données.</p>
+      </div>
+
+      <!-- ===== À DROITE : Tir Coach ===== -->
+      <div class="cote tc">
+        <h2>Avec Tir Coach</h2>
+        <svg viewBox="0 0 360 430" role="img" aria-label="Tir Coach reçoit seulement les mises à jour du Play Store. Aucune donnée ne part vers internet.">
+          <defs>
+            <marker id="pOr" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" refX="5" refY="5" viewBox="0 0 10 10" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#E8A82C"/></marker>
+            <marker id="pGris" markerUnits="userSpaceOnUse" markerWidth="18" markerHeight="18" refX="5" refY="5" viewBox="0 0 10 10" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#6b7280"/></marker>
+          </defs>
+          <!-- Globe internet -->
+          <g transform="translate(180,62)">
+            <circle r="46" fill="#1d3550" stroke="#5AA9FF" stroke-width="3"/>
+            <ellipse rx="20" ry="46" fill="none" stroke="#5AA9FF" stroke-width="2"/>
+            <line x1="-46" y1="0" x2="46" y2="0" stroke="#5AA9FF" stroke-width="2"/>
+            <path d="M-40,-22 Q0,-14 40,-22 M-40,22 Q0,14 40,22" fill="none" stroke="#5AA9FF" stroke-width="2"/>
+          </g>
+          <text x="180" y="128" text-anchor="middle" fill="#A3AAB5" font-size="14">Internet</text>
+          <!-- Petite flèche : mise à jour -->
+          <line x1="120" y1="118" x2="120" y2="200" stroke="#E8A82C" stroke-width="3" marker-end="url(#pOr)"/>
+          <text x="112" y="150" text-anchor="end" fill="#E8A82C" font-size="14" font-weight="700">mise à jour</text>
+          <text x="112" y="168" text-anchor="end" fill="#E8A82C" font-size="12">couleurs, cases,</text>
+          <text x="112" y="183" text-anchor="end" fill="#E8A82C" font-size="12">textes</text>
+          <!-- Flèche montée barrée -->
+          <line x1="240" y1="205" x2="240" y2="118" stroke="#6b7280" stroke-width="5" stroke-dasharray="8 6" marker-end="url(#pGris)"/>
+          <g stroke="#D92329" stroke-width="10" stroke-linecap="round">
+            <line x1="212" y1="133" x2="268" y2="189"/>
+            <line x1="268" y1="133" x2="212" y2="189"/>
+          </g>
+          <text x="282" y="166" fill="#FF5A5F" font-size="14" font-weight="800">rien</text>
+          <!-- Téléphone -->
+          <rect x="110" y="215" width="140" height="205" rx="20" fill="#0f1216" stroke="#E8A82C" stroke-width="3"/>
+          <rect x="122" y="233" width="116" height="170" rx="8" fill="#1f242c"/>
+          <image href="images/logo.svg" x="150" y="250" width="60" height="60"/>
+          <text x="180" y="332" text-anchor="middle" fill="#E8A82C" font-size="15" font-weight="800" letter-spacing="2">TIR COACH</text>
+          <text x="180" y="356" text-anchor="middle" fill="#f2f2f2" font-size="12">Vos données</text>
+          <text x="180" y="372" text-anchor="middle" fill="#f2f2f2" font-size="12">restent ici &#128274;</text>
+        </svg>
+        <p>Tir Coach reçoit seulement ses mises à jour par le Play Store. Rien ne repart vers internet.</p>
+      </div>
+
+    </div>
+
+    <div class="conclusion">
+      <b>AUCUNE de vos données n'est récoltée !</b>
+      <span>Un bloc-notes amélioré, avec photos.<br>Tout reste sur votre téléphone.</span>
+      <small>Ni données, ni photos, ni cookies, ni suivi.</small>
+    </div>
+
+    <p class="liens"><a href="./">&larr; Retour à Tir Coach</a> · <a href="confidentialite.html">Politique de confidentialité</a></p>
+  </div>
+</body>
+</html>
