@@ -23,6 +23,9 @@
     .conclusion span { display: block; margin-top: 8px; font-size: 17px; }
     .conclusion small { display: block; margin-top: 10px; color: #A3AAB5; font-size: 14px; }
     .liens { text-align: center; margin-top: 26px; }
+    .rien { transform-box: fill-box; transform-origin: center; animation: battre 1.3s ease-in-out infinite; }
+    @keyframes battre { 0%, 100% { transform: scale(1); } 15% { transform: scale(1.3); } 30% { transform: scale(1); } 45% { transform: scale(1.18); } 60% { transform: scale(1); } }
+    @media (prefers-reduced-motion: reduce) { .rien { animation: none; } }
     @media (max-width: 720px) { .duo { grid-template-columns: 1fr; } }
   </style>
   <link rel="icon" href="images/logo.svg">
@@ -110,7 +113,7 @@
             <line x1="212" y1="133" x2="268" y2="189"/>
             <line x1="268" y1="133" x2="212" y2="189"/>
           </g>
-          <text x="282" y="166" fill="#FF5A5F" font-size="14" font-weight="800">rien</text>
+          <text class="rien" x="312" y="172" text-anchor="middle" fill="#FF3B41" font-size="32" font-weight="900">RIEN</text>
           <!-- Téléphone -->
           <rect x="110" y="215" width="140" height="205" rx="20" fill="#0f1216" stroke="#E8A82C" stroke-width="3"/>
           <rect x="122" y="233" width="116" height="170" rx="8" fill="#1f242c"/>
