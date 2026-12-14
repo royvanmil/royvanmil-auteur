@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "fr.royvanmil.histoires",
+      "sha256_cert_fingerprints": [
+        "19:56:DE:A6:93:24:8D:7A:BC:37:33:85:AF:2B:BA:E3:FC:96:43:AA:AB:6C:67:39:44:3B:FC:00:6A:F5:72:B5"
+      ]
+    }
+  }
+]
