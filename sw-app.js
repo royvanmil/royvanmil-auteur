@@ -1,8 +1,8 @@
 // Service worker de l'appli Roy Van Mil — ne touche que /app/
-const V = 'rvm-app-202612072130';
+const V = 'rvm-app-202612271315';
 const FICHIERS = ['/app/', '/app/index.html', '/app/manifest.webmanifest',
   '/app/img/logo.png', '/app/img/icon-192.png', '/app/img/icon-512.png',
-  '/app/img/maison.jpg', '/app/img/deux.jpg', '/app/img/trois.jpg', '/app/img/quatre.jpg', '/app/img/cloche.jpg'];
+  '/app/img/deux.jpg', '/app/img/trois.jpg', '/app/img/quatre.jpg', '/app/img/cloche.jpg'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(FICHIERS)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(n => n.startsWith('rvm-app-') && n !== V).map(n => caches.delete(n)))).then(() => self.clients.claim())); });
 self.addEventListener('fetch', e => {

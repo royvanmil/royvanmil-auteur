@@ -219,3 +219,6 @@ section.serre{padding-top:10px}
   .ico{width:26px;height:26px}
   .btn{padding:14px 20px}
 }
+
+/* Accueil : trois livres sur une ligne */
+@media(min-width:901px){.livres.par-trois{grid-template-columns:repeat(3,1fr)}.livres.par-trois .img img{width:46%}}

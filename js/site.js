@@ -20,7 +20,7 @@
   var COMMUN = {
     fr: {
       nLivres: "Livres", nAudio: "Audio", nVideos: "Vidéos", nAvis: "Avis", nContact: "Contact", nApp: "Appli",
-      pApropos: "Auteur dans le Gers. Microhistoires, roman et livre technique. Des histoires à lire, et aussi à écouter gratuitement.",
+      pApropos: "Auteur dans le Gers. Microhistoires et roman gothique. Des histoires à lire, et aussi à écouter gratuitement.",
       pLivres: "Livres", pEcouter: "Écouter & voir", pLiens: "Liens utiles",
       pAudio: "Histoires audio", pVideos: "Vidéos", pAvis: "Avis des lecteurs", pIA: "IA et moi ?",
       pContact: "Contact", pConcours: "Concours", pDon: "Faire un don", pAmazon: "Tous les livres sur Amazon",
@@ -28,7 +28,7 @@
     },
     en: {
       nLivres: "Books", nAudio: "Audio", nVideos: "Videos", nAvis: "Reviews", nContact: "Contact", nApp: "App",
-      pApropos: "Author living in the Gers, France. Short stories, a novel and a practical book. Stories to read, and to listen to for free.",
+      pApropos: "Author living in the Gers, France. Short stories and a gothic novel. Stories to read, and to listen to for free.",
       pLivres: "Books", pEcouter: "Listen & watch", pLiens: "Useful links",
       pAudio: "Audio stories", pVideos: "Videos", pAvis: "Reader reviews", pIA: "AI and me?",
       pContact: "Contact", pConcours: "Contest", pDon: "Make a donation", pAmazon: "All books on Amazon",
@@ -36,7 +36,7 @@
     },
     nl: {
       nLivres: "Boeken", nAudio: "Audio", nVideos: "Video's", nAvis: "Recensies", nContact: "Contact", nApp: "App",
-      pApropos: "Auteur in de Gers, Frankrijk. Korte verhalen, een roman en een praktisch boek. Verhalen om te lezen, en gratis te beluisteren.",
+      pApropos: "Auteur in de Gers, Frankrijk. Korte verhalen en een gotische roman. Verhalen om te lezen, en gratis te beluisteren.",
       pLivres: "Boeken", pEcouter: "Luisteren & kijken", pLiens: "Handige links",
       pAudio: "Audioverhalen", pVideos: "Video's", pAvis: "Recensies van lezers", pIA: "AI en ik?",
       pContact: "Contact", pConcours: "Wedstrijd", pDon: "Doneren", pAmazon: "Alle boeken op Amazon",
@@ -95,7 +95,6 @@
             '<a href="trois-instants.html">Un instant, ou Trois…</a>' +
             '<a href="quatre-instants.html">Un instant, ou Quatre…</a>' +
             '<a href="la-cloche-des-morts.html">La Cloche des Morts</a>' +
-            '<a href="cette-maison.html">Cette maison</a>' +
           '</div>' +
           '<div class="col"><h4 data-i18n="pEcouter"></h4>' +
             '<a href="Piste-Audio.html" data-i18n="pAudio"></a>' +
@@ -113,9 +112,6 @@
         '<div class="fin">' +
           '<img src="img/roy-van-mil.png" alt="Roy Van Mil">' +
           '<small>Roy Van Mil © 2026 — <span data-i18n="pDroits"></span></small>' +
-          '<a href="IndexPhotos.html" class="photo-discret" aria-label="Photographe" title="Photographe">' +
-            '<svg viewBox="0 0 24 24"><path d="M4 8h3l2-2.5h6L17 8h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>' +
-          '</a>' +
         '</div>' +
       '</div>';
   }
