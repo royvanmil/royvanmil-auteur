@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Histoires audio — Un instant, ou Deux… — Roy Van Mil</title>
-<meta name="description" content="Écoutez gratuitement les microhistoires du livre « Un instant, ou Deux… » de Roy Van Mil, lues par Hervé Carrasco. Page accessible aux lecteurs d'écran.">
+<title>Histoires audio gratuites — Roy Van Mil</title>
+<meta name="description" content="Écoutez gratuitement des microhistoires des livres « Un instant, ou Deux… » et « Un instant, ou Quatre… » de Roy Van Mil. Page accessible aux lecteurs d'écran.">
 <link rel="canonical" href="https://royvanmil.fr/Piste-Audio.html">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -39,6 +39,33 @@
 .voix p{margin-bottom:14px}
 @media(max-width:900px){.voix{grid-template-columns:1fr}}
 @media(max-width:560px){.piste{grid-template-columns:38px 1fr auto;gap:12px}.piste h3{font-size:1.08rem}.bienvenue{padding:18px}}
+/* Livre qui flotte, avec des notes de musique */
+.musique{position:relative;padding:24px 0}
+.musique .livre-vol{position:relative;animation:flotte 5s ease-in-out infinite;transform:none}
+.musique .sol{position:absolute;bottom:-4px;left:50%;width:170px;height:14px;border-radius:50%;background:rgba(0,0,0,.14);filter:blur(6px);transform:translateX(-50%);animation:ombre 5s ease-in-out infinite}
+.note{position:absolute;opacity:0;pointer-events:none;animation:envole 6s ease-in-out infinite}
+.note svg{display:block;width:100%;height:auto;fill:currentColor}
+.n1{left:4%;bottom:30%;width:34px;color:var(--red)}
+.n2{right:3%;bottom:38%;width:40px;color:var(--gold);animation-delay:-1.5s}
+.n3{left:12%;bottom:52%;width:26px;color:var(--gold);animation-delay:-3s}
+.n4{right:12%;bottom:14%;width:28px;color:var(--ink);animation-delay:-4.2s}
+.n5{left:-2%;bottom:10%;width:24px;color:var(--ink);animation-delay:-5.1s}
+.n6{right:-3%;bottom:62%;width:26px;color:var(--red);animation-delay:-2.3s}
+@keyframes envole{0%{transform:translate(0,34px) rotate(-10deg) scale(.7);opacity:0}20%{opacity:.95}55%{transform:translate(12px,-34px) rotate(10deg) scale(1);opacity:.95}100%{transform:translate(-8px,-112px) rotate(-8deg) scale(1.05);opacity:0}}
+.ondes{position:absolute;bottom:-34px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:5px;height:30px}
+.ondes i{width:4px;height:100%;border-radius:3px;background:var(--red);transform:scaleY(.25);animation:onde 1.1s ease-in-out infinite alternate}
+.ondes i:nth-child(2n){background:var(--gold);animation-duration:.8s}
+.ondes i:nth-child(3n){animation-duration:1.4s}
+@keyframes onde{to{transform:scaleY(1)}}
+@media(prefers-reduced-motion:reduce){.note{opacity:.9}.ondes i{transform:scaleY(.6)}}
+/* En-tête d'un livre */
+.tete-livre{display:grid;grid-template-columns:150px 1fr;gap:44px;align-items:center;margin-bottom:34px}
+.tete-livre .couv{position:relative;display:flex;justify-content:center}
+.tete-livre .couv img{width:140px;border-radius:3px;box-shadow:0 22px 30px -16px rgba(0,0,0,.45);animation:flotte 5s ease-in-out infinite}
+.tete-livre h2{font-size:clamp(2rem,4vw,2.8rem);margin-bottom:10px}
+.tete-livre p{margin-bottom:18px;max-width:520px}
+.tete-livre .n1{width:24px;left:-10px}.tete-livre .n2{width:28px;right:-14px}
+@media(max-width:560px){.tete-livre{grid-template-columns:104px 1fr;gap:24px}.tete-livre .couv img{width:100px}}
 </style>
 </head>
 <body data-page="audio" data-compte="piste-audio">
@@ -56,10 +83,10 @@
       <div>
         <div class="kicker" data-i18n="kicker">Gratuit · accessible</div>
         <h1 data-i18n="titre">Des histoires <em>à écouter</em></h1>
-        <p class="chapo" data-i18n="chapo">Les microhistoires de « Un instant, ou Deux… », lues par un comédien. Gratuites pour tous, et pensées d'abord pour les personnes aveugles et malvoyantes.</p>
+        <p class="chapo" data-i18n="chapo">Ces histoires viennent de mes livres. Écoutez-en quelques-unes, gratuitement. Elles vous plaisent ? Les autres vous attendent dans les livres.</p>
         <div class="puces">
           <span class="puce" id="nbDispo"></span>
-          <span class="puce" data-i18n="puceVoix">Lu par Hervé Carrasco</span>
+          <span class="puce" data-i18n="puceVoix">« Deux » lu par Hervé Carrasco</span>
           <span class="puce" data-i18n="puceLangue">En français</span>
         </div>
         <div class="btns">
@@ -67,8 +94,11 @@
           <a class="btn" href="audio-accessible.html" data-i18n="pourquoi">Pourquoi cette page ?</a>
         </div>
       </div>
-      <div class="couv-ronde">
-        <img src="img/couv-un-instant.png" alt="Couverture Un instant, ou Deux…">
+      <div class="couv-ronde musique">
+        <span class="sol" aria-hidden="true"></span>
+        <img class="livre-vol" src="img/couv-un-instant.png" alt="Couverture Un instant, ou Deux…">
+        <span class="note n1" aria-hidden="true"><svg viewBox="0 0 24 32"><path d="M9 2v19.2A6 6 0 0 0 6 20.5c-3.3 0-6 2.2-6 5S2.700 30.500 6 30.500s6-2.200 6-5V10c4 .6 6.500 3 7 7.500C22.500 10.500 16.500 6.500 12 2z"/></svg></span><span class="note n2" aria-hidden="true"><svg viewBox="0 0 34 32"><path d="M10 4v18.300A5.800 5 0 0 0 6.800 21.500C3.600 21.500 1 23.600 1 26.200S3.600 31 6.800 31s5.700-2.100 5.700-4.800V11.500L29 8v10.800a5.800 5 0 0 0-3.200-.8c-3.200 0-5.800 2.100-5.800 4.700s2.600 4.800 5.800 4.800 5.700-2.100 5.700-4.800V0z"/></svg></span><span class="note n3" aria-hidden="true"><svg viewBox="0 0 24 32"><path d="M9 2v19.2A6 6 0 0 0 6 20.5c-3.3 0-6 2.2-6 5S2.700 30.500 6 30.500s6-2.200 6-5V10c4 .6 6.500 3 7 7.500C22.500 10.500 16.500 6.500 12 2z"/></svg></span><span class="note n4" aria-hidden="true"><svg viewBox="0 0 34 32"><path d="M10 4v18.300A5.800 5 0 0 0 6.800 21.500C3.600 21.500 1 23.600 1 26.200S3.600 31 6.800 31s5.700-2.100 5.700-4.800V11.500L29 8v10.800a5.800 5 0 0 0-3.200-.8c-3.200 0-5.800 2.100-5.800 4.700s2.600 4.800 5.800 4.800 5.700-2.100 5.700-4.800V0z"/></svg></span><span class="note n5" aria-hidden="true"><svg viewBox="0 0 24 32"><path d="M9 2v19.2A6 6 0 0 0 6 20.5c-3.3 0-6 2.2-6 5S2.700 30.500 6 30.500s6-2.200 6-5V10c4 .6 6.500 3 7 7.500C22.500 10.500 16.500 6.500 12 2z"/></svg></span><span class="note n6" aria-hidden="true"><svg viewBox="0 0 34 32"><path d="M10 4v18.300A5.800 5 0 0 0 6.800 21.500C3.600 21.500 1 23.600 1 26.200S3.600 31 6.800 31s5.700-2.100 5.700-4.800V11.500L29 8v10.800a5.800 5 0 0 0-3.200-.8c-3.200 0-5.800 2.100-5.800 4.700s2.600 4.800 5.800 4.800 5.700-2.100 5.700-4.800V0z"/></svg></span>
+        <span class="ondes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
       </div>
     </div>
   </div>
@@ -77,7 +107,15 @@
 <!-- LES HISTOIRES -->
 <section id="histoires" class="serre">
   <div class="wrap etroit">
-    <h2 class="titre">Un instant, <em>ou Deux…</em></h2>
+    <div class="tete-livre">
+      <div class="couv"><img src="img/couv-un-instant.png" alt=""><span class="note n1" aria-hidden="true"><svg viewBox="0 0 24 32"><path d="M9 2v19.2A6 6 0 0 0 6 20.5c-3.3 0-6 2.2-6 5S2.700 30.500 6 30.500s6-2.200 6-5V10c4 .6 6.500 3 7 7.500C22.500 10.500 16.500 6.500 12 2z"/></svg></span><span class="note n2" aria-hidden="true"><svg viewBox="0 0 34 32"><path d="M10 4v18.300A5.800 5 0 0 0 6.800 21.500C3.600 21.500 1 23.600 1 26.200S3.600 31 6.800 31s5.700-2.100 5.700-4.800V11.500L29 8v10.800a5.800 5 0 0 0-3.200-.8c-3.200 0-5.800 2.100-5.800 4.700s2.600 4.800 5.800 4.800 5.700-2.100 5.700-4.800V0z"/></svg></span></div>
+      <div>
+        <div class="kicker" data-i18n="dKicker">Le livre</div>
+        <h2>Un instant, <em>ou Deux…</em></h2>
+        <p data-i18n="dTexte">16 histoires dans le livre, dont 8 à écouter ici gratuitement.</p>
+        <a class="btn rouge" href="https://amzn.eu/d/0fEAc7cG" target="_blank" rel="noopener" onclick="compte('audio-amazon')" data-i18n="acheter">Acheter le livre</a>
+      </div>
+    </div>
 
     <div class="bienvenue piste dispo" data-src="audio/un-instant-ou-deux/00-bienvenue.mp3" data-titre="Mot de bienvenue">
       <button class="lire" type="button" aria-label="Écouter le mot de bienvenue">
@@ -91,6 +129,37 @@
     </div>
 
     <ol class="pistes" id="liste"></ol>
+  </div>
+</section>
+
+<!-- QUATRE -->
+<section id="quatre" class="serre">
+  <div class="wrap etroit">
+    <div class="tete-livre">
+      <div class="couv"><img src="img/Couverture_Un_instant_ou_Quatre.jpg" alt=""><span class="note n1" aria-hidden="true"><svg viewBox="0 0 24 32"><path d="M9 2v19.2A6 6 0 0 0 6 20.5c-3.3 0-6 2.2-6 5S2.700 30.500 6 30.500s6-2.200 6-5V10c4 .6 6.500 3 7 7.500C22.500 10.500 16.500 6.500 12 2z"/></svg></span><span class="note n2" aria-hidden="true"><svg viewBox="0 0 34 32"><path d="M10 4v18.300A5.800 5 0 0 0 6.800 21.500C3.600 21.500 1 23.600 1 26.200S3.600 31 6.800 31s5.700-2.100 5.700-4.800V11.500L29 8v10.800a5.800 5 0 0 0-3.200-.8c-3.200 0-5.800 2.100-5.800 4.700s2.600 4.800 5.800 4.800 5.700-2.100 5.700-4.800V0z"/></svg></span></div>
+      <div>
+        <div class="kicker" data-i18n="qKicker">Prochain livre · bientôt</div>
+        <h2>Un instant, <em>ou Quatre…</em></h2>
+        <p data-i18n="qTexte">Deux histoires à écouter gratuitement, avant la sortie du livre.</p>
+        <a class="btn" href="quatre-instants.html" data-i18n="livre">Voir le livre</a>
+      </div>
+    </div>
+    <ol class="pistes" id="liste4"></ol>
+  </div>
+</section>
+
+<!-- TROIS : à lire -->
+<section id="trois" class="serre">
+  <div class="wrap etroit">
+    <div class="tete-livre" style="margin-bottom:0">
+      <div class="couv"><img src="img/couv-trois-instants.png" alt=""></div>
+      <div>
+        <div class="kicker" data-i18n="tKicker">Le livre · à lire</div>
+        <h2>Un instant, <em>ou Trois…</em></h2>
+        <p data-i18n="tTexte">13 histoires à lire dans le livre, dont « La mise à jour » et « La réussite handicapé ».</p>
+        <a class="btn rouge" href="https://www.amazon.fr/dp/B0HJNHL521" target="_blank" rel="noopener" onclick="compte('audio-amazon')" data-i18n="acheter">Acheter le livre</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -137,29 +206,32 @@
 <script>
 window.TEXTES = {
   fr:{ skip:"Aller directement aux histoires", kicker:"Gratuit · accessible", titre:"Des histoires <em>à écouter</em>",
-       chapo:"Les microhistoires de « Un instant, ou Deux… », lues par un comédien. Gratuites pour tous, et pensées d'abord pour les personnes aveugles et malvoyantes.",
-       puceVoix:"Lu par Hervé Carrasco", puceLangue:"En français", ecouter:"Écouter les histoires", pourquoi:"Pourquoi cette page ?",
+       chapo:"Ces histoires viennent de mes livres. Écoutez-en quelques-unes, gratuitement. Elles vous plaisent ? Les autres vous attendent dans les livres.",
+       puceVoix:"« Deux » lu par Hervé Carrasco", puceLangue:"En français", ecouter:"Écouter les histoires", pourquoi:"Pourquoi cette page ?",
        bienvenue:"Mot de bienvenue", vKicker:"La voix",
        vTexte1:"Comédien voix-off, il enregistre les histoires dans son studio. Pubs, doublages… et maintenant des microhistoires.",
        vTexte2:"Les nouvelles histoires arrivent au fil des enregistrements. Chaque don aide à en enregistrer une de plus.",
        don:"Faire un don", livre:"Voir le livre", bKicker:"Le livre papier", commander:"Commander sur Amazon →",
-       dispo:"histoires disponibles", aVenir:"Bientôt en audio", telecharger:"Télécharger (MP3)", ecouterT:"Écouter : ", pauseT:"Pause : " },
+       dispo:"histoires gratuites à écouter", aVenir:"À lire dans le livre", telecharger:"Télécharger (MP3)", dKicker:"Le livre", dTexte:"16 histoires dans le livre, dont 8 à écouter ici gratuitement.", acheter:"Acheter le livre", qKicker:"Prochain livre · bientôt", qTexte:"Deux histoires à écouter gratuitement, avant la sortie du livre.", tKicker:"Le livre · à lire", tTexte:"13 histoires à lire dans le livre, dont « La mise à jour » et « La réussite handicapé ».", partie:"partie", 
+       ecouterT:"Écouter : ", pauseT:"Pause : " },
   en:{ skip:"Go straight to the stories", kicker:"Free · accessible", titre:"Stories <em>to listen to</em>",
-       chapo:"The short stories of « Un instant, ou Deux… », read by an actor. Free for everyone, and designed first for blind and visually impaired people.",
-       puceVoix:"Read by Hervé Carrasco", puceLangue:"In French", ecouter:"Listen to the stories", pourquoi:"Why this page?",
+       chapo:"These stories come from my books. Listen to a few of them for free. Do you like them? The others are waiting for you in the books.",
+       puceVoix:"« Deux » read by Hervé Carrasco", puceLangue:"In French", ecouter:"Listen to the stories", pourquoi:"Why this page?",
        bienvenue:"Welcome message", vKicker:"The voice",
        vTexte1:"A voice-over actor, he records the stories in his studio. Adverts, dubbing… and now short stories.",
        vTexte2:"New stories arrive as they are recorded. Every donation helps record one more.",
        don:"Make a donation", livre:"See the book", bKicker:"The printed book", commander:"Order on Amazon →",
-       dispo:"stories available", aVenir:"Audio coming soon", telecharger:"Download (MP3)", ecouterT:"Listen: ", pauseT:"Pause: " },
+       dispo:"free stories to listen to", aVenir:"To read in the book", telecharger:"Download (MP3)", dKicker:"The book", dTexte:"16 stories in the book, 8 of them free to listen to here.", acheter:"Buy the book", qKicker:"Next book · coming soon", qTexte:"Two stories to listen to for free, before the book comes out.", tKicker:"The book · to read", tTexte:"13 stories to read in the book, including « La mise à jour » and « La réussite handicapé ».", partie:"part", 
+       ecouterT:"Listen: ", pauseT:"Pause: " },
   nl:{ skip:"Direct naar de verhalen", kicker:"Gratis · toegankelijk", titre:"Verhalen <em>om te luisteren</em>",
-       chapo:"De korte verhalen van « Un instant, ou Deux… », voorgelezen door een acteur. Gratis voor iedereen, en vooral bedoeld voor blinden en slechtzienden.",
-       puceVoix:"Voorgelezen door Hervé Carrasco", puceLangue:"In het Frans", ecouter:"Luister naar de verhalen", pourquoi:"Waarom deze pagina?",
+       chapo:"Deze verhalen komen uit mijn boeken. Luister gratis naar een paar ervan. Bevallen ze? De andere wachten op u in de boeken.",
+       puceVoix:"« Deux » voorgelezen door Hervé Carrasco", puceLangue:"In het Frans", ecouter:"Luister naar de verhalen", pourquoi:"Waarom deze pagina?",
        bienvenue:"Welkomstwoord", vKicker:"De stem",
        vTexte1:"Als voice-over-acteur neemt hij de verhalen op in zijn studio. Reclames, nasynchronisatie… en nu korte verhalen.",
        vTexte2:"Nieuwe verhalen komen erbij zodra ze zijn opgenomen. Elke donatie helpt er één meer op te nemen.",
        don:"Doneren", livre:"Bekijk het boek", bKicker:"Het papieren boek", commander:"Bestellen op Amazon →",
-       dispo:"verhalen beschikbaar", aVenir:"Binnenkort als audio", telecharger:"Downloaden (MP3)", ecouterT:"Luister: ", pauseT:"Pauze: " }
+       dispo:"gratis verhalen om te beluisteren", aVenir:"Te lezen in het boek", telecharger:"Downloaden (MP3)", dKicker:"Het boek", dTexte:"16 verhalen in het boek, waarvan u er hier 8 gratis kunt beluisteren.", acheter:"Koop het boek", qKicker:"Volgende boek · binnenkort", qTexte:"Twee verhalen om gratis te beluisteren, voordat het boek uitkomt.", tKicker:"Het boek · om te lezen", tTexte:"13 verhalen om te lezen in het boek, waaronder « La mise à jour » en « La réussite handicapé ».", partie:"deel", 
+       ecouterT:"Luister: ", pauseT:"Pauze: " }
 };
 
 /* Les 16 histoires — mettre le nom du fichier MP3 quand il est prêt */
@@ -182,6 +254,14 @@ var HISTOIRES = [
   ["La Décision finale",""]
 ];
 var DOSSIER = "audio/un-instant-ou-deux/";
+
+/* Histoires de « Un instant, ou Quatre… » : [titre, fichier, numéro de partie ou 0] */
+var HISTOIRES4 = [
+  ["Rencontre nocturne","06-V1-64k-Rencontre_nocturne.mp3",0],
+  ["Le bout du monde","09-V1-64k-Le_bout_du_monde_—_partie_1.mp3",1],
+  ["Le bout du monde","09-V1-64k-Le_bout_du_monde_—_partie_2.mp3",2]
+];
+var DOSSIER4 = "audio/un-instant-ou-quatre/";
 </script>
 <script src="js/site.js"></script>
 <script>
@@ -202,9 +282,18 @@ var DOSSIER = "audio/un-instant-ou-deux/";
     '</li>';
   }).join("");
 
-  var nb = HISTOIRES.filter(function(h){return h[1];}).length;
+  document.getElementById("liste4").innerHTML = HISTOIRES4.map(function(h){
+    return '<li class="piste dispo" data-compte="audio4-ecoute" data-src="'+DOSSIER4+esc(h[1])+'" data-titre="'+esc(h[0])+(h[2]?' '+h[2]:'')+'">'+
+      '<span class="num" aria-hidden="true">♪</span>'+
+      '<div><h3>'+esc(h[0])+(h[2]?' <span class="etat">— <span data-partie></span> '+h[2]+'</span>':'')+'</h3></div>'+
+      '<button class="lire" type="button">'+PLAY+'</button><div class="barre"></div></li>';
+  }).join("");
+
+  /* une histoire en deux parties compte pour une */
+  var nb = HISTOIRES.filter(function(h){return h[1];}).length + HISTOIRES4.filter(function(h){return h[2]<2;}).length;
   function textes(){
-    document.getElementById("nbDispo").textContent = nb+" / "+HISTOIRES.length+" "+T("dispo");
+    document.getElementById("nbDispo").textContent = nb+" "+T("dispo");
+    document.querySelectorAll("[data-partie]").forEach(function(e){ e.textContent=T("partie"); });
     document.querySelectorAll("[data-a-venir]").forEach(function(e){ e.textContent=T("aVenir"); });
     document.querySelectorAll(".piste.dispo").forEach(function(p){
       var b=p.querySelector(".lire"); var joue=p.classList.contains("joue");
@@ -235,7 +324,7 @@ var DOSSIER = "audio/un-instant-ou-deux/";
       courante=p; barre(p); p.classList.add("ouverte");
       audio.src=p.getAttribute("data-src"); audio.play();
       textes();
-      try{ compte("audio-"+p.getAttribute("data-src").split("/").pop().replace(".mp3","")); }catch(e){}
+      try{ compte(p.getAttribute("data-compte") || "audio-"+p.getAttribute("data-src").split("/").pop().replace(".mp3","")); }catch(e){}
     });
   });
   audio.addEventListener("play",etat); audio.addEventListener("pause",etat); audio.addEventListener("ended",etat);
