@@ -177,9 +177,6 @@ tr.esp td:first-child{background:transparent;}
         <a href="https://royvanmil.fr/livres-renseignements.html">Renseignements <small>(ajouter / modifier une personne)</small></a>
         <a class="sub" href="https://royvanmil.fr/livres-dons.html">↳ Liste dons <small>(imprimable A4)</small></a>
         <a class="sub" href="https://royvanmil.fr/livres-achats.html">↳ Liste achats <small>(imprimable A4)</small></a>
-        <div class="groupe">Concours de Noël</div>
-        <a href="https://royvanmil.fr/concours-admin.html">Liste des participants <small>(tirage le 19/12)</small></a>
-        <a class="sub" href="https://royvanmil.fr/concours.html">↳ Page concours <small>(publique)</small></a>
         <div class="groupe">Affiches</div>
         <a href="https://royvanmil.fr/affiches.html">Affiches collées <small>(vitrines &amp; accueils — A4)</small></a>
         <div class="groupe">Inscriptions &amp; présence</div>
@@ -298,7 +295,7 @@ var API_TIRCOACH = "https://avis-tircoach.royvanmil86.workers.dev"; // compteurs
 // Sections : couleur, lignes. Ligne [null,"Titre"] = petit intertitre. horsTotal = pas ajouté au total de tout.
 var SECTIONS = [
   { titre:"🌐 Site web Roy Van Mil", c:"#9a7322", t:"#f7f0e1", lignes:[
-    [null,"Pages"],["accueil","Accueil"],["temoignages","Avis des lecteurs"],["contact","Contact"],["videos","Vidéos"],["ia-et-moi","IA et moi ?"],["concours","Page concours"],
+    [null,"Pages"],["accueil","Accueil"],["temoignages","Avis des lecteurs"],["contact","Contact"],["videos","Vidéos"],["ia-et-moi","IA et moi ?"],
     [null,"Livres"],["livre1-maison","Cette maison…"],["livre","Un instant, ou Deux…"],["extraits","↳ Extraits (Un instant)"],["un-instant-trois","Un instant, ou Trois…"],["histoire-les-vieux","↳ Histoire : Les vieux"],["histoire-les-coulisses","↳ Histoire : Les coulisses"],["quatre-instants","Un instant, ou Quatre…"],["livre3-cloche","La Cloche des Morts"],
     [null,"Néerlandais"],["nl-accueil","Accueil NL"],["nl-tweemoment","Tweemoment (NL)"],["nl-overmij","Over mij (NL)"]] },
   { titre:"📱 App Roy Van Mil", c:"#c76a00", t:"#fdf0e2", lignes:[
@@ -315,7 +312,6 @@ var SECTIONS = [
     ["photos-index","Accueil photos"],["photos-portrait","Portraits"],["photos-mariage","Mariages"],["photos-divers","Divers"]] },
   { titre:"🛒 Clics achats & boutons", c:"#b3261e", t:"#fbeaea", horsTotal:true, lignes:[
     [null,"Achats"],["clic-amazon","Clics Amazon"],["clic-amazon-trois","Clics Amazon (Trois…)"],["nl-clic-amazon","Clics Amazon (NL)"],
-    [null,"Concours"],["concours-popup","Clics popup accueil"],["concours-bulle","Clics bulle accueil"],["concours-choix","Clics sur un livre"],["concours-inscrit","Inscriptions envoyées"],["concours-partage","Clics Partager"],
     [null,"Appli"],["app-bouton","Clics « Installez l'App »"]] },
   { titre:"🎯 Clics Tir Coach", c:"#8f0b20", t:"#f8e3e6", horsTotal:true, tircoach:true, lignes:[
     ["tircoach-telechargement","Téléchargements de l'APK"],["tircoach-testeur","Clics « Je veux être testeur »"],["tircoach-avis-envoi","Avis envoyés"]] },

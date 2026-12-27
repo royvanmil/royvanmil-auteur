@@ -111,26 +111,6 @@
   </div>
 </section>
 
-<!-- CONCOURS (disparaît tout seul après le tirage) -->
-<section class="serre" id="blocConcours" style="padding-bottom:0">
-  <div class="wrap">
-    <a class="encadre" href="concours.html" onclick="compte('concours-bulle')">
-      <div>
-        <div class="kicker" data-i18n="cKicker">Concours de Noël</div>
-        <h2 data-i18n="cTitre">Gagnez un livre <em>pour Noël</em></h2>
-        <p data-i18n="cTexte">3 livres à gagner, envoyés chez vous. Participation gratuite, tirage au sort le 19 décembre.</p>
-        <p class="jours" style="color:var(--red);font-weight:600;font-size:.9rem;margin-top:6px"></p>
-      </div>
-      <div class="mini-couvs" aria-hidden="true">
-        <img src="img/couv-un-instant.png" alt="">
-        <img src="img/couv-trois-instants.png" alt="">
-        <img src="img/Couverture_Un_instant_ou_Quatre.jpg" alt="">
-      </div>
-      <span class="btn" data-i18n="cBouton">Je participe →</span>
-    </a>
-  </div>
-</section>
-
 <!-- TESTEURS DE L'APPLI -->
 <section class="serre" style="padding-bottom:0">
   <div class="wrap">
@@ -187,23 +167,6 @@
 
 <footer id="pied"></footer>
 
-<!-- FENÊTRE CONCOURS : une fois par visite -->
-<div class="fenetre-fond" id="fenetreConcours" role="dialog" aria-modal="true" aria-labelledby="fcTitre">
-  <div class="fenetre">
-    <button class="fermer" type="button" aria-label="Fermer">×</button>
-    <div class="kicker" data-i18n="cKicker">Concours de Noël</div>
-    <h2 id="fcTitre" data-i18n="fcTitre">Gagnez un <em>livre</em></h2>
-    <div class="mini-couvs" aria-hidden="true">
-      <img src="img/couv-un-instant.png" alt="">
-      <img src="img/couv-trois-instants.png" alt="">
-      <img src="img/Couverture_Un_instant_ou_Quatre.jpg" alt="">
-    </div>
-    <p data-i18n="cTexte">3 livres à gagner, envoyés chez vous. Participation gratuite, tirage au sort le 19 décembre.</p>
-    <p class="jours"></p>
-    <a class="btn rouge" href="concours.html" onclick="compte('concours-popup')" data-i18n="cBouton">Je participe →</a>
-  </div>
-</div>
-
 <script>
 window.TEXTES = {
   fr:{
@@ -220,9 +183,6 @@ window.TEXTES = {
     txtMaison:"Regarder une maison autrement : comprendre ce qui se cache derrière les murs.",
     bientot:"Bientôt", enPrepa:"En préparation",
     fAudio:"Audio", fVideo:"Vidéo", fAvis:"Avis",
-    cKicker:"Concours de Noël", cTitre:"Gagnez un livre <em>pour Noël</em>", fcTitre:"Gagnez un <em>livre</em>",
-    cTexte:"3 livres à gagner, envoyés chez vous. Participation gratuite, tirage au sort le 19 décembre.",
-    cBouton:"Je participe →",
     tKicker:"Appli Android", tTitre:"J'ai besoin <em>de testeurs</em>", tTexte:"Aidez mon appli à arriver sur Google Play. En récompense : les histoires audio de « Un instant, ou Quatre… » avant tout le monde.", tBouton:"Devenir testeur d'appli →",
     aKicker:"L'auteur", aTitre:"À propos de <em>Roy</em>",
     aTexte1:"Je m'appelle Roy Van Mil. Je vis dans le Gers, je suis artisan, et j'écris. Des histoires courtes, un livre technique, et bientôt un roman gothique.",
@@ -244,9 +204,6 @@ window.TEXTES = {
     txtMaison:"See a house differently: understand what hides behind the walls.",
     bientot:"Coming soon", enPrepa:"In progress",
     fAudio:"Audio", fVideo:"Video", fAvis:"Reviews",
-    cKicker:"Christmas contest", cTitre:"Win a book <em>for Christmas</em>", fcTitre:"Win a <em>book</em>",
-    cTexte:"3 books to win, sent to your home. Free entry, prize draw on 19 December.",
-    cBouton:"Enter →",
     tKicker:"Android app", tTitre:"I need <em>testers</em>", tTexte:"Help my app get onto Google Play. As a thank-you: the audio stories of « Un instant, ou Quatre… » before anyone else (in French).", tBouton:"Become an app tester →",
     aKicker:"The author", aTitre:"About <em>Roy</em>",
     aTexte1:"My name is Roy Van Mil. I live in the Gers, in south-west France. I'm a craftsman, and I write: short stories, a practical book, and soon a gothic novel.",
@@ -268,9 +225,6 @@ window.TEXTES = {
     txtMaison:"Een huis anders bekijken: begrijpen wat er achter de muren schuilgaat.",
     bientot:"Binnenkort", enPrepa:"In voorbereiding",
     fAudio:"Audio", fVideo:"Video", fAvis:"Recensies",
-    cKicker:"Kerstwedstrijd", cTitre:"Win een boek <em>voor Kerst</em>", fcTitre:"Win een <em>boek</em>",
-    cTexte:"3 boeken te winnen, bij je thuis bezorgd. Gratis meedoen, loting op 19 december.",
-    cBouton:"Ik doe mee →",
     tKicker:"Android-app", tTitre:"Ik zoek <em>testers</em>", tTexte:"Help mijn app op Google Play te komen. Als dank: de luisterverhalen van « Un instant, ou Quatre… » vóór iedereen (in het Frans).", tBouton:"App-tester worden →",
     aKicker:"De auteur", aTitre:"Over <em>Roy</em>",
     aTexte1:"Ik ben Roy Van Mil. Ik woon in de Gers, in Zuidwest-Frankrijk. Ik ben vakman, en ik schrijf: korte verhalen, een praktisch boek, en binnenkort een gotische roman.",
@@ -281,29 +235,5 @@ window.TEXTES = {
 };
 </script>
 <script src="js/site.js"></script>
-<script>
-/* Concours : jours restants, bloc et fenêtre cachés après le tirage */
-(function(){
-  var tirage = new Date("2026-12-19T18:00:00+01:00");
-  var bloc = document.getElementById("blocConcours");
-  var fen = document.getElementById("fenetreConcours");
-  if (new Date() >= tirage){ bloc.style.display="none"; return; }
-  function jours(){
-    var j = Math.ceil((tirage - new Date())/86400000);
-    var l = document.documentElement.lang || "fr";
-    var t = j<=1 ? {fr:"Dernier jour pour participer !",en:"Last day to enter!",nl:"Laatste dag om mee te doen!"}[l]
-                 : {fr:"Plus que "+j+" jours",en:"Only "+j+" days left",nl:"Nog "+j+" dagen"}[l];
-    document.querySelectorAll(".jours").forEach(function(p){ p.textContent = t; });
-  }
-  jours(); document.addEventListener("langue", jours);
-  /* une seule fois par visite */
-  var vu = false; try { vu = sessionStorage.getItem("concours-vu") === "1"; } catch(e){}
-  if (!vu) setTimeout(function(){ fen.classList.add("ouverte"); try{sessionStorage.setItem("concours-vu","1");}catch(e){} }, 2500);
-  function fermer(){ fen.classList.remove("ouverte"); }
-  fen.querySelector(".fermer").addEventListener("click", fermer);
-  fen.addEventListener("click", function(e){ if (e.target === fen) fermer(); });
-  document.addEventListener("keydown", function(e){ if (e.key === "Escape") fermer(); });
-})();
-</script>
 </body>
 </html>
