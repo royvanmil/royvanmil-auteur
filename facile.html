@@ -50,7 +50,7 @@ button.go:hover{background:var(--teal-dark);}
 .big{grid-column:1/-1;}
 .c-auteur{--c:var(--c-auteur);} .c-livre{--c:var(--c-livre);} .c-nl{--c:var(--c-nl);}
 .c-audio{--c:var(--c-audio);} .c-photos{--c:var(--c-photos);} .c-admin{--c:var(--c-admin);}
-.c-tir{--c:#c8102e;} .c-taa{--c:#2f6b2a;}
+.c-tir{--c:#c8102e;}
 
 table{width:100%;border-collapse:collapse;font-size:.95rem;}
 th,td{text-align:right;padding:.5rem .55rem;border-bottom:1px solid var(--line);white-space:nowrap;}
@@ -205,23 +205,6 @@ tr.esp td:first-child{background:transparent;}
         <a href="https://dash.cloudflare.com/22c7c8aa39361d3ffb50968a1f4a6a89/workers/services/view/avis-tircoach/production" target="_blank" rel="noopener">Cloudflare — serveur avis-tircoach</a>
       </div>
 
-      <!-- ===== TAA ===== -->
-      <div class="card c-taa">
-        <h2>🔫 Site T.A.A. <small>club de tir Eauze</small></h2>
-        <a href="https://taa32.fr/">Accueil</a>
-        <a href="https://taa32.fr/nouvelles.html">Nouvelles</a>
-        <a href="https://taa32.fr/le-club.html">Le club</a>
-        <a href="https://taa32.fr/disciplines.html">Disciplines &amp; compétitions</a>
-        <a href="https://taa32.fr/stands.html">Les stands</a>
-        <a href="https://taa32.fr/devenir-membre.html">Devenir membre</a>
-        <a href="https://taa32.fr/reglementation.html">Armes &amp; démarches</a>
-        <a href="https://taa32.fr/apprendre.html">Apprendre</a>
-        <a href="https://taa32.fr/divers.html">Divers</a>
-        <a href="https://taa32.fr/jeu.html">Jeu : teste ta précision</a>
-        <a href="https://taa32.fr/mentions-legales.html">Mentions légales</a>
-        <a href="https://taa32.fr/reglement-interieur.html">Règlement intérieur</a>
-      </div>
-
       <!-- ===== AUDIO ===== -->
       <div class="card c-audio">
         <h2>🔊 Audio <small>aveugles &amp; malvoyants</small></h2>
@@ -267,11 +250,6 @@ var SECTIONS = [
     [null,"Dans l'appli"],["app-decouvrir","Clics « Découvrir » (un livre)"],["app-acheter","Clics « Acheter » (Amazon)"],["app-ecoute","Histoires écoutées"],["app-telecharge","Histoires téléchargées"]] },
   { titre:"🎯 Tir Coach — l'appli", c:"#c8102e", t:"#fbe7ea", tircoach:true, lignes:[
     [null,"Visites"],["tircoach-page","Page de l'appli"],["tircoach-avis-page","Page des avis"],["tircoach-testeur-page","Page testeurs"]] },
-  { titre:"🎯 Tir sportif — site T.A.A.", c:"#2f6b2a", t:"#e9f2e6", lignes:[
-    ["taa-accueil","Accueil"],["taa-nouvelles","Nouvelles"],["taa-club","Le club"],["taa-disciplines","Disciplines & compétitions"],["taa-stands","Les stands"],["taa-devenir-membre","Devenir membre"],["taa-armes-demarches","Armes & démarches"],["taa-apprendre","Apprendre"],["taa-comment","Comment ça marche"],["taa-divers","Divers"],["taa-jeu","Jeu : teste ta précision"],["taa-mentions","Mentions légales"],
-    ["taa-reglement","Règlement intérieur"]] },
-  { titre:"📱 App T.A.A.", c:"#5b8c2a", t:"#eef5e4", lignes:[
-    ["taa-app-ouverture","Ouvertures de l'appli installée"],["taa-app-installe","Installations"]] },
   { titre:"📷 Photos", c:"#2a6fa5", t:"#e6f0f8", lignes:[
     ["photos-index","Accueil photos"],["photos-portrait","Portraits"],["photos-mariage","Mariages"],["photos-divers","Divers"]] },
   { titre:"🛒 Clics achats & boutons", c:"#b3261e", t:"#fbeaea", horsTotal:true, lignes:[
