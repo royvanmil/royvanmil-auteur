@@ -9,3 +9,5 @@
 /Photos2Mariage.html / 302
 /Photos3Divers / 302
 /Photos3Divers.html / 302
+/taa https://taa32.fr/ 302
+/taa/* https://taa32.fr/:splat 302
