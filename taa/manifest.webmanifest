@@ -1,7 +1,7 @@
 {
   "name": "T.A.A. — Tireurs et Arquebusiers de l'Armagnac",
   "short_name": "T.A.A.",
-  "description": "Club de tir sportif à Eauze (Gers) — horaires, météo du stand, tirs de contrôle, espace membres.",
+  "description": "Club de tir sportif à Eauze (Gers) — horaires, météo du stand, règlement intérieur.",
   "lang": "fr",
   "start_url": "./index.html?app=1",
   "scope": "./",

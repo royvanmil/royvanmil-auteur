@@ -28,7 +28,7 @@
     '</div></header>' +
     '<div class="voile"></div>' +
     '<nav class="menu"><button class="fermer" aria-label="Fermer">×</button>' + liens +
-      '<a class="membres" href="espace-membres.html">🔒 Espace membres</a></nav>';
+      '<a class="membres" href="reglement-interieur.html">📜 Règlement intérieur</a></nav>';
 
   document.body.insertAdjacentHTML('afterbegin', entete);
   document.body.insertAdjacentHTML('beforeend',
@@ -39,9 +39,7 @@
   /* Compteur de visites (même Worker que royvanmil.fr) */
   var CLES = {'index.html':'taa-accueil','stands.html':'taa-stands','devenir-membre.html':'taa-devenir-membre',
     'reglementation.html':'taa-armes-demarches','divers.html':'taa-divers','apprendre.html':'taa-apprendre','nouveau-site.html':'taa-nouveau-site','acheter-domaine.html':'taa-acheter-domaine','comprendre.html':'taa-comprendre',
-    'espace-membres.html':'taa-espace-membres','membres-accueil.html':'taa-membres-accueil','tirs-controle.html':'taa-tirs-controle',
-    'membres.html':'taa-qui-est-qui','reglement-interieur.html':'taa-reglement','ventes.html':'taa-ventes',
-    'le-club.html':'taa-club','disciplines.html':'taa-disciplines','nouvelles.html':'taa-nouvelles','mentions-legales.html':'taa-mentions','jeu.html':'taa-jeu'};
+    'reglement-interieur.html':'taa-reglement','le-club.html':'taa-club','disciplines.html':'taa-disciplines','nouvelles.html':'taa-nouvelles','mentions-legales.html':'taa-mentions','jeu.html':'taa-jeu'};
   var cle = CLES[ici];
   if (cle) {
     var url = 'https://compteurs.royvanmil86.workers.dev/compte?c=' + cle;

@@ -51,7 +51,7 @@ img{max-width:100%;display:block}
   display:block;padding:.8rem 1rem;border-radius:14px;text-decoration:none;color:var(--encre);font-weight:600;
 }
 .menu a:hover,.menu a.actif{background:var(--fond)}
-.menu a.membres{margin-top:auto;background:var(--rouge);color:#fff;text-align:center}
+.menu a.membres{margin-top:auto;background:#cfe6fa;color:var(--encre);text-align:center}
 
 /* ---------- Contenu ---------- */
 main{max-width:980px;margin:0 auto;padding:1.6rem 1.2rem 3rem}
@@ -484,3 +484,8 @@ html.splash body{overflow:hidden}
 .adresses .adr a{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:760px){.divers-haut{grid-template-columns:1fr}.adresses .adr{grid-template-columns:9rem minmax(0,1fr)}}
 @media (max-width:520px){.adresses .adr{grid-template-columns:1fr;gap:0}.adresses .adr a{white-space:normal}}
+
+/* Bouton bleu clair (règlement intérieur) + phrase CODIR */
+.bouton.bleu-clair{background:#cfe6fa;border-color:#b3d6f3}
+.bouton.bleu-clair:hover{background:#bbdbf6}
+.appui-codir{margin:1.4rem 0;text-align:center;font-size:1.15rem;font-weight:700}
