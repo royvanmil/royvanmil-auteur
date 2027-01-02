@@ -36,18 +36,6 @@
     .bouton { display: block; text-align: center; text-decoration: none; background: var(--or); color: #111; font-weight: 800; font-size: 20px; border-radius: 16px; padding: 18px; margin: 22px auto 6px; max-width: 440px; }
     .petit { color: var(--gris); font-size: 14px; text-align: center; margin: 4px 0 0; }
     .confiance { border-left: 4px solid var(--or); }
-    .cache { display: none !important; }
-    .choix { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 20px; }
-    .choixBtn { font: inherit; font-weight: 800; font-size: 17px; padding: 18px 14px; border-radius: 16px; cursor: pointer; color: var(--or); background: rgba(21,25,31,.6); border: 1.5px solid var(--or); line-height: 1.3; }
-    .choixBtn[data-cible="premiere"] { --c: #39FF14; }
-    .choixBtn[data-cible="deja"] { --c: #FF8A00; }
-    .choixBtn { color: var(--c); border: 3px solid var(--c); box-shadow: 0 0 14px -2px var(--c), inset 0 0 10px -4px var(--c); }
-    .choixBtn:hover { box-shadow: 0 0 22px 0 var(--c), inset 0 0 12px -4px var(--c); }
-    .choixBtn.actif { background: var(--c); color: #15191F; box-shadow: 0 0 28px 2px var(--c); }
-    .parcours { scroll-margin-top: 90px; margin-top: -6px; padding: 22px 18px 6px; border-radius: 20px; border: 1px solid rgba(232,168,44,.28);
-      background: radial-gradient(ellipse 90% 60% at 50% 0, rgba(232,168,44,.10), transparent 70%), rgba(255,255,255,.025); }
-    .parcours .carte { background: rgba(21,25,31,.72) !important; }
-    .choix { margin-top: 26px; }
     .pasGmail { margin-top: 22px; text-align: center; }
     @media (max-width: 560px) { .choix { grid-template-columns: 1fr; } }
     .etape { position: relative; padding-left: 70px; margin-bottom: 14px; }
@@ -85,12 +73,7 @@
       <div><b>0 €</b>gratuit</div>
     </div>
 
-    <div class="choix">
-      <button type="button" class="choixBtn" data-cible="premiere">&#127775; C'est ma première fois</button>
-      <button type="button" class="choixBtn" data-cible="deja">&#128241; J'ai déjà l'appli (APK) sur mon téléphone</button>
-    </div>
-
-    <div id="premiere" class="parcours cache">
+    <div id="premiere" style="margin-top:26px">
     <div class="carte etape">
       <div class="num">1</div>
       <h3>Envoie ton adresse Gmail à Roy</h3>
@@ -116,53 +99,6 @@
 
     <div class="carte etape">
       <div class="num">4</div>
-      <h3>Garde l'appli 14 jours</h3>
-      <p>Ouvre-la de temps en temps, et dis-moi ce que tu en penses sur <a href="avis.html">la page des avis</a>.</p>
-      <p>C'est tout ! Ensuite, l'appli pourra être publiée pour tout le monde.</p>
-    </div>
-
-    </div>
-
-    <div id="deja" class="parcours cache">
-    <div class="carte etape">
-      <div class="num">1</div>
-      <h3>Envoie ton adresse Gmail à Roy</h3>
-      <p>Celle qui est connectée au Play Store de ton téléphone.</p>
-    <a class="bouton btnTesteur" href="mailto:royvanmilperso@gmail.com?subject=Tir%20Coach%20%E2%80%94%20je%20veux%20%C3%AAtre%20testeur&body=Bonjour%20Roy%2C%0A%0AJe%20veux%20bien%20tester%20Tir%20Coach.%0AMon%20adresse%20Gmail%20(celle%20de%20mon%20Google%20Play)%20%3A%20">&#9993;&#65039; Je veux être testeur</a>
-    <p class="petit">Ton appli mail s'ouvre avec le message déjà écrit : ajoute ton adresse Gmail et envoie.</p>
-      <p class="petit">Roy t'ajoute à la liste des testeurs, puis te prévient. Ça peut prendre quelques heures.</p>
-    </div>
-
-    <div class="carte etape attention">
-      <div class="num">2</div>
-      <h3>Tu as déjà Tir Coach (APK du site) ? Fais une sauvegarde</h3>
-      <p>Ouvre Tir Coach → <b>Infos &amp; avis</b> → <b>Exporter ma sauvegarde</b>, et garde le fichier (envoie-le-toi par mail, par exemple).</p>
-    </div>
-
-    <div class="carte etape attention">
-      <div class="num">3</div>
-      <h3>Désinstalle l'ancienne version</h3>
-      <p>Appuie longtemps sur l'icône <b>Tir Coach</b> de ton téléphone, puis sur <b>Désinstaller</b>.</p>
-      <p class="petit">Tes photos restent dans le dossier Documents/TirCoach du téléphone.</p>
-    </div>
-
-    <div class="carte etape">
-      <div class="num">4</div>
-      <h3>Ouvre ce lien sur ton téléphone</h3>
-      <p>Quand Roy t'a ajouté : ouvre ce lien <b>sur ton téléphone Android</b>, puis appuie sur <b>« Devenir testeur »</b> (ou « Become a tester »).</p>
-      <a class="bouton" style="margin:12px auto 4px" href="https://play.google.com/apps/testing/fr.royvanmil.tircoach">&#9654;&#65039; Rejoindre le test sur Google Play</a>
-      <p class="petit">Si la page dit que tu n'as pas accès, c'est que Roy ne t'a pas encore ajouté.</p>
-    </div>
-
-    <div class="carte etape">
-      <div class="num">5</div>
-      <h3>Installe Tir Coach depuis le Play Store</h3>
-      <p>Après avoir accepté d'être testeur, le Play Store t'ouvre la page de Tir Coach : appuie sur <b>Installer</b>.</p>
-      <p>Tu avais fait une sauvegarde ? Ouvre Tir Coach → <b>Infos &amp; avis</b> → <b>Restaurer une sauvegarde</b>, et choisis ton fichier.</p>
-    </div>
-
-    <div class="carte etape">
-      <div class="num">6</div>
       <h3>Garde l'appli 14 jours</h3>
       <p>Ouvre-la de temps en temps, et dis-moi ce que tu en penses sur <a href="avis.html">la page des avis</a>.</p>
       <p>C'est tout ! Ensuite, l'appli pourra être publiée pour tout le monde.</p>
@@ -189,13 +125,6 @@
       }
       try { if (!sessionStorage.getItem('vu-tircoach-testeur')) { sessionStorage.setItem('vu-tircoach-testeur', '1'); compte('tircoach-testeur-page'); } } catch (e) {}
       document.querySelectorAll('.btnTesteur').forEach(function (a) { a.addEventListener('click', function () { compte('tircoach-testeur'); }); });
-      document.querySelectorAll('.choixBtn').forEach(function (b) {
-        b.addEventListener('click', function () {
-          document.querySelectorAll('.choixBtn').forEach(function (x) { x.classList.toggle('actif', x === b); });
-          document.querySelectorAll('.parcours').forEach(function (z) { z.classList.toggle('cache', z.id !== b.dataset.cible); });
-          document.getElementById(b.dataset.cible).scrollIntoView({ behavior: 'smooth', block: 'start' });
-        });
-      });
     })();
   </script>
 </body>
